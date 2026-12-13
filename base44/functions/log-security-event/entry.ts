@@ -23,6 +23,7 @@ const ALLOWED_ACTIONS = new Set([
   'export_data',
   'sign_player',
   'status_change',
+  'consent_signed',
 ]);
 
 export default async function(req: Request): Promise<Response> {
@@ -45,6 +46,10 @@ export default async function(req: Request): Promise<Response> {
     const details = typeof body.details === 'string' ? body.details.substring(0, 500) : '';
     const player_id = typeof body.player_id === 'string' ? body.player_id.substring(0, 100) : null;
     const club_id = typeof body.club_id === 'string' ? body.club_id.substring(0, 100) : null;
+    const terms_version = typeof body.terms_version === 'string' ? body.terms_version.substring(0, 50) : null;
+    const consent_fields = Array.isArray(body.consent_fields)
+      ? body.consent_fields.filter((f) => typeof f === 'string').slice(0, 20)
+      : null;
 
     await base44.asServiceRole.entities.AuditLog.create({
       actor_id: user.id,
@@ -54,6 +59,8 @@ export default async function(req: Request): Promise<Response> {
       details,
       player_id,
       club_id,
+      terms_version,
+      consent_fields,
       actor_ip: ip,
     });
 

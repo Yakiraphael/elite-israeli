@@ -9,6 +9,7 @@ import TransferPipelineStepper from '../admin/TransferPipelineStepper';
 import TransparencyDashboard from '@/components/negotiation/TransparencyDashboard';
 import NegotiationTimeline from '@/components/negotiation/NegotiationTimeline';
 import { isLoanCategory } from '@/lib/transferDocumentRequirements';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 const STATUS_STYLES = {
   'ממתין לאישור הנהלה': { color: 'text-amber-400', bg: 'bg-amber-400/10', border: 'border-amber-400/30', dot: 'bg-amber-400' },
@@ -46,7 +47,7 @@ export default function PlayerOffersPanel({ player }) {
       });
       try {
         const user = await base44.auth.me();
-        await base44.entities.AuditLog.create({
+        await logSecurityEvent({
           actor_id: user?.id || player.id,
           actor_name: user?.full_name || player.full_name,
           actor_role: 'player',

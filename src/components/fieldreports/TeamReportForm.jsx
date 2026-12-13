@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Loader2, Save, X } from 'lucide-react';
 import RatingScale from './RatingScale';
+import { resolveClubId } from '@/lib/clubScope';
 
 // טופס יצירת דוח קבוצתי מפורט — 3 סוגים:
 //   מקצועי (טקטי-טכני) · מנטלי (מצב/לכידות/עמידות) · אישי (שחקן/ית — בוחרים שחקן וממלאים).
@@ -66,7 +67,10 @@ export default function TeamReportForm({ team, players = [], authorRole = 'מא�
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
 
   const save = useMutation({
-    mutationFn: (payload) => base44.entities.TeamReport.create(payload),
+    mutationFn: async (payload) => base44.entities.TeamReport.create({
+      ...payload,
+      club_id: team?.club_id || await resolveClubId({ teamId: payload.team_id, playerId: payload.player_id }),
+    }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['team-reports'] });
       queryClient.invalidateQueries({ queryKey: ['fr-summaries'] });

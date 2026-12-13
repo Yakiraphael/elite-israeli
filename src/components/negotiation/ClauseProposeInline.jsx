@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Loader2, Send, Save, X } from 'lucide-react';
 import { currentClauseValue, formatClauseValue } from '@/lib/contractClauses';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 // טופס בלתי-לוק (inline) מותאם-תפקיד:
 //   • שחקן/אפוטרופוס/מנהל אישי → יכולים רק להגיש הצעת שינוי (Draft Suggestion) — לא נוגעים בהצעה.
@@ -68,7 +69,7 @@ export default function ClauseProposeInline({ def, proposal, player, role, curre
         Object.entries(def.alsoCompute).forEach(([k, fn]) => { patch[k] = fn(num); });
       }
       await base44.entities.TransferProposal.update(proposal.id, patch);
-      await base44.entities.AuditLog.create({
+      await logSecurityEvent({
         actor_id: currentUser?.id || '',
         actor_name: currentUser?.full_name || currentUser?.email || 'מועדון',
         actor_role: role,

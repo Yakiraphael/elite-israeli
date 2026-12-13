@@ -65,6 +65,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
           session_date: form.sessionDate,
           region: region && region !== 'all' ? region : 'אחר',
           player_id: pid,
+          club_id: player?.club_id || null,
           player_name: player?.full_name || '',
           attended: r.attended ?? false,
           discipline_score: r.discipline_score ?? 7,

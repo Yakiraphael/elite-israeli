@@ -9,6 +9,7 @@ import {
 import { getOfficialForm } from '@/lib/ifaOfficialForms';
 import { signOriginalPdf } from '@/lib/signOriginalIfoPdf';
 import SignatureCanvas from './SignatureCanvas';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 // ============================================================
 // מודל חתימה על חוזה רשמי ההתאחדות + משא ומתן על סעיפים.
@@ -160,7 +161,7 @@ export default function OfficialContractSignModal({
 
       await base44.entities.Contract.update(contract.id, patch);
 
-      await base44.entities.AuditLog.create({
+      await logSecurityEvent({
         actor_id: currentUser?.id,
         actor_name: currentUser?.full_name || signatureName,
         actor_role: signerRole,

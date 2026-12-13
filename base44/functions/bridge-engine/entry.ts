@@ -178,7 +178,7 @@ export default async function(req: Request): Promise<Response> {
 
 async function audit(base44, user, action, details, club_id) {
   try {
-    await base44.entities.AuditLog.create({
+    await base44.asServiceRole.entities.AuditLog.create({
       actor_id: user.id, actor_name: user.full_name || '', actor_role: user.role,
       action, club_id: club_id || '', details,
     });

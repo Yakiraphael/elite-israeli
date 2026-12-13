@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { X, ShieldAlert, Loader2, CheckCircle2 } from 'lucide-react';
 import { consentSnapshot } from '@/lib/regulationVersion';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 // מודל סגירת כרטיס שחקן — אפוטרופוס מגיש בקשה רשמית לסגירת כרטיס השחקן.
 // הבקשה נשלחת לתור הפעולות של המנהל המקצועי (PlayerRequest) ונרשמת ב-AuditLog.
@@ -27,7 +28,7 @@ export default function GuardianCloseCardModal({ player, guardianUser, onClose }
         priority: 'דחוף',
         status: 'נשלח',
       });
-      await base44.entities.AuditLog.create({
+      await logSecurityEvent({
         actor_id: guardianUser.id,
         actor_name: guardianUser.full_name,
         actor_role: 'parent',

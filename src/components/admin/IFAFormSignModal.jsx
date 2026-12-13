@@ -12,6 +12,7 @@ import {
 } from '@/lib/ifaFormRegistry';
 import { generateFormPdf } from '@/lib/generateIfoFormPdf';
 import { resolveFormOrDeclaration } from '@/lib/formFallbackResolver';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 // פורטל אינטראקטיבי למילוי וחתימה על טופסי ההתאחדות לכדורגל.
 // מציג את הטופס הרשמי, ממלא אוטומטית שדות שהמערכת יודעת (שם שחקן/מועדון/ת.ז. וכו'),
@@ -130,7 +131,7 @@ export default function IFAFormSignModal({ formKey, proposal, player, club, tran
 
       // תיעוד ב-AuditLog
       if (currentUser?.id) {
-        await base44.entities.AuditLog.create({
+        await logSecurityEvent({
           actor_id: currentUser.id,
           actor_name: currentUser.full_name || signatureName.trim(),
           actor_role: signerRole,

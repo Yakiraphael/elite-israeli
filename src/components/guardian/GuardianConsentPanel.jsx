@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { ImageIcon, HeartPulse, FileText, ShieldCheck, Loader2, CheckCircle2, PenLine, X } from 'lucide-react';
 import { consentSnapshot } from '@/lib/regulationVersion';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 // סטודיו הסכמות אפוטרופוס — המקום היחיד בו אפוטרופוס חותם דיגיטלית על הסכמות רגולטוריות
 // הנוגעות לקטין (אישור מדיה, ויתור רפואי, ייפוי כוח דיגיטלי, תקנון מועדון).
@@ -60,7 +61,7 @@ export default function GuardianConsentPanel({ player, guardianUser }) {
         audit_signed_at: now,
         audit_signed_by: `${guardianUser.full_name || guardianUser.email} — ${consentDef.label}`,
       });
-      await base44.entities.AuditLog.create({
+      await logSecurityEvent({
         actor_id: guardianUser.id,
         actor_name: guardianUser.full_name,
         actor_role: 'parent',

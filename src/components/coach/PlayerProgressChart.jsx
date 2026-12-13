@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { base44 } from '@/api/base44Client';
 import { Loader2, Plus, TrendingUp } from 'lucide-react';
+import { resolveClubId } from '@/lib/clubScope';
 
 function resilienceAvg(m) {
   const vals = [m.resilience_error_recovery, m.resilience_disadvantage_drive, m.resilience_squad_status, m.resilience_emotional_control].filter(v => v != null);
@@ -49,8 +50,9 @@ export default function PlayerProgressChart({ player }) {
   });
 
   const addPhysio = useMutation({
-    mutationFn: () => base44.entities.PhysioAssessment.create({
+    mutationFn: async () => base44.entities.PhysioAssessment.create({
       player_id: player.id,
+      club_id: player.club_id || await resolveClubId({ playerId: player.id }),
       player_name: player.full_name,
       assessment_date: new Date().toISOString().slice(0, 10),
       readiness_score: Number(score),

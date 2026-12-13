@@ -10,6 +10,7 @@ import ProgressionTab from './ProgressionTab';
 import RiskAssessmentTab from './RiskAssessmentTab';
 import PipelineTab from './PipelineTab';
 import DirectorLegalCaseFileTab from './DirectorLegalCaseFileTab';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 const TABS = [
   { id: 'asset', label: '💰 ערך וחוזה' },
@@ -41,7 +42,7 @@ export default function DirectorPlayerProfileModal({ player, allPlayers, onClose
     (async () => {
       let user = null;
       try { user = await base44.auth.me(); } catch { /* ignore */ }
-      base44.entities.AuditLog.create({
+      logSecurityEvent({
         actor_id: user?.id || 'unknown', actor_name: user?.full_name, actor_role: user?.role,
         action: 'view_contract', player_id: player.id,
         details: `צפייה בתיק המלא (חוזה/רפואי/היסטוריית העברות) של ${player.full_name}`,

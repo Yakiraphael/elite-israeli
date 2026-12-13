@@ -9,13 +9,15 @@ import { base44 } from '@/api/base44Client';
  *
  * Silently fails — audit logging must never block the user flow or crash the app.
  */
-export async function logSecurityEvent({ action, details, player_id, club_id }) {
+export async function logSecurityEvent(payload = {}) {
   try {
     await base44.functions.invoke('log-security-event', {
-      action,
-      details,
-      player_id,
-      club_id,
+      action: payload.action,
+      details: payload.details,
+      player_id: payload.player_id,
+      club_id: payload.club_id,
+      terms_version: payload.terms_version,
+      consent_fields: payload.consent_fields,
     });
   } catch (e) {
     // Silently swallow — don't expose audit infrastructure to the client

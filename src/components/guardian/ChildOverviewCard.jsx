@@ -12,6 +12,7 @@ import IFAFormSignModal from '@/components/admin/IFAFormSignModal';
 import NegotiationHub from '@/components/negotiation/NegotiationHub';
 import ContractClausesView from '@/components/negotiation/ContractClausesView';
 import { consentSnapshot } from '@/lib/regulationVersion';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 // מכאן מתבצעת החתימה הדיגיטלית האינטראקטיבית על טופס ההתאחדות — אפוטרופוס/שחקן ממלא השלמות וחותם.
 function primaryFormKeyForOffer(offer, player, role) {
@@ -58,7 +59,7 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
         guardian_consent_at: now,
         guardian_otp_verified: true,
       });
-      await base44.entities.AuditLog.create({
+      await logSecurityEvent({
         actor_id: guardianUser.id,
         actor_name: guardianUser.full_name,
         actor_role: 'parent',

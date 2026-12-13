@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { Loader2 } from 'lucide-react';
+import { logSecurityEvent } from '@/lib/securityAudit';
 
 const COLUMNS = [
   { id: 'Trialist', label: 'הגיע למבחן' },
@@ -32,7 +33,7 @@ export default function TrialKanban({ currentUser }) {
     await updateStatus.mutateAsync({ id: candidate.id, status: newStatus });
 
     if (newStatus === 'Signed') {
-      await base44.entities.AuditLog.create({
+      await logSecurityEvent({
         actor_id: currentUser?.id || 'director',
         actor_name: currentUser?.full_name || 'מנהל מקצועי',
         actor_role: 'admin',
