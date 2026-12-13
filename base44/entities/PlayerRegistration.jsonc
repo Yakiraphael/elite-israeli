@@ -83,7 +83,12 @@
     "team_id": {
       "type": "string",
       "title": "\u05de\u05d6\u05d4\u05d4 \u05e7\u05d1\u05d5\u05e6\u05d4 (Team.id)",
-      "description": "\u05e7\u05d9\u05e9\u05d5\u05e8 \u05de\u05e4\u05d5\u05e8\u05d9\u05d8 \u05dc\u05e9\u05d5\u05e8\u05ea \u05d4\u05e7\u05d1\u05d5\u05e6\u05d4 \u05d1\u05d8\u05d1\u05dc\u05ea Teams \u2014 \u05de\u05d0\u05e4\u05e9\u05e8 \u05e1\u05d9\u05e0\u05d5\u05df \u05e9\u05d7\u05e7\u05e0\u05d9\u05dd \u05dc\u05e4\u05d9 \u05e9\u05e0\u05ea\u05d5\u05df \u05d5\u05de\u05e2\u05d1\u05e8 \u05de\u05d4\u05d9\u05e8 \u05d1\u05d9\u05df \u05e7\u05d1\u05d5\u05e6\u05d5\u05ea \u05d1\u05de\u05d5\u05d3 \u05de\u05e8\u05d1-\u05e7\u05d1\u05d5\u05e6\u05d5\u05ea"
+      "description": "\u05e7\u05d9\u05e9\u05d5\u05e8 \u05de\u05e4\u05d5\u05e8\u05d9\u05d8 \u05dc\u05e9\u05d5\u05e8\u05ea \u05d4\u05e7\u05d1\u05d5\u05e6\u05d4 \u05d1\u05d8\u05d1\u05dc\u05ea Teams \u2014 \u05de\u05d0\u05e4\u05e9\u05e8 \u05e1\u05d9\u05e0\u05d5\u05df \u05e9\u05d7\u05e7\u05e0\u05d9\u05dd \u05dc\u05e4\u05d9 \u05e9\u05e0\u05ea\u05d5\u05df \u05d5\u05de\u05e2\u05d1\u05e8 \u05de\u05d4\u05d9\u05e8 \u05d1\u05d9\u05df \u05e7\u05d1\u05d5\u05e6\u05d5\u05ea \u05d1\u05de\u05d5\u05d3 \u05e8\u05d1-\u05e7\u05d1\u05d5\u05e6\u05d5\u05ea"
+    },
+    "club_id": {
+      "type": "string",
+      "title": "\u05de\u05d6\u05d4\u05d4 \u05de\u05d5\u05e2\u05d3\u05d5\u05df",
+      "description": "\u05d1\u05d9\u05d3\u05d5\u05d3 \u05e8\u05d1-\u05de\u05d5\u05e2\u05d3\u05d5\u05e0\u05d9 \u05d1-RLS \u2014 \u05e0\u05db\u05ea\u05d1 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05de\u05d4\u05e7\u05d1\u05d5\u05e6\u05d4 (Team.club_id) \u05d1\u05e2\u05ea \u05d4\u05d9\u05e6\u05d9\u05e8\u05d4"
     },
     "league_name": {
       "type": "string",
@@ -172,7 +177,7 @@
         "Error"
       ],
       "default": "Pending",
-      "description": "Synced / Pending / Error \u2014 \u05de\u05e6\u05d1 \u05e2\u05d3\u05db\u05e0\u05d9 \u05d4\u05e0\u05ea\u05d5\u05e0\u05d9\u05dd \u05de\u05d5\u05dc Transfermarkt + IFA + 365Scores"
+      "description": "Synced / Pending / Error \u2014 \u05de\u05e6\u05d1 \u05e2\u05d3\u05db\u05d5\u05df \u05d4\u05e0\u05ea\u05d5\u05e0\u05d9\u05dd \u05de\u05d5\u05dc Transfermarkt + IFA + 365Scores"
     },
     "transfermarkt_data": {
       "type": "object",
@@ -334,7 +339,7 @@
     "guardian_id": {
       "type": "string",
       "title": "\u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea \u05e9\u05dc \u05d4\u05d4\u05d5\u05e8\u05d4",
-      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05e8\u05d2\u05d5\u05dc\u05e6\u05d9\u05d9\u05ea \u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea"
+      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05e8\u05d2\u05d5\u05dc\u05e6\u05d9\u05d9\u05ea \u05d4\u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea"
     },
     "id_document_url": {
       "type": "string",
@@ -404,7 +409,7 @@
         },
         "digital_power_of_attorney": {
           "type": "boolean",
-          "title": "\u05d9\u05d9\u05e4\u05d5\u05d9 \u05db\u05d5\u05d7 \u05d1\u05d9\u05e8\u05d5\u05e7\u05e8\u05d8\u05d9 \u05d3\u05d9\u05d2\u05d9\u05d8\u05dc\u05d9"
+          "title": "\u05d9\u05d9\u05e4\u05d5\u05d9 \u05db\u05d5\u05d7 \u05d1\u05d9\u05d5\u05e8\u05d5\u05e7\u05e8\u05d8\u05d9 \u05d3\u05d9\u05d2\u05d9\u05d8\u05dc\u05d9"
         },
         "medical_waiver": {
           "type": "boolean",
@@ -609,12 +614,12 @@
     "selfie_url": {
       "type": "string",
       "title": "\u05ea\u05de\u05d5\u05e0\u05ea \u05e4\u05e0\u05d9\u05dd (\u05e1\u05dc\u05e4\u05d9)",
-      "description": "\u05de\u05e9\u05de\u05e9 \u05dc\u05d4\u05e6\u05dc\u05d1\u05d4 \u05de\u05d5\u05dc \u05d4\u05e4\u05e8\u05d5\u05e4\u05d9\u05dc \u05d4\u05d7\u05d1\u05e8\u05ea\u05d9 \u05d1\u05e2\u05ea \u05d0\u05d9\u05de\u05d5\u05ea \u05d9\u05d3\u05e0\u05d9"
+      "description": "\u05de\u05e9\u05de\u05e9 \u05dc\u05d4\u05e6\u05dc\u05d1\u05ea \u05de\u05d5\u05dc \u05d4\u05e4\u05e8\u05d5\u05e4\u05d9\u05dc \u05d4\u05d7\u05d1\u05e8\u05ea\u05d9 \u05d1\u05e2\u05ea \u05d0\u05d9\u05de\u05d5\u05ea \u05d9\u05d3\u05e0\u05d9"
     },
     "internal_notes": {
       "type": "string",
       "title": "\u05d4\u05e2\u05e8\u05d5\u05ea \u05de\u05e0\u05d4\u05dc \u05dc\u05d0\u05d9\u05de\u05d5\u05ea",
-      "description": "\u05ea\u05d9\u05e2\u05d5\u05d3 \u05ea\u05d4\u05dc\u05da \u05d4\u05d0\u05d9\u05de\u05d5\u05ea \u05e2\u05d1\u05d5\u05e8 \u05d4\u05e6\u05d5\u05d5\u05ea \u05d4\u05de\u05e7\u05e6\u05d5\u05e2\u05d9 \u05d1\u05dc\u05d1\u05d3"
+      "description": "\u05ea\u05d9\u05e2\u05d5\u05d3 \u05ea\u05d4\u05dc\u05d9\u05da \u05d4\u05d0\u05d9\u05de\u05d5\u05ea \u05e2\u05d1\u05d5\u05e8 \u05d4\u05e6\u05d5\u05d5\u05ea \u05d4\u05de\u05e7\u05e6\u05d5\u05e2\u05d9 \u05d1\u05dc\u05d1\u05d3"
     },
     "manager_email": {
       "type": "string",
@@ -631,7 +636,7 @@
       "type": "boolean",
       "title": "\u05de\u05d5\u05e9\u05e2\u05d4 \u05de\u05e4\u05e2\u05d9\u05dc\u05d5\u05ea",
       "default": false,
-      "description": "\u05de\u05d0\u05de\u05df \u05d7\u05e1\u05dd \u05e9\u05d7\u05e7\u05df \u05de\u05d5\u05e9\u05e2\u05d4 \u2014 \u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d6\u05de\u05d5\u05df \u05dc\u05de\u05e9\u05d7\u05e7 / \u05d0\u05d9\u05de\u05d5\u05df"
+      "description": "\u05de\u05d0\u05de\u05df \u05d7\u05e1\u05dd \u05e9\u05d7\u05e7\u05df \u05de\u05d5\u05e9\u05e2\u05d4 \u2014 \u05dc\u05d0 \u05e0\u05d9\u05ea\u05df \u05dc\u05d6\u05de\u05df \u05dc\u05de\u05e9\u05d7\u05e7 / \u05d0\u05d9\u05de\u05d5\u05df"
     },
     "leadership_score": {
       "type": "number",
@@ -680,11 +685,11 @@
     },
     "coach_impact_tags": {
       "type": "array",
-      "title": "\u05ea\u05d9\u05d5\u05d2\u05d9 \u05d9\u05db\u05d5\u05dc\u05ea (\u05de\u05d0\u05de\u05df)",
+      "title": "\u05ea\u05d5\u05d5\u05d2\u05d9 \u05d9\u05db\u05d5\u05dc\u05ea (\u05de\u05d0\u05de\u05df)",
       "items": {
         "type": "string"
       },
-      "description": "\u05ea\u05d9\u05d5\u05d2\u05d9\u05dd \u05de\u05d4\u05d9\u05e8\u05d9\u05dd \u05db\u05de\u05d5 '\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05d2\u05d1\u05d5\u05d4\u05d4', '\u05de\u05e9\u05d7\u05e7 \u05e8\u05d0\u05e9 \u05d7\u05d6\u05e7', '\u05d1\u05e2\u05d9\u05d8\u05d4 \u05d7\u05d5\u05e4\u05e9\u05d9\u05ea'"
+      "description": "\u05ea\u05d5\u05d5\u05d2\u05d9\u05dd \u05de\u05d4\u05d9\u05e8\u05d9\u05dd \u05db\u05de\u05d5 '\u05de\u05d4\u05d9\u05e8\u05d5\u05ea \u05d2\u05d1\u05d5\u05d4\u05d4', '\u05de\u05e9\u05d7\u05e7 \u05e8\u05d0\u05e9 \u05d7\u05d6\u05e7', '\u05d1\u05e2\u05d9\u05d8\u05d4 \u05d7\u05d5\u05e4\u05e9\u05d9\u05ea'"
     },
     "coach_talking_point": {
       "type": "string",
@@ -787,7 +792,7 @@
     "documents": {
       "type": "array",
       "title": "\u05de\u05e1\u05de\u05db\u05d9\u05dd (\u05db\u05e1\u05e4\u05ea \u05de\u05e1\u05de\u05db\u05d9\u05dd)",
-      "description": "\u05d8\u05e4\u05e1\u05d9 \u05d4\u05e2\u05d1\u05e8\u05d4 \u05d7\u05ea\u05d5\u05de\u05d9\u05dd, \u05d0\u05d9\u05e9\u05d5\u05e8\u05d9\u05dd \u05e8\u05e4\u05d5\u05d0\u05d9\u05d9\u05dd, \u05ea\u05e2\u05d5\u05d3\u05d5\u05ea \u05d6\u05d4\u05d5\u05ea \u05d5\u05de\u05e1\u05de\u05db\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d9\u05dd \u2014 \u05de\u05d0\u05d5\u05d7\u05e1\u05df \u05d1\u05de\u05e7\u05d5\u05dd \u05d0\u05d7\u05d3 \u05de\u05d0\u05d5\u05d1\u05d8\u05d7",
+      "description": "\u05d8\u05e4\u05e1\u05d9 \u05d4\u05e2\u05d1\u05e8\u05d4 \u05d7\u05ea\u05d5\u05de\u05d9\u05dd, \u05d0\u05d9\u05e9\u05d5\u05e9\u05d9\u05dd \u05e8\u05e4\u05d5\u05d0\u05d9\u05d9\u05dd, \u05ea\u05e2\u05d5\u05d3\u05d5\u05ea \u05d6\u05d4\u05d5\u05ea \u05d5\u05de\u05e1\u05de\u05db\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d9\u05dd \u2014 \u05de\u05d0\u05d5\u05d7\u05e1\u05df \u05d1\u05de\u05e7\u05d5\u05dd \u05d0\u05d7\u05d3 \u05de\u05d0\u05d5\u05d1\u05d8\u05d7",
       "items": {
         "type": "object",
         "properties": {
@@ -879,6 +884,11 @@
     "read": {
       "$or": [
         {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
           "created_by_id": "{{user.id}}"
         },
         {
@@ -888,68 +898,103 @@
           "data.manager_email": "{{user.email}}"
         },
         {
-          "user_condition": {
-            "role": "admin"
-          }
+          "$and": [
+            {
+              "user_condition": {
+                "role": "director"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         },
         {
-          "user_condition": {
-            "role": "director"
-          }
+          "$and": [
+            {
+              "user_condition": {
+                "role": "coach"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         },
         {
-          "user_condition": {
-            "role": "coach"
-          }
-        },
-        {
-          "user_condition": {
-            "role": "club_scout"
-          }
-        },
-        {
-          "user_condition": {
-            "role": "player"
-          }
+          "$and": [
+            {
+              "user_condition": {
+                "role": "club_scout"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         }
       ]
     },
     "update": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
-        },
-        {
           "user_condition": {
             "role": "admin"
           }
         },
         {
-          "user_condition": {
-            "role": "director"
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
-          "user_condition": {
-            "role": "coach"
-          }
+          "data.parent_email": "{{user.email}}"
+        },
+        {
+          "data.manager_email": "{{user.email}}"
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "director"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "coach"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         }
       ]
     },
     "delete": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
-        },
-        {
           "user_condition": {
             "role": "admin"
           }
         },
         {
-          "user_condition": {
-            "role": "director"
-          }
+          "$and": [
+            {
+              "user_condition": {
+                "role": "director"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         }
       ]
     }
