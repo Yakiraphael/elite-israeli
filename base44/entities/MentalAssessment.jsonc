@@ -120,7 +120,7 @@
     "mental_score_nlp"
   ],
   "rls": {
-    "read": {
+    "create": {
       "$or": [
         {
           "user_condition": {
@@ -153,7 +153,7 @@
         }
       ]
     },
-    "create": {
+    "read": {
       "$or": [
         {
           "user_condition": {
@@ -161,14 +161,28 @@
           }
         },
         {
-          "user_condition": {
-            "role": "director"
-          }
+          "$and": [
+            {
+              "user_condition": {
+                "role": "director"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         },
         {
-          "user_condition": {
-            "role": "coach"
-          }
+          "$and": [
+            {
+              "user_condition": {
+                "role": "coach"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         }
       ]
     },

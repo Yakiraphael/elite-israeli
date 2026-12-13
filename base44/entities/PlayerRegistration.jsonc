@@ -881,6 +881,45 @@
     "event_id"
   ],
   "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "director"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "coach"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
+        },
+        {
+          "data.club_id": ""
+        },
+        {
+          "data.club_id": null
+        }
+      ]
+    },
     "read": {
       "$or": [
         {

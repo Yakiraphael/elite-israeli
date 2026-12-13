@@ -11,7 +11,6 @@ import HealthDeclarationForm from './HealthDeclarationForm';
 import EquipmentSizeForm from './EquipmentSizeForm';
 import SecurityBadge from '../SecurityBadge';
 import MobileSelect from '../mobile/MobileSelect';
-import { resolveClubId } from '@/lib/clubScope';
 
 const POSITIONS = ['שוער', 'בלם', 'מגן צד', 'קשר מגן', 'קשר', 'קשר התקפי', 'חלוץ צד', 'חלוץ'];
 
@@ -54,10 +53,16 @@ export default function PlayerRegistrationForm({ onSuccess }) {
   });
 
   const register = useMutation({
-    mutationFn: async (data) => base44.entities.PlayerRegistration.create({
-      ...data,
-      club_id: data.club_id || await resolveClubId({ teamId: data.team_id, teamName: data.team_name }),
-    }),
+    mutationFn: async (data) => {
+      let me = null;
+      try { me = await base44.auth.me(); } catch { /* public sign-up */ }
+      const isStaff = ['admin', 'director', 'coach'].includes(me?.role);
+      // Public sign-up never picks its own club — assignment is staff-only.
+      return base44.entities.PlayerRegistration.create({
+        ...data,
+        club_id: isStaff ? (me?.data?.club_id || '') : '',
+      });
+    },
     onSuccess: async (player) => {
       queryClient.invalidateQueries({ queryKey: ['player-registrations'] });
       // Scouting context: auto-generate a transfer request if the player is coming from another club
