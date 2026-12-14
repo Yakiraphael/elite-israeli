@@ -21,11 +21,7 @@ export default function InvitePlayerPanel() {
     setSending(true);
     setError('');
     try {
-      await base44.integrations.Core.SendEmail({
-        to: email.trim(),
-        subject: 'הזמנה להצטרפות לפלטפורמת עילית ישראלית',
-        body: `שלום,\n\nהוזמנת להצטרף כשחקן/ית לפלטפורמת עילית ישראלית.\nלחץ/י על הקישור הבא כדי להירשם ולהשלים את הפרופיל שלך:\n\n${inviteLink}\n\nבברכה,\nצוות עילית ישראלית`,
-      });
+      await base44.functions.invoke('invite-player', { email: email.trim() });
       setSent(true);
       setEmail('');
       setTimeout(() => setSent(false), 3000);

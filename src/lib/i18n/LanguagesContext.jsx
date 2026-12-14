@@ -69,11 +69,8 @@ export function LanguageProvider({ children }) {
   const translateText = useCallback(async (text, sourceLang = 'he') => {
     if (!text || lang === sourceLang || typeof text !== 'string') return text;
     try {
-      const targetName = lang === 'ar' ? 'Modern Standard Arabic' : lang === 'en' ? 'English' : 'Hebrew';
-      const response = await base44.integrations.Core.InvokeLLM({
-        prompt: `Translate the following sports-management text to ${targetName}. Return ONLY the translation, no explanation or quotes:\n\n${text}`,
-      });
-      return typeof response === 'string' ? response : (response?.text || text);
+      const response = await base44.functions.invoke('translate-text', { text, target: lang });
+      return response.data?.translation || text;
     } catch { return text; }
   }, [lang]);
 

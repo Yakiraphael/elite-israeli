@@ -50,11 +50,8 @@ export default function GuardianComplianceGate({ offer, player, guardianUser, on
     try {
       const code = String(Math.floor(100000 + Math.random() * 900000));
       setOtpExpected(code);
-      await base44.integrations.Core.SendEmail({
-        to: guardianUser.email,
-        subject: 'קוד אימות (OTP) — חתימת אפוטרופוס על העברת שחקן',
-        body: `שלום ${guardianUser.full_name || ''},\n\nקוד האימות החד-פעני לחתימה על העברת ${player.full_name} למועדון ${offer.club_name}:\n\n${code}\n\nהקוד תקף להשלמת החתימה בלבד.\nבברכה,\nפלטפורמת עילית ישראלית`,
-      });
+      // השליחה מתבצעת בצד השרת; הנמען הוא תמיד המייל של האפוטרופוס המחובר.
+      await base44.functions.invoke('send-guardian-otp', { offer_id: offer.id, code });
       setOtpSent(true);
     } catch (e) {
       setOtpError('שליחת קוד האימות נכשלה — נסה שוב');

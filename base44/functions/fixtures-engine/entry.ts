@@ -79,7 +79,7 @@ export default async function(req: Request): Promise<Response> {
       const { file_url, club_id, club_name } = body;
       if (!file_url) return Response.json({ error: 'נדרש file_url' }, { status: 400 });
 
-      const extract = await base44.integrations.Core.ExtractDataFromUploadedFile({
+      const extract = await base44.asServiceRole.integrations.Core.ExtractDataFromUploadedFile({
         file_url,
         json_schema: {
           type: 'object',

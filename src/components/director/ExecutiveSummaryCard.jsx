@@ -8,19 +8,8 @@ export default function ExecutiveSummaryCard({ player, contracts, latestMental }
 
   const generate = async () => {
     setLoading(true);
-    const prompt = `כתוב תקציר מנהלים קצר (2-3 משפטים בעברית) על שחקן הכדורגל הבא, בסגנון של מנהל מקצועי המסכם לעצמו את המצב:
-שם: ${player.full_name}, עמדה: ${player.position}, גיל לפי תאריך לידה: ${player.birth_date || 'לא ידוע'}.
-ציון מקצועי כולל: ${player.overall_rating ?? 'אין נתון'}.
-תאריך סיום חוזה: ${player.contract_end_date || 'אין חוזה פעיל'}.
-פוטנציאל שוק מתויג: ${player.market_potential_tag || 'לא תויג'}.
-שווי שוק: ${player.transfermarkt_data?.market_value_current || 'לא ידוע'}.
-כרטיסים צהובים בעונה: ${player.yellow_cards_count || 0}.
-סטטוס רפואי: ${player.medical_certificate_url ? 'תקין' : 'חסר אישור'}.
-ציון מנטלי אחרון: ${latestMental?.mental_score_nlp ?? 'אין נתון'}.
-מטרות פיתוח לעונה: ${player.season_development_goals || 'לא הוגדרו'}.
-כתוב בסגנון תמציתי כמו: "עידן כהן (17) – ציון מקצועי 8.8, חוזה מסתיים ב-2027, פוטנציאל מכירה גבוה, רמת סיכון רפואי: נמוכה. מומלץ: להחתים על חוזה בוגרים בקרוב."`;
-    const result = await base44.integrations.Core.InvokeLLM({ prompt });
-    setSummary(result);
+    const response = await base44.functions.invoke('executive-summary', { player_id: player.id });
+    setSummary(response.data?.summary || '');
     setLoading(false);
   };
 

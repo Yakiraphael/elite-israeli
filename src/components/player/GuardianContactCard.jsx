@@ -17,11 +17,7 @@ export default function GuardianContactCard({ player }) {
   const handleSend = async () => {
     if (!message.trim()) return;
     setSending(true);
-    await base44.integrations.Core.SendEmail({
-      to: contact.email,
-      subject: `הודעה בנוגע ל${player.full_name} — עילית ישראלית`,
-      body: message.trim(),
-    });
+    await base44.functions.invoke('message-guardian', { player_id: player.id, message: message.trim() });
     setSending(false);
     setSent(true);
     setMessage('');
