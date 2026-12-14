@@ -1,10 +1,13 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { requireAutomationOrAdmin } from '../../shared/automationGuard.ts';
 
 // Entity automation handler for Contract create: notifies the director and emails the parent/player
 // that a contract is waiting for signature.
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    const guard = await requireAutomationOrAdmin(req, base44);
+    if (!guard.ok) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const { event, data } = await req.json();
 
     if (event?.type === 'create') {

@@ -38,6 +38,7 @@ export default function DetailedOfferModal({ player, onClose }) {
 
   const handleSend = async () => {
     setSending(true);
+    const me = await base44.auth.me().catch(() => null);
     const sym = CURRENCY_SYMBOLS[form.currency];
     const annualValue = Number(form.salary) * 12 * Number(form.contract_years || 1);
 
@@ -58,6 +59,7 @@ export default function DetailedOfferModal({ player, onClose }) {
       : 'מאושר — ממתין לשחקן (בוגר)';  // בוגר — ישירות לאישור השחקן
 
     await base44.entities.TransferProposal.create({
+      club_id: me?.data?.club_id || '',
       club_name: form.club_name || 'מועדון לא צוין',
       contact_name: form.contact_name,
       contact_email: form.contact_email,

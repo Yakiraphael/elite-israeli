@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { requireAutomationOrAdmin } from '../../shared/automationGuard.ts';
 
 // Entity-automation handler — runs when a BehaviorLog record is created.
 // Recomputes derived metrics on the affected PlayerRegistration record:
@@ -9,6 +10,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+    const guard = await requireAutomationOrAdmin(req, base44);
+    if (!guard.ok) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const body = await req.json().catch(() => ({}));
     const event = body?.event;
     const data = body?.data;

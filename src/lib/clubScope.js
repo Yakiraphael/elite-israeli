@@ -1,29 +1,38 @@
 import { base44 } from '@/api/base44Client';
 
 /**
- * resolveClubId — stamps the owning club on a new record so club-scoped RLS
- * (data.club_id === user.data.club_id) keeps working for the people who
- * created it. Order: team → club, else player → club, else the signed-in
- * user's own club. Returns null when none can be determined.
+ * createClubRecord — creates a club-scoped record through the server, which
+ * resolves club_id from the team/player and stamps it. The browser never picks
+ * a club_id, so a user cannot place a record in another club.
+ *
+ * Server function: assign-club-scope (validates role + club, writes club_id).
  */
-export async function resolveClubId({ teamId, teamName, playerId } = {}) {
-  try {
-    if (teamId) {
-      const team = await base44.entities.Team.get(teamId);
-      if (team?.club_id) return team.club_id;
-    }
-    if (teamName) {
-      const found = await base44.entities.Team.filter({ name: teamName }, '-created_date', 1);
-      const list = Array.isArray(found) ? found : found?.items || [];
-      if (list[0]?.club_id) return list[0].club_id;
-    }
-    if (playerId) {
-      const player = await base44.entities.PlayerRegistration.get(playerId);
-      if (player?.club_id) return player.club_id;
-    }
-    const me = await base44.auth.me();
-    return me?.data?.club_id || null;
-  } catch {
-    return null;
-  }
+export async function createClubRecord({ entity, data, teamId, playerId }) {
+  const response = await base44.functions.invoke('assign-club-scope', {
+    action: 'create',
+    entity,
+    data,
+    team_id: teamId || undefined,
+    player_id: playerId || undefined,
+  });
+  const payload = response.data || {};
+  if (payload.error) throw new Error(payload.error);
+  return payload.record;
+}
+
+/**
+ * stampClubScope — sets club_id on a record that was created without one.
+ * Only an admin can move a record to a different club (enforced on the server).
+ */
+export async function stampClubScope({ entity, recordId, teamId, playerId }) {
+  const response = await base44.functions.invoke('assign-club-scope', {
+    action: 'stamp',
+    entity,
+    record_id: recordId,
+    team_id: teamId || undefined,
+    player_id: playerId || undefined,
+  });
+  const payload = response.data || {};
+  if (payload.error) throw new Error(payload.error);
+  return payload.record;
 }

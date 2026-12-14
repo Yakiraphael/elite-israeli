@@ -51,6 +51,7 @@ export default function SendToPlayerCard({ documentUrl, documentLabel, formKey }
       const contract = await base44.entities.Contract.create({
         player_id: playerData.id,
         player_name: playerData.full_name,
+        club_id: playerData?.club_id || user?.data?.club_id || '',
         contract_type: form?.category === 'coach_contract' ? 'חוזה מאמן'
           : formIsTransfer ? 'טופס העברה'
           : formIsPlayerContract ? 'חוזה שחקן'
@@ -75,6 +76,7 @@ export default function SendToPlayerCard({ documentUrl, documentLabel, formKey }
             ? (ageFlag ? 'השאלה - בוגרים - תוך ארצי' : 'השאלת נוער')
             : (ageFlag ? 'בוגרים - תוך ארצי' : 'העברת נוער');
           transferProposal = await base44.entities.TransferProposal.create({
+            club_id: playerData?.club_id || user?.data?.club_id || '',
             club_name: clubName || playerData.team_name || 'מועדון קולט',
             contact_name: user?.full_name || 'מנהל מקצועי',
             player_elite_id: playerData.elite_id || playerData.id,

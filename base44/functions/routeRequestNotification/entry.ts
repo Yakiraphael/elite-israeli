@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { requireAutomationOrAdmin } from '../../shared/automationGuard.ts';
 
 // Entity automation handler for PlayerRequest create/update.
 // "Signal, not noise": routes each request to the right approver, and notifies the requester on status change.
@@ -7,6 +8,8 @@ const COACH_CATEGORIES = ['חופשה/היעדרות', 'פציעה/בריאות'
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    const guard = await requireAutomationOrAdmin(req, base44);
+    if (!guard.ok) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const { event, data, old_data } = await req.json();
 
     if (event?.type === 'create') {

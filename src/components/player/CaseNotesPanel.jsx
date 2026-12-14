@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Loader2, Send, FileText } from 'lucide-react';
-import { resolveClubId } from '@/lib/clubScope';
+import { createClubRecord } from '@/lib/clubScope';
 
 export default function CaseNotesPanel({ playerId, playerName, authorRole }) {
   const [authorName, setAuthorName] = useState('');
@@ -16,9 +16,10 @@ export default function CaseNotesPanel({ playerId, playerName, authorRole }) {
   });
 
   const addNote = useMutation({
-    mutationFn: async () => base44.entities.PlayerCaseNote.create({
-      player_id: playerId, player_name: playerName, author_name: authorName, author_role: authorRole, note,
-      club_id: await resolveClubId({ playerId }),
+    mutationFn: async () => createClubRecord({
+      entity: 'PlayerCaseNote',
+      data: { player_id: playerId, player_name: playerName, author_name: authorName, author_role: authorRole, note },
+      playerId,
     }),
     onSuccess: () => { queryClient.invalidateQueries({ queryKey: ['case-notes', playerId] }); setNote(''); },
   });

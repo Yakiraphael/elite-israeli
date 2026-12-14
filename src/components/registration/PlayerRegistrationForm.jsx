@@ -61,6 +61,8 @@ export default function PlayerRegistrationForm({ onSuccess }) {
       return base44.entities.PlayerRegistration.create({
         ...data,
         club_id: isStaff ? (me?.data?.club_id || '') : '',
+        // Self sign-up always starts as a pending, unassigned record (enforced by RLS).
+        ...(isStaff ? {} : { status: 'ממתין', account_status: 'ממתין לאישור' }),
       });
     },
     onSuccess: async (player) => {

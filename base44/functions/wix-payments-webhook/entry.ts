@@ -22,7 +22,22 @@ Deno.serve(async (req) => {
 
       const payments = await base44.asServiceRole.entities.Payment.filter({ checkout_id: checkoutId });
       const payment = payments[0];
-      if (payment && order.paymentStatus === 'PAID' && payment.status !== 'Paid') {
+
+      // Confirm the order really is an approved, paid order for the exact amount we expect
+      // before granting anything. Anything else stays pending and retriable.
+      const orderApproved = order?.status === 'APPROVED' && order?.paymentStatus === 'PAID';
+      const paidTotal = Number(order?.priceSummary?.total?.amount);
+      const expectedTotal = Number(payment?.amount);
+      const amountMatches = Number.isFinite(paidTotal) && Number.isFinite(expectedTotal) && Math.abs(paidTotal - expectedTotal) < 0.01;
+
+      if (!payment || !orderApproved || !amountMatches) {
+        console.error('wix-payments-webhook: payment not confirmed', JSON.stringify({
+          checkoutId, status: order?.status, paymentStatus: order?.paymentStatus, paidTotal, expectedTotal,
+        }));
+        return new Response('OK', { status: 200 });
+      }
+
+      if (payment.status !== 'Paid') {
         await base44.asServiceRole.entities.Payment.update(payment.id, {
           status: 'Paid',
           paid_date: new Date().toISOString().slice(0, 10),
