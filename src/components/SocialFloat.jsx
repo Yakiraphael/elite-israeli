@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const FacebookIcon = () => (
@@ -30,7 +30,7 @@ const socials = [
   { icon: FacebookIcon, href: 'https://www.facebook.com/elite.cic/', label: 'פייסבוק', color: 'hover:bg-blue-600' },
   { icon: LinkedInIcon, href: 'https://www.linkedin.com/company/elite-cic', label: 'לינקדאין', color: 'hover:bg-blue-700' },
   { icon: InstagramIcon, href: 'https://www.instagram.com/elite.israeli.cic/', label: 'אינסטגרם', color: 'hover:bg-pink-600' },
-  { icon: WhatsAppIcon, href: 'https://wa.me/9725090518', label: 'וואטסאפ', color: 'hover:bg-green-600' },
+  { icon: WhatsAppIcon, href: 'https://wa.me/972509080518', label: 'וואטסאפ', color: 'hover:bg-green-600' },
   { icon: Mail, href: 'mailto:yakirkarmel@gmail.com', label: 'מייל', color: 'hover:bg-gold' },
 ];
 
