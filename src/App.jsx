@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { lazy, Suspense } from 'react';
 const PageNotFound = lazy(() => import('./lib/PageNotFound'));
@@ -9,13 +9,14 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { LanguageProvider } from '@/lib/i18n/LanguagesContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import RoleGuard from '@/components/security/RoleGuard';
+
+// The public brand site (home, pricing, FAQ) lives separately at elite-cic.com.
+const SITE_URL = 'https://elite-cic.com';
+const ExternalRedirect = ({ to }) => { window.location.replace(to); return null; };
 // Add page imports here — code-split for bundle optimization
-const Home = lazy(() => import('./pages/Home'));
 const PlayerProfile = lazy(() => import('./pages/PlayerProfile'));
 const AdminPanel = lazy(() => import('./pages/AdminPanel'));
 const TransferPortal = lazy(() => import('./pages/TransferPortal'));
-const Pricing = lazy(() => import('./pages/Pricing'));
-const FAQ = lazy(() => import('./pages/FAQ'));
 const ClubRegistration = lazy(() => import('./pages/ClubRegistration'));
 const ScoutingArena = lazy(() => import('./pages/ScoutingArena'));
 const OnboardingFlow = lazy(() => import('./pages/OnboardingFlow'));
@@ -69,12 +70,12 @@ const AuthenticatedApp = () => {
       >
       <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center"><div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div></div>}>
       <Routes location={location}>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<Navigate to="/transfer-portal" replace />} />
       <Route path="/player-profile" element={<PlayerProfile />} />
       <Route path="/admin" element={<RoleGuard roles={['admin']}><AdminPanel /></RoleGuard>} />
       <Route path="/transfer-portal" element={<TransferPortal />} />
-      <Route path="/pricing" element={<Pricing />} />
-      <Route path="/faq" element={<FAQ />} />
+      <Route path="/pricing" element={<ExternalRedirect to={`${SITE_URL}/pricing`} />} />
+      <Route path="/faq" element={<ExternalRedirect to={`${SITE_URL}/faq`} />} />
       <Route path="/club-registration" element={<ClubRegistration />} />
       <Route path="/scouting" element={<ScoutingArena />} />
       <Route path="/onboarding" element={<OnboardingFlow />} />

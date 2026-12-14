@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, ShieldCheck, Users, Star, Lock, Loader2, LogOut,
@@ -295,7 +295,7 @@ function RoleDashboard({ user, onLogout, navigate }) {
             <span className="font-bold text-xs text-ink">סטטוס מועדון: FREE</span>
           </div>
           <p className="text-xs text-ink-muted">גישה בסיסית לשחקנים. שדרג ל-PRO לגישה מלאה.</p>
-          <Link to="/pricing" className="text-xs font-bold mt-1 inline-block text-brand hover:text-amber-300">שדרוג חבילה ←</Link>
+          <a href="https://elite-cic.com/pricing" target="_blank" rel="noopener noreferrer" className="text-xs font-bold mt-1 inline-block text-brand hover:text-amber-300">שדרוג חבילה ←</a>
         </div>
       )}
 
