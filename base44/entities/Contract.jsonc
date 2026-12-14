@@ -144,9 +144,16 @@
           }
         },
         {
-          "user_condition": {
-            "role": "director"
-          }
+          "$and": [
+            {
+              "user_condition": {
+                "role": "director"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
         }
       ]
     },
