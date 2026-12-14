@@ -2,6 +2,11 @@
   "name": "TransferProposal",
   "type": "object",
   "properties": {
+    "club_id": {
+      "type": "string",
+      "title": "\u05de\u05d6\u05d4\u05d4 \u05de\u05d5\u05e2\u05d3\u05d5\u05df \u05d9\u05d5\u05d6\u05dd (Club.id)",
+      "description": "\u05d1\u05d9\u05d3\u05d5\u05d3 \u05e8\u05d1-\u05de\u05d5\u05e2\u05d3\u05d5\u05e0\u05d9 \u05d1-RLS \u2014 \u05e0\u05db\u05ea\u05d1 \u05de\u05d4\u05de\u05d5\u05e2\u05d3\u05d5\u05df \u05e9\u05dc \u05d4\u05de\u05e9\u05ea\u05de\u05e9 \u05d4\u05d9\u05d5\u05d6\u05dd \u05d1\u05e2\u05ea \u05e4\u05ea\u05d9\u05d7\u05ea \u05d4\u05d4\u05e6\u05e2\u05d4"
+    },
     "club_name": {
       "type": "string",
       "title": "\u05e9\u05dd \u05d4\u05de\u05d5\u05e2\u05d3\u05d5\u05df / \u05d4\u05d0\u05e8\u05d2\u05d5\u05df \u05d4\u05e4\u05d5\u05e0\u05d4"
@@ -97,7 +102,7 @@
         "\u05e0\u05d3\u05d7\u05ea\u05d4 \u05e2\u05dc \u05d9\u05d3\u05d9 \u05de\u05d5\u05e2\u05d3\u05d5\u05df \u05de\u05e2\u05d1\u05d9\u05e8"
       ],
       "default": "\u05dc\u05d0 \u05e0\u05d3\u05e8\u05e9",
-      "description": "\u05d1\u05d4\u05e2\u05d1\u05e8\u05d4 \u05d1\u05d9\u05df-\u05de\u05d5\u05e2\u05d3\u05d5\u05e0\u05d9\u05ea \u2014 \u05d0\u05d9\u05e9\u05d5\u05e8 \u05d4\u05de\u05d5\u05e2\u05d3\u05d5\u05df \u05e9\u05de\u05e9\u05d7\u05e8\u05e8 \u05d0\u05ea \u05d4\u05e9\u05d7\u05e7\u05df (\u05e8\u05d9\u05e9\u05d5\u05dd \u05d2\u05e8\u05d9\u05e2\u05d4 \u05de\u05d5\u05dc \u05d4\u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea)."
+      "description": "\u05d1\u05d4\u05e2\u05d1\u05e8\u05d4 \u05d1\u05d9\u05df-\u05de\u05d5\u05e2\u05d3\u05d5\u05e0\u05d9\u05ea \u2014 \u05d0\u05d9\u05e9\u05d5\u05e8 \u05d4\u05de\u05d5\u05e2\u05d3\u05d5\u05df \u05e9\u05e9\u05d9\u05d7\u05e8\u05e8 \u05d0\u05ea \u05d4\u05e9\u05d7\u05e7\u05df (\u05e8\u05d9\u05e9\u05d5\u05dd \u05d2\u05e8\u05d9\u05e2\u05d4 \u05de\u05d5\u05dc \u05d4\u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea)."
     },
     "releasing_director_id": {
       "type": "string",
@@ -140,7 +145,7 @@
     },
     "ifa_validation_status": {
       "type": "string",
-      "title": "\u05e1\u05d8\u05d8\u05d5\u05e1 \u05d0\u05d9\u05de\u05d5\u05ea \u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea (IFA)",
+      "title": "\u05e1\u05d8\u05d8\u05d5\u05e1 \u05d0\u05d9\u05de\u05d5\u05ea \u05d4\u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea (IFA)",
       "enum": [
         "Awaiting Submission",
         "Pending IFA Processing",
@@ -153,7 +158,7 @@
       "type": "boolean",
       "title": "\u05d0\u05d9\u05de\u05d5\u05ea OTP \u05e9\u05dc \u05d0\u05e4\u05d5\u05d8\u05e8\u05d5\u05e4\u05d5\u05e1",
       "default": false,
-      "description": "\u05d0\u05d9\u05e9\u05d5\u05e8 \u05d7\u05d3-\u05e4\u05e2\u05e0\u05d9 \u05e9\u05dc \u05d4\u05d4\u05d5\u05e8\u05d4 \u2014 \u05e0\u05d3\u05e8\u05e9 \u05dc\u05e9\u05d7\u05e7\u05e0\u05d9 \u05e0\u05d5\u05e2\u05e8"
+      "description": "\u05d0\u05d9\u05e9\u05d5\u05e8 \u05d7\u05d3-\u05e4\u05e2\u05de\u05d9 \u05e9\u05dc \u05d4\u05d4\u05d5\u05e8\u05d4 \u2014 \u05e0\u05d3\u05e8\u05e9 \u05dc\u05e9\u05d7\u05e7\u05e0\u05d9 \u05e0\u05d5\u05e2\u05e8"
     },
     "digital_signature_url": {
       "type": "string",
@@ -162,7 +167,7 @@
     "submission_bundle_url": {
       "type": "string",
       "title": "\u05d7\u05d1\u05d9\u05dc\u05ea ZIP \u05de\u05d5\u05db\u05e0\u05d4 \u05dc\u05d4\u05d2\u05e9\u05d4 \u05dc\u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea",
-      "description": "\u05e0\u05d5\u05e6\u05e8 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05db\u05d0\u05e9\u05e8 \u05d4\u05de\u05e0\u05d4\u05dc \u05d4\u05de\u05e7\u05e6\u05d5\u05e2\u05d9 \u05dc\u05d5\u05d7\u05e5 '\u05d4\u05e4\u05e7 ZIP \u05d5\u05d0\u05e9\u05e8 \u05e1\u05d5\u05e4\u05d9'."
+      "description": "\u05e0\u05d5\u05e6\u05e8 \u05d0\u05d5\u05d8\u05d5\u05de\u05d8\u05d9\u05ea \u05db\u05d0\u05e9\u05e8 \u05d4\u05de\u05e0\u05d4\u05dc \u05d4\u05de\u05e7\u05e6\u05d5\u05e2\u05d9 \u05dc\u05d7\u05e5 '\u05d4\u05e4\u05e7 ZIP \u05d5\u05d0\u05e9\u05e8 \u05e1\u05d5\u05e4\u05d9'."
     },
     "player_consent": {
       "type": "boolean",
@@ -215,6 +220,9 @@
           "data.contact_email": "{{user.email}}"
         },
         {
+          "data.club_id": "{{user.data.club_id}}"
+        },
+        {
           "user_condition": {
             "role": "admin"
           }
@@ -232,7 +240,49 @@
       ]
     },
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "director"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "coach"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
+        },
+        {
+          "$and": [
+            {
+              "user_condition": {
+                "role": "club_scout"
+              }
+            },
+            {
+              "data.club_id": "{{user.data.club_id}}"
+            }
+          ]
+        }
+      ]
     },
     "update": {
       "$or": [
