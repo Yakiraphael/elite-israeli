@@ -30,8 +30,8 @@ export default function DocumentUpload({ label, name, value, onChange, required,
 
     setUploading(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      onChange(file_url);
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      onChange(file_uri);
     } catch (err) {
       setError('שגיאה בהעלאת הקובץ');
     }

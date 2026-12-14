@@ -13,7 +13,8 @@ export default function ImportFixturesModal({ club, onClose, onDone }) {
     setUploading(true); setError(''); setResult(null);
     try {
       // 1) העלאת הקובץ לאחסון
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      const file_url = file_uri;
       // 2) שליחה למנוע לייבוא
       const res = await base44.functions.invoke('fixtures-engine', {
         action: 'import',

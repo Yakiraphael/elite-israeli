@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import {
   GitMerge, Loader2, Shield, Activity, CheckCircle2, XCircle,
   Search, FileCheck2, TrendingUp, ArrowRight,
@@ -232,7 +233,7 @@ function ComplianceTab() {
                 {d.rejection_reason && <div className="text-red-400 text-[11px] mt-0.5">{t('bridge.rejectionReason', { reason: d.rejection_reason })}</div>}
               </div>
               <div className="flex gap-2 flex-shrink-0">
-                <a href={d.file_url} target="_blank" rel="noopener noreferrer" className="text-[11px] font-bold text-brand hover:underline">{t('bridge.viewBtn')}</a>
+                <PrivateFileLink entity="PlayerComplianceDoc" recordId={d.id} field="file_url" className="text-[11px] font-bold text-brand hover:underline">{t('bridge.viewBtn')}</PrivateFileLink>
                 {!d.is_verified && <button onClick={() => verify(d, true)} className="text-[11px] font-bold text-green-400 hover:text-green-300">{t('bridge.verifyBtn')}</button>}
                 <button onClick={() => verify(d, false, t('bridge.rejectionDefault'))} className="text-[11px] font-bold text-red-400 hover:text-red-300">{t('bridge.rejectDocBtn')}</button>
               </div>

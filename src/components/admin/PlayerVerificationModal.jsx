@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { X, CheckCircle2, XCircle, ExternalLink } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 export default function PlayerVerificationModal({ player, onClose }) {
   const queryClient = useQueryClient();
@@ -10,10 +11,10 @@ export default function PlayerVerificationModal({ player, onClose }) {
   });
 
   const checks = [
-    { label: 'תעודת זהות', ok: !!player.id_document_url, url: player.id_document_url },
-    ...(!player.is_adult ? [{ label: 'ספח תעודת זהות', ok: !!player.id_suffix_url, url: player.id_suffix_url }] : []),
-    { label: 'תמונת פנים (סלפי)', ok: !!player.selfie_url, url: player.selfie_url },
-    { label: 'אישור רפואי', ok: !!player.medical_certificate_url, url: player.medical_certificate_url },
+    { label: 'תעודת זהות', ok: !!player.id_document_url, url: player.id_document_url, field: 'id_document_url' },
+    ...(!player.is_adult ? [{ label: 'ספח תעודת זהות', ok: !!player.id_suffix_url, url: player.id_suffix_url, field: 'id_suffix_url' }] : []),
+    { label: 'תמונת פנים (סלפי)', ok: !!player.selfie_url, url: player.selfie_url, field: 'selfie_url' },
+    { label: 'אישור רפואי', ok: !!player.medical_certificate_url, url: player.medical_certificate_url, field: 'medical_certificate_url' },
     ...(!player.is_adult ? [
       { label: 'שם הורה/אפוטרופוס', ok: !!player.guardian_name },
       { label: 'ת.ז הורה', ok: !!player.guardian_id },
@@ -45,7 +46,9 @@ export default function PlayerVerificationModal({ player, onClose }) {
                 {c.ok ? <CheckCircle2 size={14} className="text-green-400" /> : <XCircle size={14} className="text-red-400" />}
                 <span className="text-white text-xs">{c.label}</span>
               </div>
-              {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300"><ExternalLink size={13} /></a>}
+              {c.url && (c.field
+                ? <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={c.field} className="text-[#D4AF37] hover:text-amber-300"><ExternalLink size={13} /></PrivateFileLink>
+                : <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300"><ExternalLink size={13} /></a>)}
             </div>
           ))}
           <div className={`flex items-center gap-2 p-2.5 rounded-lg border ${allLegal ? 'border-green-500/20 bg-green-500/5' : 'border-red-500/20 bg-red-500/5'}`}>

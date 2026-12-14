@@ -141,7 +141,8 @@ export default function ContractFillModal({ contract, onClose, onSaved }) {
       setSavedAnnotations(annotations);
       // שמירה ב-vault
       const file = new File([blob], `contract-${contract.id}-filled.pdf`, { type: 'application/pdf' });
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      const file_url = file_uri;
       // עדכון החוזה
       await base44.entities.Contract.update(contract.id, {
         document_url: file_url,

@@ -31,8 +31,8 @@ export default function DetailedOfferModal({ player, onClose }) {
     const f = e.target.files?.[0];
     if (!f) return;
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file: f });
-    setFile(file_url);
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file: f });
+    setFile(file_uri);
     setUploading(false);
   };
 

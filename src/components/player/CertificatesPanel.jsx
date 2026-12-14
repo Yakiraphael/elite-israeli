@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Award, Download, Loader2, Plus } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 export default function CertificatesPanel({ player }) {
   const [certificates, setCertificates] = useState(player.certificates || []);
@@ -10,7 +11,8 @@ export default function CertificatesPanel({ player }) {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    const file_url = file_uri;
     const newCert = { title: file.name.replace(/\.[^/.]+$/, ''), issuer: '', date: new Date().toISOString().slice(0, 10), file_url };
     const updated = [...certificates, newCert];
     await base44.entities.PlayerRegistration.update(player.id, { certificates: updated });
@@ -35,9 +37,9 @@ export default function CertificatesPanel({ player }) {
                 <p className="text-white/40 text-[10px]">{c.issuer && `${c.issuer} · `}{c.date}</p>
               </div>
               {c.file_url && (
-                <a href={c.file_url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
+                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="certificates" index={i} className="text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
                   <Download size={14} />
-                </a>
+                </PrivateFileLink>
               )}
             </div>
           ))}

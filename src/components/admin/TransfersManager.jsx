@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import {
   Loader2, Send, FileText, ShieldAlert, CreditCard, Gavel, CheckCircle2, XCircle,
   UserCheck, Search,
@@ -389,7 +390,7 @@ function ComplianceSection({ p, updateProposal, requestCoachApproval }) {
       {p.document_url && (
         <div className="sm:col-span-2 flex items-center gap-2 bg-[#0D1B2A] border border-white/10 rounded-lg p-3">
           <FileText size={13} className="text-[#D4AF37]" />
-          <a href={p.document_url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] text-xs hover:text-amber-300">צפה במסמך ההצעה המקורי</a>
+          <PrivateFileLink entity="TransferProposal" recordId={p.id} field="document_url" className="text-[#D4AF37] text-xs hover:text-amber-300">צפה במסמך ההצעה המקורי</PrivateFileLink>
         </div>
       )}
     </div>

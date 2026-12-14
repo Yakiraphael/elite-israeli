@@ -134,9 +134,9 @@ export default function OfficialContractSignModal({
           filledFields: [],   // לא מוטמע בלוק אוטומטי — המנהל מילא ידנית בעורך האינטראקטיבי
         });
         const file = new File([blob], `contract-${contract.id}.pdf`, { type: 'application/pdf' });
-        const { file_url } = await base44.integrations.Core.UploadFile({ file });
-        documentUrl = file_url;
-        patch.document_url = file_url;
+        const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+        documentUrl = file_uri;
+        patch.document_url = file_uri;
       } catch (e) {
         console.error('PDF signing failed', e);
         // נמשיך גם אם עריכת ה-PDF נכשלה — החתימה המטא-דאטית עדיין נשמרת

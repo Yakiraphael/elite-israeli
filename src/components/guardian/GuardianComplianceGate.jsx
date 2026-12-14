@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { ShieldCheck, FileText, HeartPulse, UserCheck, KeyRound, Send, Loader2, CheckCircle2, AlertTriangle, ExternalLink, ImageIcon } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import { guardianGatesForPlayer, blockingGates as getBlockingGates, docsReady as checkDocsReady } from '@/lib/minorGuard';
 
 // שער תקינות רגולטורי לחתימת אפוטרופוס על העברת קטין.
@@ -33,6 +34,13 @@ export default function GuardianComplianceGate({ offer, player, guardianUser, on
     medical: HeartPulse,
     media_consent: ImageIcon,
     otp: KeyRound,
+  };
+
+  // Gate → the player field that holds the document, so the link is minted server-side.
+  const PLAYER_FILE_FIELDS = {
+    id_doc: 'id_document_url',
+    id_suffix: 'id_suffix_url',
+    medical: 'medical_certificate_url',
   };
 
   const gates = guardianGatesForPlayer(player, { verified: otpVerified, sent: otpSent }).map(g => ({
@@ -108,11 +116,15 @@ export default function GuardianComplianceGate({ offer, player, guardianUser, on
                 <div className="text-white text-[11px] font-bold">{g.label}</div>
                 <div className="text-white/45 text-[10px] truncate">{g.detail}</div>
               </div>
-              {g.href && (
+              {g.href && (PLAYER_FILE_FIELDS[g.key] ? (
+                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={PLAYER_FILE_FIELDS[g.key]} title="פתח מסמך" className="text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
+                  <ExternalLink size={12} />
+                </PrivateFileLink>
+              ) : (
                 <a href={g.href} target="_blank" rel="noopener noreferrer" title="פתח מסמך" className="text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
                   <ExternalLink size={12} />
                 </a>
-              )}
+              ))}
             </div>
           );
         })}

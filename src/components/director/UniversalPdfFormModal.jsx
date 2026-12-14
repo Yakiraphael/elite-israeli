@@ -71,8 +71,8 @@ export default function UniversalPdfFormModal({
     setUploading(true);
     setError(null);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setUploadedPdfUrl(file_url);
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      setUploadedPdfUrl(file_uri);
     } catch (e) {
       setError('העלאת ה-PDF נכשלה — נא לנסות שנית.');
     } finally {
@@ -86,8 +86,8 @@ export default function UniversalPdfFormModal({
     try {
       const blob = await pdfWithAnnotations({ pdfUrl: effectivePdfUrl, annotations });
       const file = new File([blob], `${formKey}-filled.pdf`, { type: 'application/pdf' });
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setFilledDocUrl(file_url);
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      setFilledDocUrl(file_uri);
     } catch (e) {
       setError('שמירת המסמך נכשלה — נא לנסות שנית.');
     } finally {
@@ -110,9 +110,9 @@ export default function UniversalPdfFormModal({
         filledFields: [],
       });
       const file = new File([blob], `${formKey}-signed.pdf`, { type: 'application/pdf' });
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setFilledDocUrl(file_url);
-      onSaved?.(file_url);
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      setFilledDocUrl(file_uri);
+      onSaved?.(file_uri);
     } catch (e) {
       setError('החתימה נכשלה — נא לנסות שנית.');
     } finally {

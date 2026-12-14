@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { X, Upload, Loader2, FileText, Download, Trash2 } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 const DOC_TYPES = ['טופס העברה חתום', 'אישור רפואי', 'תעודת זהות', 'חוזה', 'אחר'];
 
@@ -21,7 +22,8 @@ export default function PlayerDocumentsModal({ player, onClose }) {
     if (!file || !label.trim()) return;
     setUploading(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      const file_url = file_uri;
       let user = null;
       try { user = await base44.auth.me(); } catch { /* ignore */ }
       const updated = [...docs, {
@@ -89,7 +91,7 @@ export default function PlayerDocumentsModal({ player, onClose }) {
                 </div>
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
-                <a href={d.file_url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300"><Download size={14} /></a>
+                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="documents" index={i} className="text-[#D4AF37] hover:text-amber-300"><Download size={14} /></PrivateFileLink>
                 <button onClick={() => handleRemove(i)} className="text-white/30 hover:text-red-400"><Trash2 size={14} /></button>
               </div>
             </div>

@@ -8,6 +8,7 @@ import {
   Video, Link as LinkIcon, AlertTriangle, Vault, Briefcase, RefreshCw, BarChart3 } from
 'lucide-react';
 import { Link } from 'react-router-dom';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import EliteIdCard from '../EliteIdCard';
 import MentalJourneyChart from './MentalJourneyChart';
 import TransferTrackerPanel from './TransferTrackerPanel';
@@ -343,9 +344,9 @@ export default function PlayerProfileView({ player, events }) {
                 <p className="text-white/40 text-xs mb-5">כל המסמכים הרגולטוריים שלך במקום אחד מאובטח</p>
                 <div className="space-y-3">
                   {[
-                { label: '🪪 תעודת זהות', url: player.id_document_url, status: !!player.id_document_url },
-                { label: '📎 ספח תעודת זהות', url: player.id_suffix_url, status: !!player.id_suffix_url, youthOnly: true },
-                { label: '🩺 אישור רפואי', url: player.medical_certificate_url, status: !!player.medical_certificate_url, expiry: player.medical_expiry_date }].
+                { label: '🪪 תעודת זהות', url: player.id_document_url, field: 'id_document_url', status: !!player.id_document_url },
+                { label: '📎 ספח תעודת זהות', url: player.id_suffix_url, field: 'id_suffix_url', status: !!player.id_suffix_url, youthOnly: true },
+                { label: '🩺 אישור רפואי', url: player.medical_certificate_url, field: 'medical_certificate_url', status: !!player.medical_certificate_url, expiry: player.medical_expiry_date }].
                 filter((d) => !d.youthOnly || !player.is_adult).map((doc, i) =>
                 <div key={i} className={`flex items-center justify-between p-3 rounded-lg border ${doc.status ? 'border-green-500/20 bg-green-500/5' : 'border-red-500/20 bg-red-500/5'}`}>
                       <div className="flex items-center gap-2">
@@ -360,9 +361,9 @@ export default function PlayerProfileView({ player, events }) {
                     }
                       </div>
                       {doc.url &&
-                  <a href={doc.url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] text-xs hover:text-amber-300">
+                  <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={doc.field} className="text-[#D4AF37] text-xs hover:text-amber-300">
                           <Download size={14} />
-                        </a>
+                        </PrivateFileLink>
                   }
                     </div>
                 )}

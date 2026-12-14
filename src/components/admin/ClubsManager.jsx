@@ -3,6 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Building2, Plus, Trash2, Edit2, CheckCircle2, X, Loader2, ShieldCheck, Mail, Phone, MapPin, Award, FileText, Upload, ExternalLink } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
+import { openUploadedFile } from '@/lib/privateFiles';
 
 const TIERS = [
   'Tier 1 — עלית (ליגת העל / בינלאומי)',
@@ -75,8 +77,8 @@ export default function ClubsManager() {
     if (!file) return;
     setUploadingCert(true);
     try {
-      const res = await base44.integrations.Core.UploadFile({ file });
-      setForm(p => ({ ...p, incorporation_certificate_url: res.file_url }));
+      const res = await base44.integrations.Core.UploadPrivateFile({ file });
+      setForm(p => ({ ...p, incorporation_certificate_url: res.file_uri }));
     } catch (err) {
       console.error('cert upload failed', err);
     } finally {
@@ -89,8 +91,8 @@ export default function ClubsManager() {
     if (!file) return;
     setUploadingIfa(true);
     try {
-      const res = await base44.integrations.Core.UploadFile({ file });
-      setForm(p => ({ ...p, ifa_membership_certificate_url: res.file_url }));
+      const res = await base44.integrations.Core.UploadPrivateFile({ file });
+      setForm(p => ({ ...p, ifa_membership_certificate_url: res.file_uri }));
     } catch (err) {
       console.error('ifa cert upload failed', err);
     } finally {
@@ -157,10 +159,10 @@ export default function ClubsManager() {
               {form.incorporation_certificate_url && (
                 <div className="mt-2 flex items-center gap-2 text-[10px]">
                   <CheckCircle2 size={11} className="text-green-400" />
-                  <a href={form.incorporation_certificate_url} target="_blank" rel="noopener noreferrer"
+                  <button type="button" onClick={() => openUploadedFile(form.incorporation_certificate_url)}
                     className="text-green-400 hover:text-green-300 flex items-center gap-1 truncate">
                     תעודה מצורפת <ExternalLink size={9} />
-                  </a>
+                  </button>
                   <button onClick={() => setForm(p => ({ ...p, incorporation_certificate_url: '' }))}
                     className="text-red-400 hover:text-red-300 mr-auto">הסר</button>
                 </div>
@@ -187,10 +189,10 @@ export default function ClubsManager() {
               {form.ifa_membership_certificate_url && (
                 <div className="mt-2 flex items-center gap-2 text-[10px]">
                   <CheckCircle2 size={11} className="text-green-400" />
-                  <a href={form.ifa_membership_certificate_url} target="_blank" rel="noopener noreferrer"
+                  <button type="button" onClick={() => openUploadedFile(form.ifa_membership_certificate_url)}
                     className="text-green-400 hover:text-green-300 flex items-center gap-1 truncate">
                     תעודת חברות מצורפת <ExternalLink size={9} />
-                  </a>
+                  </button>
                   <button onClick={() => setForm(p => ({ ...p, ifa_membership_certificate_url: '' }))}
                     className="text-red-400 hover:text-red-300 mr-auto">הסר</button>
                 </div>
@@ -241,18 +243,18 @@ export default function ClubsManager() {
                   <div className="text-white/30 text-[10px] mt-1 flex items-center gap-2 flex-wrap">
                     <span>{club.subscription_plan || 'FREE'} · {club.club_tier?.split(' — ')[0] || 'Tier 5'} · {club.contact_name || 'אין איש קשר'}</span>
                     {club.incorporation_certificate_url ? (
-                      <a href={club.incorporation_certificate_url} target="_blank" rel="noopener noreferrer"
+                      <PrivateFileLink entity="Club" recordId={club.id} field="incorporation_certificate_url"
                         className="text-green-400 hover:text-green-300 flex items-center gap-0.5">
                         <FileText size={9} /> תעודת רישום
-                      </a>
+                      </PrivateFileLink>
                     ) : (
                       <span className="text-red-400/70 flex items-center gap-0.5"><FileText size={9} /> חסרה תעודת רישום</span>
                     )}
                     {club.ifa_membership_certificate_url ? (
-                      <a href={club.ifa_membership_certificate_url} target="_blank" rel="noopener noreferrer"
+                      <PrivateFileLink entity="Club" recordId={club.id} field="ifa_membership_certificate_url"
                         className="text-[#D4AF37] hover:text-amber-300 flex items-center gap-0.5">
                         <ShieldCheck size={9} /> חברות בהתאחדות
-                      </a>
+                      </PrivateFileLink>
                     ) : (
                       <span className="text-amber-400/60 flex items-center gap-0.5"><ShieldCheck size={9} /> חסרה תעודת חברות</span>
                     )}

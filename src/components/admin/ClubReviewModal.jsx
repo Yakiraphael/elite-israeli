@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { X, ShieldCheck, FileText, Loader2, CheckCircle2, ExternalLink, MapPin, Ruler } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 const OPS = ['ממתין להפעלה', 'בבדיקה', 'פעיל', 'מושעה', 'נדחה'];
 const VERIFY = ['ממתין לאימות', 'מאומת', 'נדחה'];
@@ -123,9 +124,9 @@ export default function ClubReviewModal({ club, user, onClose }) {
                 <div className="pt-1">
                   <div className="text-ink-faint text-[10px] font-bold mb-1">פרוטוקולים נוספים</div>
                   {protocols.map((p, i) => (
-                    <a key={i} href={p.file_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-brand text-[11px] hover:text-amber-300 py-0.5">
+                    <PrivateFileLink key={i} entity="Club" recordId={club.id} field="protocol_documents" index={i} className="flex items-center gap-1 text-brand text-[11px] hover:text-amber-300 py-0.5">
                       <ExternalLink size={10} /> {p.label || `מסמך ${i + 1}`}
-                    </a>
+                    </PrivateFileLink>
                   ))}
                 </div>
               )}

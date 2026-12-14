@@ -10,6 +10,7 @@ import TransparencyDashboard from '@/components/negotiation/TransparencyDashboar
 import NegotiationTimeline from '@/components/negotiation/NegotiationTimeline';
 import { isLoanCategory } from '@/lib/transferDocumentRequirements';
 import { logSecurityEvent } from '@/lib/securityAudit';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 const STATUS_STYLES = {
   'ממתין לאישור הנהלה': { color: 'text-amber-400', bg: 'bg-amber-400/10', border: 'border-amber-400/30', dot: 'bg-amber-400' },
@@ -170,10 +171,10 @@ export default function PlayerOffersPanel({ player }) {
 
                       {/* Document link */}
                       {o.document_url && (
-                        <a href={o.document_url} target="_blank" rel="noopener noreferrer"
+                        <PrivateFileLink entity="TransferProposal" recordId={o.id} field="document_url"
                           className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 transition-colors border-t border-white/10 pt-3">
                           <FileText size={13} /> צפה במסמך ההצעה המקורי
-                        </a>
+                        </PrivateFileLink>
                       )}
 
                       {/* Self-manage CTA */}

@@ -4,6 +4,7 @@ import { base44 } from '@/api/base44Client';
 import { Upload, PenLine, CheckCircle2, Clock, Loader2, FileCheck2 } from 'lucide-react';
 import { REQUIRED_DOCS } from '@/lib/transferDocumentRequirements';
 import DigitalSignDocModal from './DigitalSignDocModal';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 export default function TransferDocumentsChecklist({ transferId, category }) {
   const [signDoc, setSignDoc] = useState(null);
@@ -24,7 +25,8 @@ export default function TransferDocumentsChecklist({ transferId, category }) {
   const handleUploadFile = async (docConfig, file) => {
     if (!file) return;
     setUploadingType(docConfig.doc_type);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    const file_url = file_uri;
     await base44.entities.TransferDocument.create({
       transfer_id: transferId,
       transfer_category: category,
@@ -62,9 +64,9 @@ export default function TransferDocumentsChecklist({ transferId, category }) {
               </div>
               {saved ? (
                 saved.file_url ? (
-                  <a href={saved.file_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[10px] text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
+                  <PrivateFileLink entity="TransferDocument" recordId={saved.id} field="file_url" className="flex items-center gap-1 text-[10px] text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
                     <FileCheck2 size={12} /> צפה
-                  </a>
+                  </PrivateFileLink>
                 ) : (
                   <span className="text-[10px] text-green-400 font-bold flex-shrink-0">✓ נחתם</span>
                 )

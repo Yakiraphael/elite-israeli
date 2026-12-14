@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, ExternalLink, User, Phone, Mail, FileText, Shield, HeartPulse, Calendar, Ruler, Weight, Award, CreditCard } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 // פופאפ רישום מלא: מציג את כל שדות טופס הרישום של השחקן, מסמכים מצורפים (כולל אפוטרופוס) וכרטיס אפוטרופוס — מותאם רזולוציה ונפתח בלחיצה.
 // "שני צדדי המטבע": גם תצוגת פרטים מלאת רישום וגם הצגת המסמכים באותו מסך.
@@ -7,10 +8,10 @@ export default function PlayerRegistrationFullModal({ player, onClose }) {
   if (!player) return null;
 
   const docs = [
-    { label: 'תעודת זהות', url: player.id_document_url },
-    { label: 'ספח ת.ז (קטין)', url: player.id_suffix_url, minorOnly: true },
-    { label: 'תמונת פנים (סלפי)', url: player.selfie_url },
-    { label: 'אישור רפואי', url: player.medical_certificate_url, medical: true },
+    { label: 'תעודת זהות', url: player.id_document_url, field: 'id_document_url' },
+    { label: 'ספח ת.ז (קטין)', url: player.id_suffix_url, field: 'id_suffix_url', minorOnly: true },
+    { label: 'תמונת פנים (סלפי)', url: player.selfie_url, field: 'selfie_url' },
+    { label: 'אישור רפואי', url: player.medical_certificate_url, field: 'medical_certificate_url', medical: true },
   ].filter(d => !d.minorOnly || !player.is_adult);
 
   const extraDocs = Array.isArray(player.documents) ? player.documents : [];
@@ -80,13 +81,13 @@ export default function PlayerRegistrationFullModal({ player, onClose }) {
           <Block title="מסמכים מצורפים" icon={FileText}>
             <div className="space-y-2">
               {docs.map(d => (
-                <DocRow key={d.label} label={d.label} url={d.url} medical={d.medical} />
+                <DocRow key={d.label} label={d.label} url={d.url} medical={d.medical} entity="PlayerRegistration" recordId={player.id} field={d.field} />
               ))}
               {extraDocs.length > 0 && (
                 <div className="pt-2">
                   <div className="text-white/40 text-[10px] font-bold mb-1">מסמכים נוספים ({extraDocs.length})</div>
                   {extraDocs.map((d, i) => (
-                    <DocRow key={i} label={d.label || `מסמך ${i + 1}`} url={d.file_url} sub={d.doc_type} />
+                    <DocRow key={i} label={d.label || `מסמך ${i + 1}`} url={d.file_url} sub={d.doc_type} entity="PlayerRegistration" recordId={player.id} field="documents" index={i} />
                   ))}
                 </div>
               )}
@@ -94,7 +95,7 @@ export default function PlayerRegistrationFullModal({ player, onClose }) {
                 <div className="pt-2">
                   <div className="text-white/40 text-[10px] font-bold mb-1">תעודות והישגים — Trophy Room ({certs.length})</div>
                   {certs.map((c, i) => (
-                    <DocRow key={i} label={`${c.title}${c.issuer ? ` · ${c.issuer}` : ''}${c.date ? ` · ${c.date}` : ''}`} url={c.file_url} />
+                    <DocRow key={i} label={`${c.title}${c.issuer ? ` · ${c.issuer}` : ''}${c.date ? ` · ${c.date}` : ''}`} url={c.file_url} entity="PlayerRegistration" recordId={player.id} field="certificates" index={i} />
                   ))}
                 </div>
               )}
@@ -161,7 +162,7 @@ function Info({ label, value, ltr, icon: Icon, span2 }) {
   );
 }
 
-function DocRow({ label, url, sub, medical }) {
+function DocRow({ label, url, sub, medical, entity, recordId, field, index }) {
   return (
     <div className="flex items-center justify-between bg-white/5 border border-white/10 rounded-md px-3 py-2">
       <div className="flex items-center gap-2 min-w-0">
@@ -171,9 +172,9 @@ function DocRow({ label, url, sub, medical }) {
         <span className="text-white/70 text-[11px] truncate">{label}{sub ? ` · ${sub}` : ''}</span>
       </div>
       {url ? (
-        <a href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[#D4AF37] text-[10px] font-bold hover:text-amber-300 flex-shrink-0">
+        <PrivateFileLink entity={entity} recordId={recordId} field={field} index={index} className="flex items-center gap-1 text-[#D4AF37] text-[10px] font-bold hover:text-amber-300 flex-shrink-0">
           צפה <ExternalLink size={10} />
-        </a>
+        </PrivateFileLink>
       ) : (
         <span className="text-red-400 text-[10px] font-bold flex-shrink-0">חסר</span>
       )}

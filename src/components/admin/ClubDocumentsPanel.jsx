@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Building2, Plus, Trash2, Edit2, CheckCircle2, X, Loader2, ShieldCheck,
@@ -158,8 +159,8 @@ function DocumentRow({ club, doc }) {
 
   const upload = useMutation({
     mutationFn: async (file) => {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      return base44.entities.Club.update(club.id, { [doc.key]: file_url });
+      const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+      return base44.entities.Club.update(club.id, { [doc.key]: file_uri });
     },
     onMutate: () => setUploading(true),
     onSuccess: () => {
@@ -193,10 +194,10 @@ function DocumentRow({ club, doc }) {
 
           {doc.value ? (
             <div className="mt-2 flex items-center gap-2 flex-wrap">
-              <a href={doc.value} target="_blank" rel="noopener noreferrer"
+              <PrivateFileLink entity="Club" recordId={club.id} field={doc.key}
                 className="flex items-center gap-1 text-green-400 hover:text-green-300 text-[11px] font-bold">
                 <ExternalLink size={11} /> צפה במסמך
-              </a>
+              </PrivateFileLink>
               <button
                 onClick={() => upload.mutate}
                 className="hidden"

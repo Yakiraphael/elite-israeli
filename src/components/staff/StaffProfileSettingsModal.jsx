@@ -63,7 +63,8 @@ export default function StaffProfileSettingsModal({ onClose }) {
     const file = e.target.files?.[0];
     if (!file || !record || !certTitle.trim()) return;
     setUploading(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
+    const file_url = file_uri;
     const updated = [...(record.certificates || []), { title: certTitle.trim(), file_url }];
     await base44.entities.ClubUser.update(record.id, { certificates: updated });
     setRecord(r => ({ ...r, certificates: updated }));
