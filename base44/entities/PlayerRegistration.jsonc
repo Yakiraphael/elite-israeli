@@ -1922,8 +1922,7 @@
   "required": [
     "full_name",
     "phone",
-    "position",
-    "event_id"
+    "position"
   ],
   "rls": {
     "create": {
@@ -1960,9 +1959,23 @@
         {
           "$and": [
             {
-              "user_condition": {
-                "role": "user"
-              }
+              "$or": [
+                {
+                  "user_condition": {
+                    "role": "user"
+                  }
+                },
+                {
+                  "user_condition": {
+                    "role": "player"
+                  }
+                },
+                {
+                  "user_condition": {
+                    "role": "parent"
+                  }
+                }
+              ]
             },
             {
               "$or": [
