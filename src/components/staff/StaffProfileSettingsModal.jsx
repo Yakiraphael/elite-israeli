@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
 import { X, Loader2, Upload, Trash2, Check, AlertCircle } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import NotificationPrefsFields from '../NotificationPrefsFields';
 
 const ALL_NOTIFICATION_OPTIONS = [
@@ -139,7 +140,7 @@ export default function StaffProfileSettingsModal({ onClose }) {
               <div className="space-y-2 mb-3">
                 {(record.certificates || []).map((c, i) => (
                   <div key={i} className="flex items-center justify-between bg-[#0D1B2A] border border-white/10 rounded-sm px-3 py-2">
-                    <a href={c.file_url} target="_blank" rel="noopener noreferrer" className="text-white text-xs hover:text-[#D4AF37] truncate">{c.title}</a>
+                    <PrivateFileLink entity="ClubUser" recordId={record.id} field="certificates" index={i} className="text-white text-xs hover:text-[#D4AF37] truncate text-right">{c.title}</PrivateFileLink>
                     <button onClick={() => removeCert(i)} className="touch-44"><Trash2 size={13} className="text-red-400 hover:text-red-300 flex-shrink-0" /></button>
                   </div>
                 ))}
