@@ -13,25 +13,42 @@ const ROLE_LABELS = {
   admin: 'מנהל מערכת',
 };
 
+const NEEDS_CLUB = ['coach', 'director'];
+
 // בקשות תפקיד: משתמש חדש בוחר תפקיד, ומנהל מערכת מאשר או דוחה כאן. התפקיד עצמו נקבע בצד השרת.
 export default function RoleRequestsPanel() {
   const queryClient = useQueryClient();
   const [busyId, setBusyId] = useState(null);
   const [error, setError] = useState('');
+  const [clubFor, setClubFor] = useState({});
 
   const { data: requests = [], isLoading } = useQuery({
     queryKey: ['role-requests'],
     queryFn: () => base44.entities.RoleChangeRequest.list('-created_date', 100),
   });
 
+  const { data: clubs = [] } = useQuery({
+    queryKey: ['role-requests-clubs'],
+    queryFn: () => base44.entities.Club.list('name', 200),
+  });
+
   const pending = requests.filter((r) => r.status === 'ממתין');
   const handled = requests.filter((r) => r.status !== 'ממתין').slice(0, 20);
 
   const decide = async (request, decision) => {
+    const needsClub = NEEDS_CLUB.includes(request.requested_role);
+    if (decision === 'approve' && needsClub && !clubFor[request.id]) {
+      setError('לפני אישור מאמן או מנהל מקצועי, בחר את המועדון שלו.');
+      return;
+    }
     setBusyId(request.id);
     setError('');
     try {
-      await base44.functions.invoke('approve-role-request', { request_id: request.id, decision });
+      await base44.functions.invoke('approve-role-request', {
+        request_id: request.id,
+        decision,
+        ...(decision === 'approve' && needsClub ? { club_id: clubFor[request.id] } : {}),
+      });
       await queryClient.invalidateQueries({ queryKey: ['role-requests'] });
     } catch (e) {
       console.error(e);
@@ -71,6 +88,17 @@ export default function RoleRequestsPanel() {
                   {r.created_date ? ` · ${new Date(r.created_date).toLocaleDateString('he-IL')}` : ''}
                 </div>
                 {r.reason && <div className="text-ink-faint text-xs mt-1">{r.reason}</div>}
+                {NEEDS_CLUB.includes(r.requested_role) && (
+                  <select
+                    aria-label="מועדון"
+                    value={clubFor[r.id] || ''}
+                    onChange={(e) => setClubFor((prev) => ({ ...prev, [r.id]: e.target.value }))}
+                    className="mt-2 w-full md:w-64 min-h-[40px] rounded-lg bg-surface border border-hairline text-ink text-sm px-2"
+                  >
+                    <option value="">בחר מועדון…</option>
+                    {clubs.map((c) => <option key={c.id} value={c.id}>{c.name || c.id}</option>)}
+                  </select>
+                )}
               </div>
               <div className="flex gap-2 flex-shrink-0">
                 <button type="button" disabled={busyId === r.id} onClick={() => decide(r, 'approve')}
