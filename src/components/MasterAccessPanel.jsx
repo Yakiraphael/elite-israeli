@@ -16,11 +16,11 @@ const DASHBOARDS = [
   { label: 'ניהול גשר — נוער מקצועני', path: '/bridge', icon: GitMerge, color: '#22C55E', note: 'מעבר מבוקר עממי→מקצועי' },
   { label: 'Super Admin — אישור מועדונים', path: '/super-admin', icon: Building2, color: '#A855F7', note: 'קליטת מועדונים חדשים' },
   { label: 'מנוע QA רגולטורי', path: '/qa-engine', icon: Flag, color: '#F97316', note: 'סריקות תאימות אוטומטיות' },
-  { label: 'דשבורד מנהל מקצועי', path: '/director', icon: Crown, color: '#EF4444', note: 'סיסמה: elite2025' },
-  { label: 'דשבורד סקאוטינג', path: '/scouting', icon: Search, color: '#8B5CF6', note: 'גישה חופשית' },
-  { label: 'דשבורד מאמן', path: '/coach', icon: LayoutDashboard, color: '#10B981', note: 'גישה חופשית' },
-  { label: 'פאנל ניהול (אירועים/שחקנים)', path: '/admin', icon: Settings, color: '#3B82F6', note: 'סיסמה: elite2025' },
-  { label: 'פורטל אפוטרופוס', path: '/guardian-portal', icon: Users, color: '#F59E0B', note: 'גישת בדיקה — הורה/אפוטרופוס' },
+  { label: 'דשבורד מנהל מקצועי', path: '/director', icon: Crown, color: '#EF4444', note: 'מנהל מקצועי ומנהל מערכת' },
+  { label: 'דשבורד סקאוטינג', path: '/scouting', icon: Search, color: '#8B5CF6', note: 'סקאוטר, מנהל מקצועי ומנהל מערכת' },
+  { label: 'דשבורד מאמן', path: '/coach', icon: LayoutDashboard, color: '#10B981', note: 'מאמנים ומנהלי מערכת' },
+  { label: 'פאנל ניהול (אירועים/שחקנים)', path: '/admin', icon: Settings, color: '#3B82F6', note: 'מנהלי מערכת בלבד' },
+  { label: 'פורטל אפוטרופוס', path: '/guardian-portal', icon: Users, color: '#F59E0B', note: 'הורה / אפוטרופוס' },
 ];
 
 export default function MasterAccessPanel({ user, navigate, onContinueNormal, onLogout }) {

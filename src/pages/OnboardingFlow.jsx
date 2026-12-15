@@ -69,7 +69,7 @@ export default function OnboardingFlow() {
         <Link to="/" className="flex items-center gap-2 text-sm font-bold hover:opacity-80 transition-opacity" style={{ color: GOLD }}>
           <ArrowRight size={16} /> חזרה לאתר
         </Link>
-        <img src={LOGO_URL} alt="עילית ישראלית" className="h-10" />
+        <img src={LOGO_URL} alt="עילית ישראלית" className="h-14 md:h-16" />
       </div>
 
       <div className="flex-1 flex items-center justify-center px-6 py-12">

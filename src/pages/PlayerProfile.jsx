@@ -16,14 +16,24 @@ export default function PlayerProfile({ registerOnly = false }) {
     queryFn: () => base44.entities.TeamEvent.filter({ is_active: true }, 'date_start', 20),
   });
 
-  const { data: directPlayer, isLoading: loadingDirect } = useQuery({
+  const { data: directPlayer, isLoading: loadingDirect, isError: directError } = useQuery({
     queryKey: ['player-by-id', playerId],
     queryFn: () => base44.entities.PlayerRegistration.get(playerId),
     enabled: !!playerId,
+    retry: false,
   });
 
   if (playerId) {
-    if (loadingDirect || !directPlayer) {
+    if (!loadingDirect && (directError || !directPlayer)) {
+      return (
+        <div className="min-h-screen bg-[#0D1B2A] flex flex-col items-center justify-center gap-4 px-6 text-center" dir="rtl">
+          <p className="text-white font-bold text-lg">פרופיל השחקן לא נמצא</p>
+          <p className="text-white/60 text-sm max-w-sm">ייתכן שהקישור שגוי, שהפרופיל הוסר או שאין לך הרשאה לצפות בו.</p>
+          <a href="/" className="min-h-[44px] px-5 rounded-xl bg-elite-gold text-elite-navy font-black text-sm flex items-center">חזרה למסך הראשי</a>
+        </div>
+      );
+    }
+    if (loadingDirect) {
       return (
         <div className="min-h-screen bg-[#0D1B2A] flex items-center justify-center" dir="rtl">
           <div className="w-8 h-8 border-4 border-white/10 border-t-elite-gold rounded-full animate-spin" />

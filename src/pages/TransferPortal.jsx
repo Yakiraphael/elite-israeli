@@ -181,11 +181,11 @@ function WelcomeScreen({ onLogin, onSignup }) {
         </button>
         <button onClick={onLogin}
           className="w-full min-h-[48px] font-black text-base py-4 rounded-xl flex items-center justify-center gap-3 border transition-all text-ink border-hairline-strong hover:bg-panel">
-          <Lock size={18} /> התחברות עם מייל וסיסמה
+          <Lock size={18} /> התחברות למשתמש קיים
         </button>
         <p className="text-xs text-ink-faint leading-relaxed">
           הרשמה — משתמש חדש, בחירת תפקיד ומילוי טופס רישום.<br />
-          התחברות — משתמש קיים, עם המייל והסיסמה שקיבלת בהודעת המייל.
+          התחברות — משתמש קיים, עם חשבון גוגל או עם מייל וסיסמה. מסך ההתחברות של Base44 מוצג כרגע באנגלית.
         </p>
       </div>
 
