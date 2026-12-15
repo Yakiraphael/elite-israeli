@@ -76,11 +76,23 @@ export default async function(req: Request): Promise<Response> {
     // ---------- import (ייבוא קובץ חיצוני + מיפוי לסכמה) ----------
     if (action === 'import') {
       if (!canManage) return Response.json({ error: 'Forbidden — ייבוא מותר למנהל מקצועי/אדמין' }, { status: 403 });
-      const { file_url, club_id, club_name } = body;
-      if (!file_url) return Response.json({ error: 'נדרש file_url' }, { status: 400 });
+      const { club_id, club_name } = body;
+      const fileRef: string = body.file_uri || body.file_url || '';
+      if (!fileRef) return Response.json({ error: 'נדרש קובץ לייבוא' }, { status: 400 });
+
+      // הקובץ מועלה לאחסון פרטי (file_uri). יוצרים קישור חתום קצר-טווח רק לצורך החילוץ.
+      let extractUrl = fileRef;
+      if (!/^https?:\/\//i.test(fileRef)) {
+        const signed = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({
+          file_uri: fileRef,
+          expires_in: 300,
+        });
+        extractUrl = signed?.signed_url;
+        if (!extractUrl) return Response.json({ error: 'לא ניתן לפתוח את הקובץ שהועלה' }, { status: 400 });
+      }
 
       const extract = await base44.asServiceRole.integrations.Core.ExtractDataFromUploadedFile({
-        file_url,
+        file_url: extractUrl,
         json_schema: {
           type: 'object',
           properties: {
