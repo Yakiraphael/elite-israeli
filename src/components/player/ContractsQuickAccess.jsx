@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { FileText, Download, Loader2, PenLine } from 'lucide-react';
@@ -50,9 +51,9 @@ export default function ContractsQuickAccess({ playerId }) {
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   {c.document_url && (
-                    <a href={c.document_url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300" title="הורד חוזה">
+                    <PrivateFileLink entity="Contract" recordId={c.id} field="document_url" className="text-[#D4AF37] hover:text-amber-300" title="הורד חוזה">
                       <Download size={14} />
-                    </a>
+                    </PrivateFileLink>
                   )}
                   {!fullySigned && (
                     <button onClick={() => setSigning(c)} className="flex items-center gap-1 text-[10px] font-bold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-1 rounded-full hover:bg-[#D4AF37]/25 transition-colors">
