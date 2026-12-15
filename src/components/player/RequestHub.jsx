@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -104,9 +105,9 @@ function RequestRow({ req }) {
             <p className="text-white/60 text-xs leading-relaxed">{req.details}</p>
             {req.requested_date && <p className="text-white/30 text-xs">📅 תאריך מבוקש: {req.requested_date}</p>}
             {req.attachment_url && (
-              <a href={req.attachment_url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] text-xs flex items-center gap-1 hover:text-amber-300">
+              <PrivateFileLink entity="PlayerRequest" recordId={req.id} field="attachment_url" className="text-[#D4AF37] text-xs flex items-center gap-1 hover:text-amber-300">
                 <FileText size={12} /> קובץ מצורף
-              </a>
+              </PrivateFileLink>
             )}
             {req.manager_notes && (
               <div className="bg-[#1B263B] border border-white/10 rounded p-3">
