@@ -997,7 +997,42 @@
         "Promotion Ready",
         "Archived"
       ],
-      "default": "Watchlist"
+      "default": "Watchlist",
+      "rls": {
+        "update": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "scout_log": {
       "type": "string",
