@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Trophy, Loader2 } from 'lucide-react';
 import { StandingsTable } from '@/pages/LeagueStudio.jsx';
+import { getUserClubId } from '@/lib/clubScope';
 
 // טבלת ליגה חיה למאמן — מאותחל מהקבוצה הפעילה של המאמן (גילאי/שנתון).
 export default function LeagueStandingsCard({ teamId }) {
@@ -22,7 +23,7 @@ export default function LeagueStandingsCard({ teamId }) {
 
   // 2. טבלת ליגה ממונוע הליגה (clubId מתקבל מפרט המאמן — מקושר לקבוצה)
   const { data: me } = useQuery({ queryKey: ['me'], queryFn: () => base44.auth.me() });
-  const clubId = me?.club_id || team?.club_id;
+  const clubId = getUserClubId(me) || team?.club_id;
   const ag = ageGroup || team?.age_group || '';
 
   const { data: rows, isLoading } = useQuery({

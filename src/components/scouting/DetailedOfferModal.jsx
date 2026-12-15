@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2, Loader2, Send, Upload, X, Info, Baby, User, Calendar, Repeat } from 'lucide-react';
 import { TRANSFER_CATEGORIES } from '@/lib/transferDocumentRequirements';
 import MobileSelect from '@/components/mobile/MobileSelect';
+import { getUserClubId } from '@/lib/clubScope';
 
 const CURRENCY_SYMBOLS = { ILS: '₪', EUR: '€', USD: '$', GBP: '£' };
 
@@ -59,7 +60,7 @@ export default function DetailedOfferModal({ player, onClose }) {
       : 'מאושר — ממתין לשחקן (בוגר)';  // בוגר — ישירות לאישור השחקן
 
     await base44.entities.TransferProposal.create({
-      club_id: me?.data?.club_id || '',
+      club_id: getUserClubId(me) || '',
       club_name: form.club_name || 'מועדון לא צוין',
       contact_name: form.contact_name,
       contact_email: form.contact_email,

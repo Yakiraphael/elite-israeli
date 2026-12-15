@@ -6,6 +6,7 @@ import ContractFillModal from '../contracts/ContractFillModal';
 import { getContractForms, getOfficialForm } from '@/lib/ifaOfficialForms';
 import { signatureStatus } from '@/lib/contractTemplates';
 import OfficialContractSignModal from '../contracts/OfficialContractSignModal';
+import { getUserClubId } from '@/lib/clubScope';
 
 function daysLeft(d) {
   if (!d) return null;
@@ -217,7 +218,7 @@ function CreateContractModal({ onClose }) {
       const contract = await base44.entities.Contract.create({
         player_id: playerData?.id || '',
         player_name: playerData?.full_name || search,
-        club_id: playerData?.club_id || user?.data?.club_id || '',
+        club_id: playerData?.club_id || getUserClubId(user) || '',
         contract_type: selectedForm?.category === 'coach_contract' ? 'חוזה מאמן' : salary ? 'חוזה מקצועי' : 'חוזה חובבני',
         ifa_template_key: selectedFormKey,
         ifa_form_reference: selectedForm?.label,
@@ -240,7 +241,7 @@ function CreateContractModal({ onClose }) {
           : (ageFlag ? 'בוגרים - תוך ארצי' : 'העברת נוער');
         try {
           transferProposal = await base44.entities.TransferProposal.create({
-            club_id: playerData?.club_id || user?.data?.club_id || '',
+            club_id: playerData?.club_id || getUserClubId(user) || '',
             club_name: clubName || playerData.team_name || 'מועדון קולט',
             contact_name: user?.full_name || 'מנהל מקצועי',
             player_elite_id: playerData.elite_id || playerData.id,

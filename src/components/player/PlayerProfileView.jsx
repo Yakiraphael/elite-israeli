@@ -26,6 +26,7 @@ import PlayerNotificationSettingsModal from './PlayerNotificationSettingsModal';
 import { Lock, Settings } from 'lucide-react';
 import PlayerEvaluationSummary from './PlayerEvaluationSummary';
 import FootballBalls from './FootballBalls';
+import { getUserClubId } from '@/lib/clubScope';
 
 const LOGO_URL = 'https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png';
 
@@ -245,7 +246,7 @@ export default function PlayerProfileView({ player, events }) {
               {/* שורה 1 — פרטים אישיים | כרטיס אולטימטיבי | סטטוס מקצועי */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <PersonalInfoPanel player={player} />
-                <UltimatePlayerCard player={player} clubId={currentUser?.data?.club_id} />
+                <UltimatePlayerCard player={player} clubId={getUserClubId(currentUser)} />
                 {/* כרטיס סטטוס מקצועי */}
                 <div className="bg-[#1B263B] border border-white/10 rounded-lg p-4">
                     <div className="flex items-center justify-between mb-4">

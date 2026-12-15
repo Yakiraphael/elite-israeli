@@ -28,6 +28,7 @@ import { useTranslation } from '@/lib/i18n/LanguagesContext';
 import PullToRefresh from '@/components/mobile/PullToRefresh';
 import MobileBottomNav from '@/components/mobile/MobileBottomNav';
 import { useTabScrollMemory } from '@/hooks/useTabScrollMemory';
+import { getUserClubId } from '@/lib/clubScope';
 
 function calcDaysLeft(d) {
   if (!d) return null;
@@ -81,7 +82,7 @@ function DashboardContent() {
     queryFn: async () => {
       let me = null;
       try { me = await base44.auth.me(); } catch { /* */ }
-      if (me?.club_id) return base44.entities.Team.filter({ club_id: me.club_id }, 'name', 50);
+      if (getUserClubId(me)) return base44.entities.Team.filter({ club_id: getUserClubId(me) }, 'name', 50);
       return base44.entities.Team.list('-name', 50);
     },
   });

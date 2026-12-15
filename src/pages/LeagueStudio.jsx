@@ -7,6 +7,7 @@ import {
   CheckCircle2, Save, Settings2, Flag,
 } from 'lucide-react';
 import MobileSelect from '@/components/mobile/MobileSelect';
+import { getUserClubId } from '@/lib/clubScope';
 
 const call = (action, payload = {}) => base44.functions.invoke('league-engine', { action, ...payload }).then(r => r.data);
 
@@ -23,7 +24,7 @@ export default function LeagueStudio() {
 
   useQuery({
     queryKey: ['league-me'],
-    queryFn: async () => { const u = await base44.auth.me(); setClub({ id: u.club_id, name: u.full_name || '' }); return u; },
+    queryFn: async () => { const u = await base44.auth.me(); setClub({ id: getUserClubId(u), name: u.full_name || '' }); return u; },
   });
 
   useQuery({

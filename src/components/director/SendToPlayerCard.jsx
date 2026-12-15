@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Send, Loader2, Check, ChevronDown, ChevronUp, User, Baby } from 'lucide-react';
 import { getOfficialForm } from '@/lib/ifaOfficialForms';
+import { getUserClubId } from '@/lib/clubScope';
 
 // כרטיס "שליחת מסמך לשחקן לחתימה דרך המערכת" — מופיע בעורך התבניות לאחר מילוי המסמך.
 // יוצר רשומת Contract עם document_url מקושר + Notification לשחקן/הורה
@@ -51,7 +52,7 @@ export default function SendToPlayerCard({ documentUrl, documentLabel, formKey }
       const contract = await base44.entities.Contract.create({
         player_id: playerData.id,
         player_name: playerData.full_name,
-        club_id: playerData?.club_id || user?.data?.club_id || '',
+        club_id: playerData?.club_id || getUserClubId(user) || '',
         contract_type: form?.category === 'coach_contract' ? 'חוזה מאמן'
           : formIsTransfer ? 'טופס העברה'
           : formIsPlayerContract ? 'חוזה שחקן'
@@ -76,7 +77,7 @@ export default function SendToPlayerCard({ documentUrl, documentLabel, formKey }
             ? (ageFlag ? 'השאלה - בוגרים - תוך ארצי' : 'השאלת נוער')
             : (ageFlag ? 'בוגרים - תוך ארצי' : 'העברת נוער');
           transferProposal = await base44.entities.TransferProposal.create({
-            club_id: playerData?.club_id || user?.data?.club_id || '',
+            club_id: playerData?.club_id || getUserClubId(user) || '',
             club_name: clubName || playerData.team_name || 'מועדון קולט',
             contact_name: user?.full_name || 'מנהל מקצועי',
             player_elite_id: playerData.elite_id || playerData.id,
