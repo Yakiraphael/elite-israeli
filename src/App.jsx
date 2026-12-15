@@ -2,7 +2,6 @@ import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes, useLocation, Navigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { lazy, Suspense } from 'react';
 const PageNotFound = lazy(() => import('./lib/PageNotFound'));
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -57,15 +56,7 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location.pathname.split('/')[1] || 'root'}
-        initial={{ opacity: 0, x: 30 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -30 }}
-        transition={{ duration: 0.18, ease: "easeInOut" }}
-        className="overflow-x-hidden"
-      >
+    <div className="overflow-x-hidden">
       <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center"><div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div></div>}>
       <Routes location={location}>
       <Route path="/" element={<RoleHome />} />
@@ -92,8 +83,7 @@ const AuthenticatedApp = () => {
       <Route path="*" element={<PageNotFound />} />
         </Routes>
       </Suspense>
-      </motion.div>
-    </AnimatePresence>
+    </div>
   );
 };
 
