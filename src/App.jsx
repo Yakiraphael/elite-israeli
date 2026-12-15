@@ -15,7 +15,7 @@ const SITE_URL = 'https://elite-cic.com';
 const ExternalRedirect = ({ to }) => { window.location.replace(to); return null; };
 // Add page imports here — code-split for bundle optimization
 const PlayerProfile = lazy(() => import('./pages/PlayerProfile'));
-const AdminPanel = lazy(() => import('./pages/AdminPanel'));
+const AdminHub = lazy(() => import('./pages/AdminHub'));
 const TransferPortal = lazy(() => import('./pages/TransferPortal'));
 const ClubRegistration = lazy(() => import('./pages/ClubRegistration'));
 const ScoutingArena = lazy(() => import('./pages/ScoutingArena'));
@@ -25,12 +25,9 @@ const CoachRoster = lazy(() => import('./pages/CoachRoster'));
 const DirectorDashboard = lazy(() => import('./pages/DirectorDashboard'));
 const SignContract = lazy(() => import('./pages/SignContract'));
 const GuardianPortal = lazy(() => import('./pages/GuardianPortal'));
-const SuperAdminPanel = lazy(() => import('./pages/SuperAdminPanel'));
 const ScheduleStudio = lazy(() => import('./pages/ScheduleStudio'));
 const BridgeStudio = lazy(() => import('./pages/BridgeStudio'));
-const OwnerHub = lazy(() => import('./pages/OwnerHub'));
 const LeagueStudio = lazy(() => import('./pages/LeagueStudio'));
-const QaEnginePanel = lazy(() => import('./components/admin/QaEnginePanel'));
 const ReportStudio = lazy(() => import('./components/reports/ReportStudio'));
 
 const AuthenticatedApp = () => {
@@ -72,7 +69,7 @@ const AuthenticatedApp = () => {
       <Routes location={location}>
       <Route path="/" element={<Navigate to="/transfer-portal" replace />} />
       <Route path="/player-profile" element={<PlayerProfile />} />
-      <Route path="/admin" element={<RoleGuard roles={['admin']}><AdminPanel /></RoleGuard>} />
+      <Route path="/admin" element={<RoleGuard roles={['admin']}><AdminHub /></RoleGuard>} />
       <Route path="/transfer-portal" element={<TransferPortal />} />
       <Route path="/pricing" element={<ExternalRedirect to={`${SITE_URL}/pricing`} />} />
       <Route path="/faq" element={<ExternalRedirect to={`${SITE_URL}/faq`} />} />
@@ -84,11 +81,11 @@ const AuthenticatedApp = () => {
       <Route path="/director/*" element={<RoleGuard roles={['admin', 'director']}><DirectorDashboard /></RoleGuard>} />
       <Route path="/sign-contract" element={<SignContract />} />
       <Route path="/guardian-portal" element={<GuardianPortal />} />
-      <Route path="/qa-engine" element={<RoleGuard roles={['admin']}><QaEnginePanel /></RoleGuard>} />
-      <Route path="/super-admin" element={<RoleGuard roles={['admin']}><SuperAdminPanel /></RoleGuard>} />
+      <Route path="/qa-engine" element={<Navigate to="/admin?tab=qa" replace />} />
+      <Route path="/super-admin" element={<Navigate to="/admin?tab=onboarding" replace />} />
       <Route path="/schedule" element={<RoleGuard roles={['admin', 'director', 'coach']}><ScheduleStudio /></RoleGuard>} />
       <Route path="/bridge" element={<RoleGuard roles={['admin', 'director']}><BridgeStudio /></RoleGuard>} />
-      <Route path="/owner" element={<RoleGuard roles={['admin']}><OwnerHub /></RoleGuard>} />
+      <Route path="/owner" element={<Navigate to="/admin?tab=overview" replace />} />
       <Route path="/league" element={<RoleGuard roles={['admin', 'director', 'coach']}><LeagueStudio /></RoleGuard>} />
       <Route path="/reports" element={<RoleGuard roles={['admin', 'director', 'coach']}><ReportStudio /></RoleGuard>} />
       <Route path="*" element={<PageNotFound />} />

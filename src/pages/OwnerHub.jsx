@@ -50,10 +50,10 @@ const SYSTEMS = [
   { label: 'owner.bridge', path: '/bridge', icon: GitMerge, color: '#22C55E', cat: 'professional' },
   { label: 'owner.schedule', path: '/schedule', icon: CalendarDays, color: '#0EA5E9', cat: 'technical' },
   { label: 'owner.league', path: '/league', icon: Trophy, color: '#F59E0B', cat: 'technical' },
-  { label: 'owner.superAdmin', path: '/super-admin', icon: Building2, color: '#A855F7', cat: 'bureaucratic' },
+  { label: 'owner.superAdmin', path: '/admin?tab=onboarding', icon: Building2, color: '#A855F7', cat: 'bureaucratic' },
   { label: 'owner.guardian', path: '/guardian-portal', icon: Users, color: '#F59E0B', cat: 'bureaucratic' },
-  { label: 'owner.qa', path: '/qa-engine', icon: Flag, color: '#F97316', cat: 'software' },
-  { label: 'owner.admin', path: '/admin', icon: Settings, color: '#3B82F6', cat: 'software' },
+  { label: 'owner.qa', path: '/admin?tab=qa', icon: Flag, color: '#F97316', cat: 'software' },
+  { label: 'owner.admin', path: '/admin?tab=manage', icon: Settings, color: '#3B82F6', cat: 'software' },
 ];
 
 const CATEGORIES = [
