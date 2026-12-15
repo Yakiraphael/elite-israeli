@@ -5,6 +5,7 @@ import {
   CheckCircle2, XCircle, AlertTriangle, ExternalLink, Loader2, Fingerprint, ScrollText,
 } from 'lucide-react';
 import { computePlayerIfaCompliance } from '@/lib/documentPackages';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 // תיק משפטי — ריכוז כל הנתונים המשפטיים/רגולטוריים של שחקן לאימות מול ההתאחדות והמערך.
 // מיועד למנהל מקצועי בלבד: תנאים משפטיים, אפוטרופוס, חתימות, מסמכים, חוזים, היסטוריית העברות, סטטוס רישום IFA ואימות זהות.
@@ -35,8 +36,18 @@ function Row({ label, value, dir }) {
   );
 }
 
-function DocLink({ url, label }) {
+// Private documents open through a short-lived signed link (recordId + field).
+// Only an external link with no record field (verification_link) opens directly.
+function DocLink({ url, label, recordId, field, index }) {
   if (!url) return <span className="text-white/30 text-[11px]">—</span>;
+  if (field) {
+    return (
+      <PrivateFileLink entity="PlayerRegistration" recordId={recordId} field={field} index={index}
+        className="inline-flex items-center gap-1 text-[#D4AF37] hover:text-amber-300 text-[11px] font-bold">
+        <ExternalLink size={11} /> {label || 'צפייה'}
+      </PrivateFileLink>
+    );
+  }
   return (
     <a href={url} target="_blank" rel="noopener noreferrer"
       className="inline-flex items-center gap-1 text-[#D4AF37] hover:text-amber-300 text-[11px] font-bold">
@@ -126,7 +137,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
           </div>
           <div className="flex items-center justify-between gap-2 pt-1">
             <span className="text-white/40 text-[10px]">ספח תעודת זהות (הוכחת שיוך הורה-קטין)</span>
-            <DocLink url={player.id_suffix_url} label="צפה בספח" />
+            <DocLink url={player.id_suffix_url} label="צפה בספח" recordId={player.id} field="id_suffix_url" />
           </div>
           <div className="pt-1">
             <StatusPill ok={!!(player.guardian_name && player.guardian_id && player.id_suffix_url && lt.digital_power_of_attorney)} label={player.guardian_name ? 'אפוטרופוס מאומת' : 'חסר אימות אפוטרופוס'} />
@@ -190,15 +201,15 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
                   <div className="text-white text-[11px] font-bold truncate">{d.label || 'מסמך'}</div>
                   <div className="text-white/40 text-[10px]">{d.doc_type || '—'}{d.uploaded_at ? ` · ${new Date(d.uploaded_at).toLocaleDateString('he-IL')}` : ''}</div>
                 </div>
-                <DocLink url={d.file_url} label="צפה" />
+                <DocLink url={d.file_url} label="צפה" recordId={player.id} field="documents" index={(player.documents || []).indexOf(d)} />
               </div>
             ))}
           </div>
         )}
         <div className="flex flex-wrap gap-2 pt-1">
-          <DocLink url={player.medical_certificate_url} label="אישור רפואי" />
-          <DocLink url={player.id_document_url} label="תעודת זהות" />
-          <DocLink url={player.id_suffix_url} label="ספח ת.ז" />
+          <DocLink url={player.medical_certificate_url} label="אישור רפואי" recordId={player.id} field="medical_certificate_url" />
+          <DocLink url={player.id_document_url} label="תעודת זהות" recordId={player.id} field="id_document_url" />
+          <DocLink url={player.id_suffix_url} label="ספח ת.ז" recordId={player.id} field="id_suffix_url" />
         </div>
       </div>
 
