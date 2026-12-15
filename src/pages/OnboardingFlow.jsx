@@ -69,7 +69,7 @@ export default function OnboardingFlow() {
         <Link to="/" className="flex items-center gap-2 text-sm font-bold hover:opacity-80 transition-opacity" style={{ color: GOLD }}>
           <ArrowRight size={16} /> חזרה לאתר
         </Link>
-        <img src={LOGO_URL} alt="עילית ישראלית" className="h-14 md:h-16" />
+        <img src={LOGO_URL} alt="עילית ישראלית" className="w-28 h-12 object-cover" />
       </div>
 
       <div className="flex-1 flex items-center justify-center px-6 py-12">
@@ -84,9 +84,7 @@ export default function OnboardingFlow() {
             {/* WELCOME */}
             {step === 'welcome' && (
               <motion.div key="welcome" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="text-center">
-                <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6 border" style={{ backgroundColor: `${GOLD}10`, borderColor: `${GOLD}30` }}>
-                  <img src={LOGO_URL} alt="" className="h-12" />
-                </div>
+                <img src={LOGO_URL} alt="עילית ישראלית" className="w-64 h-28 object-cover mx-auto mb-6" />
                 <span className="text-xs tracking-[0.3em] font-bold uppercase" style={{ color: GOLD }}>IEFA · הרשמה למערכת</span>
                 <h1 className="text-3xl md:text-4xl font-black mt-3 mb-3" style={{ color: WHITE }}>כניסה למערכת</h1>
                 <p className="text-sm max-w-md mx-auto mb-10 leading-relaxed" style={{ color: `${WHITE}60` }}>
