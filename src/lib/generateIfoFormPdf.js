@@ -2,8 +2,9 @@
 // משתמש ב-html2canvas + jsPDF לייצור קובץ PDF שמשקף את תבנית המקור של ההתאחדות (RTL, עברית).
 // קובץ ה-PDF מוכן להורדה על-ידי המנהל המקצועי ולצירוף ל-ZIP שנשלח להתאחדות.
 
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
+// ספריות ה-PDF נטענות רק כשמפיקים קובץ, כדי לא להכביד על טעינת הדפים.
+const loadHtml2canvas = () => import('html2canvas').then((m) => m.default);
+const loadJsPDF = () => import('jspdf').then((m) => m.jsPDF);
 import { IFA_FORM_CATALOG, buildSubmissionBundle, getFormFieldSchema, resolveFieldValue } from './ifaFormRegistry';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -169,6 +170,7 @@ async function renderHtmlToCanvas(html) {
   document.body.appendChild(container);
   let canvas;
   try {
+    const html2canvas = await loadHtml2canvas();
     canvas = await html2canvas(container, { scale: 2, backgroundColor: '#ffffff', logging: false });
   } finally {
     document.body.removeChild(container);
@@ -209,6 +211,7 @@ async function addCanvasToPdf(pdf, canvas) {
 async function renderHtmlToPdf(html, filename) {
   try {
     const canvas = await renderHtmlToCanvas(html);
+    const jsPDF = await loadJsPDF();
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
     await addCanvasToPdf(pdf, canvas);
