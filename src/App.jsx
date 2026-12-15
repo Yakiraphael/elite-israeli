@@ -68,7 +68,7 @@ const AuthenticatedApp = () => {
       <Route path="/transfer-portal" element={<TransferPortal />} />
       <Route path="/pricing" element={<ExternalRedirect to={`${SITE_URL}/pricing`} />} />
       <Route path="/faq" element={<ExternalRedirect to={`${SITE_URL}/faq`} />} />
-      <Route path="/club-registration" element={<ClubRegistration />} />
+      <Route path="/club-registration" element={<RoleGuard roles={['user','club_scout','director','coach','player','parent','admin']}><ClubRegistration /></RoleGuard>} />
       <Route path="/scouting" element={<RoleGuard roles={['admin', 'director', 'club_scout']}><ScoutingArena /></RoleGuard>} />
       <Route path="/onboarding" element={<OnboardingFlow />} />
       <Route path="/coach/*" element={<RoleGuard roles={['admin', 'coach', 'director']}><CoachWorkspace /></RoleGuard>} />

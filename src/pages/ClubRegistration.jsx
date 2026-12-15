@@ -28,13 +28,21 @@ export default function ClubRegistration() {
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
+  const [submitError, setSubmitError] = useState('');
+
   const handleSubmit = async () => {
+    setSubmitError('');
+    try {
     await base44.entities.Club.create({
       ...form, subscription_plan: 'FREE', max_allowed_users: 1, is_verified: false, verification_status: 'ממתין לאימות',
       geo_verification_status: 'PENDING_VERIFICATION', service_radius_km: 20,
       latitude: form.latitude ? +form.latitude : null, longitude: form.longitude ? +form.longitude : null,
     });
     setSubmitted(true);
+    } catch (e) {
+      console.error(e);
+      setSubmitError('השמירה לא הושלמה. בדוק שמילאת שם מועדון ודרג, ונסה שוב.');
+    }
   };
 
   if (submitted) {
