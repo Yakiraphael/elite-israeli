@@ -1,15 +1,14 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import {
-
-// One way to read a staff member's club: top level or under data.
-const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null;
-
   computeAggregatedEvaluation,
   scoreToTier,
   scoreToBalls,
   CONFIDENCE_WEIGHTS,
   EVALUATION_CATEGORIES,
 } from '../../shared/evaluationEngine.ts';
+
+// One way to read a staff member's club: top level or under data.
+const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null;
 
 // ============================================================
 // unified-report-engine — מנוע סנכרון SSOT (Single Source of Truth)
