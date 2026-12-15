@@ -44,9 +44,11 @@ export default async function (req: Request): Promise<Response> {
     });
 
     await base44.asServiceRole.entities.AuditLog.create({
+      actor_id: caller.id,
+      actor_name: caller.full_name || caller.email || 'admin',
+      actor_role: caller.role,
       action: 'status_change',
       details: `Role request ${requestId}: ${decision} (${request.requested_role})`,
-      actor_email: caller.email,
     }).catch(() => null);
 
     return Response.json({ ok: true, decision });
