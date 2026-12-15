@@ -34,7 +34,7 @@ export default async function(req: Request): Promise<Response> {
     const body = await req.json().catch(() => ({}));
     const action = body.action;
 
-    const user = await base44.auth.me();
+    const user = await base44.auth.me().catch((e) => (e?.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     // ---------- submit: שמירת דוח + אגרגציה + סנכרון ----------

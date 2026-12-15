@@ -10,7 +10,7 @@ const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me();
+    const user = await base44.auth.me().catch((e) => (e?.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
     if (!clubOf(user)) return Response.json({ error: 'No club assigned to this user' }, { status: 403 });
 
