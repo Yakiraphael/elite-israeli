@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Navigate, useLocation, Link } from 'react-router-dom';
+import { useLocation, Link } from 'react-router-dom';
 import { homeForRole } from '@/lib/roleHome';
 import { ShieldX, Lock } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
