@@ -28,7 +28,7 @@ export default function ConfirmSquadModal({ matchLabel, matchDate, selected, nee
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick={onClose}>
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg p-6 max-w-md w-full max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()} dir="rtl">
+        className="bg-[#1B263B] border border-elite-gold/30 rounded-lg p-6 max-w-md w-full max-h-[85vh] overflow-y-auto" onClick={e => e.stopPropagation()} dir="rtl">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-white font-black text-base">אישור סופי — {matchLabel}</h3>
           <button onClick={onClose}><X size={18} className="text-white/40 hover:text-white" /></button>
@@ -43,7 +43,7 @@ export default function ConfirmSquadModal({ matchLabel, matchDate, selected, nee
                 <label className="text-white/60 text-xs">{p.full_name}</label>
                 <input value={reasons[p.id] || ''} onChange={e => setReasons(r => ({ ...r, [p.id]: e.target.value }))}
                   placeholder="סיבת אי-זימון (שיקול מקצועי, עומס, וכו')"
-                  className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 mt-1" />
+                  className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60 mt-1" />
               </div>
             ))}
           </div>
@@ -51,7 +51,7 @@ export default function ConfirmSquadModal({ matchLabel, matchDate, selected, nee
 
         <div className="flex gap-3">
           <button onClick={onClose} className="flex-1 border border-white/20 text-white/60 text-sm py-2 rounded-sm hover:bg-white/5">חזור</button>
-          <button onClick={handleConfirm} disabled={saving || !allFilled} className="flex-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-2 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2">
+          <button onClick={handleConfirm} disabled={saving || !allFilled} className="flex-1 bg-elite-gold text-[#0D1B2A] font-black text-sm py-2 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2">
             {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />} אשר סגל סופית
           </button>
         </div>

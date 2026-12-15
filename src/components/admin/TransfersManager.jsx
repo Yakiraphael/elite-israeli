@@ -158,7 +158,7 @@ export default function TransfersManager() {
             { id: 'done', label: 'אושרו סופית' },
           ].map(f => (
             <button key={f.id} onClick={() => setFilter(f.id)}
-              className={`text-[11px] font-bold px-3 py-1.5 rounded-md transition-colors ${filter === f.id ? 'bg-[#D4AF37] text-[#0D1B2A]' : 'text-white/60 hover:text-white'}`}>
+              className={`text-[11px] font-bold px-3 py-1.5 rounded-md transition-colors ${filter === f.id ? 'bg-elite-gold text-[#0D1B2A]' : 'text-white/60 hover:text-white'}`}>
               {f.label}
             </button>
           ))}
@@ -166,13 +166,13 @@ export default function TransfersManager() {
         <div className="relative flex-1 min-w-[200px]">
           <Search size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="חיפוש לפי מועדון, שחקן, איש קשר…"
-            className="w-full bg-[#1B263B] border border-white/15 rounded-lg pr-9 pl-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+            className="w-full bg-[#1B263B] border border-white/15 rounded-lg pr-9 pl-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
         </div>
       </div>
 
       {/* Body: master-detail */}
       {isLoading ? (
-        <div className="text-center py-16"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>
+        <div className="text-center py-16"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-16">
           <Send size={28} className="text-white/20 mx-auto mb-3" />
@@ -186,7 +186,7 @@ export default function TransfersManager() {
               const isSelected = selectedId === p.id;
               return (
                 <button key={p.id} onClick={() => setSelectedId(p.id)}
-                  className={`w-full text-right bg-[#1B263B] border rounded-lg p-3.5 transition-all ${isSelected ? 'border-[#D4AF37] bg-[#D4AF37]/5' : 'border-white/10 hover:border-white/25'}`}>
+                  className={`w-full text-right bg-[#1B263B] border rounded-lg p-3.5 transition-all ${isSelected ? 'border-elite-gold bg-elite-gold/5' : 'border-white/10 hover:border-white/25'}`}>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
                       <div className="text-white text-xs font-bold truncate">{p.club_name || '—'}</div>
@@ -301,7 +301,7 @@ function TransferDetail({ proposal, section, onSection, updateProposal, requestC
       <div className="border-b border-white/10 bg-[#0D1B2A]/40 px-2 flex gap-0 overflow-x-auto">
         {SECTIONS.map(s => (
           <button key={s.id} onClick={() => onSection(s.id)}
-            className={`px-4 py-3 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${section === s.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/50 border-transparent hover:text-white/80'}`}>
+            className={`px-4 py-3 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${section === s.id ? 'text-elite-gold border-elite-gold' : 'text-white/50 border-transparent hover:text-white/80'}`}>
             {s.label}
           </button>
         ))}
@@ -328,7 +328,7 @@ function DetailsSection({ p, onContractValueChange }) {
     <div className="space-y-4">
       {p.proposal_details && (
         <div>
-          <div className="text-[#D4AF37] text-xs font-bold mb-1">פירוט ההצעה</div>
+          <div className="text-elite-gold text-xs font-bold mb-1">פירוט ההצעה</div>
           <p className="text-white/60 text-xs leading-relaxed whitespace-pre-wrap">{p.proposal_details}</p>
         </div>
       )}
@@ -342,8 +342,8 @@ function DetailsSection({ p, onContractValueChange }) {
         <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
           <div className="flex items-center gap-1.5 text-white/40 text-[10px] font-bold mb-2"><CreditCard size={11} /> שווי חוזה ועמלת IEFA (5%)</div>
           <input type="number" value={p.contract_value || ''} onChange={e => onContractValueChange(p, e.target.value)} placeholder="שווי חוזה שנתי (₪)"
-            className="w-full bg-transparent border border-white/15 rounded-sm px-2 py-1.5 text-white text-xs focus:outline-none focus:border-[#D4AF37]/60 mb-1.5" />
-          <div className="text-white/60 text-[10px]">עמלה מחושבת: <span className="text-[#D4AF37] font-bold">₪{(p.iefa_commission_fee || 0).toLocaleString('he-IL')}</span></div>
+            className="w-full bg-transparent border border-white/15 rounded-sm px-2 py-1.5 text-white text-xs focus:outline-none focus:border-elite-gold/60 mb-1.5" />
+          <div className="text-white/60 text-[10px]">עמלה מחושבת: <span className="text-elite-gold font-bold">₪{(p.iefa_commission_fee || 0).toLocaleString('he-IL')}</span></div>
         </div>
       )}
     </div>
@@ -376,7 +376,7 @@ function ComplianceSection({ p, updateProposal, requestCoachApproval }) {
           {p.coach_approval_status || 'לא נדרש'}
         </span>
         {(!p.coach_approval_status || p.coach_approval_status === 'לא נדרש' || p.coach_approval_status === 'נדחה על ידי מאמן') && (
-          <button onClick={() => requestCoachApproval.mutate(p)} className="block mt-2 text-[10px] font-bold text-[#D4AF37] hover:text-amber-300 transition-colors">
+          <button onClick={() => requestCoachApproval.mutate(p)} className="block mt-2 text-[10px] font-bold text-elite-gold hover:text-amber-300 transition-colors">
             בקש אישור מאמן →
           </button>
         )}
@@ -389,8 +389,8 @@ function ComplianceSection({ p, updateProposal, requestCoachApproval }) {
       )}
       {p.document_url && (
         <div className="sm:col-span-2 flex items-center gap-2 bg-[#0D1B2A] border border-white/10 rounded-lg p-3">
-          <FileText size={13} className="text-[#D4AF37]" />
-          <PrivateFileLink entity="TransferProposal" recordId={p.id} field="document_url" className="text-[#D4AF37] text-xs hover:text-amber-300">צפה במסמך ההצעה המקורי</PrivateFileLink>
+          <FileText size={13} className="text-elite-gold" />
+          <PrivateFileLink entity="TransferProposal" recordId={p.id} field="document_url" className="text-elite-gold text-xs hover:text-amber-300">צפה במסמך ההצעה המקורי</PrivateFileLink>
         </div>
       )}
     </div>

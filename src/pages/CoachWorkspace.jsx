@@ -178,7 +178,7 @@ export default function CoachWorkspace() {
           <div className="relative pb-1">
             <Search size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30" />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder={t('dashboard.search')}
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg pr-10 pl-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg pr-10 pl-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
           </div>
 
         </div>
@@ -187,7 +187,7 @@ export default function CoachWorkspace() {
         <div className="max-w-6xl mx-auto px-6 hidden md:flex border-t border-white/10 overflow-x-auto overflow-y-hidden">
           {tabs.map(t => (
             <button key={t.id} onClick={() => handleTabChange(t.id)}
-              className={`px-5 py-3.5 text-xs font-bold transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap flex-shrink-0 ${tab === t.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/40 border-transparent hover:text-white/70'}`}>
+              className={`px-5 py-3.5 text-xs font-bold transition-colors border-b-2 flex items-center gap-2 whitespace-nowrap flex-shrink-0 ${tab === t.id ? 'text-elite-gold border-elite-gold' : 'text-white/40 border-transparent hover:text-white/70'}`}>
               <t.icon size={13} /> {t.label}
               {t.badge > 0 && <span className="bg-red-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full min-w-[16px] text-center">{t.badge}</span>}
             </button>
@@ -210,7 +210,7 @@ export default function CoachWorkspace() {
               </div>
             )}
             <label className="flex items-center gap-2 text-white/50 text-xs mb-4 cursor-pointer w-fit">
-              <input type="checkbox" checked={onlyEligible} onChange={e => setOnlyEligible(e.target.checked)} className="accent-[#D4AF37]" />
+              <input type="checkbox" checked={onlyEligible} onChange={e => setOnlyEligible(e.target.checked)} className="accent-elite-gold" />
               {t('coach.onlyEligible')}
             </label>
             <SquadView players={activeSquad} loading={loadingPlayers} onSelect={setSelectedPlayer} onlyEligible={onlyEligible} />
@@ -271,7 +271,7 @@ function SquadView({ players, loading, onSelect, onlyEligible }) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['coach-players'] }),
   });
 
-  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>;
 
   const withEligibility = players.map(p => ({ player: p, elig: computeEligibility(p) }));
   const visible = onlyEligible ? withEligibility.filter(x => x.elig.eligible) : withEligibility;
@@ -292,7 +292,7 @@ function SquadView({ players, loading, onSelect, onlyEligible }) {
         const wa = whatsappLink(p);
         return (
           <div key={p.id}
-            className={`w-full border rounded-lg p-4 flex items-center gap-4 transition-all group ${ineligible ? 'bg-[#1B263B]/40 border-white/5' : 'bg-[#1B263B] border-white/10 hover:border-[#D4AF37]/30'}`}>
+            className={`w-full border rounded-lg p-4 flex items-center gap-4 transition-all group ${ineligible ? 'bg-[#1B263B]/40 border-white/5' : 'bg-[#1B263B] border-white/10 hover:border-elite-gold/30'}`}>
             <button onClick={() => onSelect(p)} className="flex items-center gap-4 flex-1 min-w-0 text-right">
               {/* Prominent readiness indicator */}
               <div className="flex flex-col items-center gap-1 flex-shrink-0">
@@ -304,7 +304,7 @@ function SquadView({ players, loading, onSelect, onlyEligible }) {
                 <div className="text-white/40 text-xs">{p.position}{p.team_name ? ` · ${p.team_name}` : ''}</div>
                 <div className="flex items-center gap-2 mt-1">
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${STATUS_BADGE[med.color]}`}>🏥 {med.label}</span>
-                  {p.ifa_ready && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/20">IFA ✓</span>}
+                  {p.ifa_ready && <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-elite-gold/10 text-elite-gold border border-elite-gold/20">IFA ✓</span>}
                 </div>
               </div>
             </button>
@@ -328,7 +328,7 @@ function SquadView({ players, loading, onSelect, onlyEligible }) {
                 <HeartPulse size={13} /> פציעה
               </button>
               <SubmissionProgressBar player={p} compact />
-              <ChevronRight size={14} className="text-white/20 group-hover:text-[#D4AF37] transition-colors" />
+              <ChevronRight size={14} className="text-white/20 group-hover:text-elite-gold transition-colors" />
             </div>
           </div>
         );
@@ -391,7 +391,7 @@ function RequestsView() {
 
   const STATUS_ICONS = { 'נשלח': '⏳', 'בטיפול': '👁️', 'אושר': '✅', 'נדחה': '❌' };
 
-  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={20} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={20} className="animate-spin text-elite-gold" /></div>;
 
   return (
     <div className="space-y-3">
@@ -431,7 +431,7 @@ function RequestCard({ req, statusColors, statusIcons, onApprove, onDeny, onRead
             <p className="text-white/60 text-xs leading-relaxed">{req.details}</p>
             {req.requested_date && <p className="text-white/30 text-xs">📅 תאריך מבוקש: {req.requested_date}</p>}
             {req.attachment_url && (
-              <PrivateFileLink entity="PlayerRequest" recordId={req.id} field="attachment_url" className="text-[#D4AF37] text-xs hover:text-amber-300 flex items-center gap-1">
+              <PrivateFileLink entity="PlayerRequest" recordId={req.id} field="attachment_url" className="text-elite-gold text-xs hover:text-amber-300 flex items-center gap-1">
                 <FileText size={12} /> צפה בקובץ מצורף
               </PrivateFileLink>
             )}

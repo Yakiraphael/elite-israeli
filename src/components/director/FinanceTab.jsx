@@ -47,7 +47,7 @@ export default function FinanceTab() {
       <div className="flex gap-1 mb-5 bg-[#1B263B] border border-white/10 rounded-lg p-1 w-fit">
         {SUB_TABS.map(t => (
           <button key={t.id} onClick={() => setSubTab(t.id)}
-            className={`text-xs font-bold px-3 py-1.5 rounded min-h-[36px] transition-colors ${subTab === t.id ? 'bg-[#D4AF37] text-[#0D1B2A]' : 'text-white/40'}`}>
+            className={`text-xs font-bold px-3 py-1.5 rounded min-h-[36px] transition-colors ${subTab === t.id ? 'bg-elite-gold text-[#0D1B2A]' : 'text-white/40'}`}>
             {t.label}
           </button>
         ))}
@@ -78,7 +78,7 @@ export default function FinanceTab() {
             </div>
             <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
               <h3 className="text-white font-black text-sm mb-3">חובות דחופים</h3>
-              {loadingPayments ? <Loader2 size={18} className="animate-spin text-[#D4AF37]" /> : (
+              {loadingPayments ? <Loader2 size={18} className="animate-spin text-elite-gold" /> : (
                 payments.filter(p => p.status === 'Overdue').length === 0
                   ? <p className="text-white/30 text-xs">אין חובות באיחור 🎉</p>
                   : (

@@ -106,31 +106,31 @@ export default function StaffProfileSettingsModal({ onClose }) {
         </div>
 
         {loading ? (
-          <div className="flex justify-center py-10"><Loader2 size={22} className="animate-spin text-[#D4AF37]" /></div>
+          <div className="flex justify-center py-10"><Loader2 size={22} className="animate-spin text-elite-gold" /></div>
         ) : !record ? (
           <p className="text-white/40 text-sm text-center py-6">לא נמצא רשומת צוות המשויכת למייל שלך.</p>
         ) : (
           <div className="space-y-4">
-            <div className="text-[#D4AF37] text-xs font-bold">{record.role_title}{record.club_name ? ` · ${record.club_name}` : ''}</div>
+            <div className="text-elite-gold text-xs font-bold">{record.role_title}{record.club_name ? ` · ${record.club_name}` : ''}</div>
 
             <div>
               <label className="text-white/40 text-xs font-bold mb-1 block">שם מלא</label>
               <input value={form.full_name} onChange={e => setForm(p => ({ ...p, full_name: e.target.value }))}
-                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60" />
+                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none focus:border-elite-gold/60" />
             </div>
             <div>
               <label className="text-white/40 text-xs font-bold mb-1 block">טלפון</label>
               <input value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))}
-                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60" />
+                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none focus:border-elite-gold/60" />
             </div>
             <div>
               <label className="text-white/40 text-xs font-bold mb-1 block">תיאור מקצועי / הכשרה</label>
               <textarea value={form.bio} onChange={e => setForm(p => ({ ...p, bio: e.target.value }))} rows={3}
                 placeholder="לדוגמה: מאמן מוסמך UEFA B, ניסיון של 8 שנים בליגת הנוער"
-                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 resize-none" />
+                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60 resize-none" />
             </div>
             <button onClick={handleSave} disabled={saving}
-              className="w-full flex items-center justify-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
+              className="w-full flex items-center justify-center gap-2 bg-elite-gold text-[#0D1B2A] font-black text-xs py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
               {saving ? <Loader2 size={13} className="animate-spin" /> : saved ? <Check size={13} /> : null}
               {saving ? 'שומר...' : saved ? 'נשמר' : 'שמור שינויים'}
             </button>
@@ -140,7 +140,7 @@ export default function StaffProfileSettingsModal({ onClose }) {
               <div className="space-y-2 mb-3">
                 {(record.certificates || []).map((c, i) => (
                   <div key={i} className="flex items-center justify-between bg-[#0D1B2A] border border-white/10 rounded-sm px-3 py-2">
-                    <PrivateFileLink entity="ClubUser" recordId={record.id} field="certificates" index={i} className="text-white text-xs hover:text-[#D4AF37] truncate text-right">{c.title}</PrivateFileLink>
+                    <PrivateFileLink entity="ClubUser" recordId={record.id} field="certificates" index={i} className="text-white text-xs hover:text-elite-gold truncate text-right">{c.title}</PrivateFileLink>
                     <button onClick={() => removeCert(i)} className="touch-44"><Trash2 size={13} className="text-red-400 hover:text-red-300 flex-shrink-0" /></button>
                   </div>
                 ))}
@@ -150,7 +150,7 @@ export default function StaffProfileSettingsModal({ onClose }) {
               </div>
               <div className="flex gap-2">
                 <input value={certTitle} onChange={e => setCertTitle(e.target.value)} placeholder="שם התעודה (למשל: מאמן UEFA B)"
-                  className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+                  className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
                 <label className={`flex items-center gap-1.5 bg-white/10 hover:bg-white/15 text-white text-xs font-bold px-3 py-2 rounded-sm cursor-pointer flex-shrink-0 ${!certTitle.trim() ? 'opacity-40 pointer-events-none' : ''}`}>
                   {uploading ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />} העלה
                   <input type="file" className="hidden" onChange={handleUploadCert} disabled={uploading} />

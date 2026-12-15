@@ -35,7 +35,7 @@ export default function TransferWorkflowBadge({ transfer, canAdvance }) {
           const done = i < idx;
           const active = s === currentStage;
           return (
-            <span key={s} className={`text-[10px] font-bold px-2 py-1 rounded-full border ${active ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]' : done ? 'text-green-400 border-green-400/30 bg-green-400/10' : 'text-white/30 border-white/10'}`}>
+            <span key={s} className={`text-[10px] font-bold px-2 py-1 rounded-full border ${active ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold' : done ? 'text-green-400 border-green-400/30 bg-green-400/10' : 'text-white/30 border-white/10'}`}>
               {s}
             </span>
           );
@@ -43,7 +43,7 @@ export default function TransferWorkflowBadge({ transfer, canAdvance }) {
       </div>
       {canAdvance && nextStage && (
         <button onClick={() => advance.mutate()} disabled={advance.isPending}
-          className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#D4AF37] hover:text-amber-300 transition-colors disabled:opacity-40">
+          className="mt-3 flex items-center gap-1.5 text-xs font-bold text-elite-gold hover:text-amber-300 transition-colors disabled:opacity-40">
           <ArrowLeftCircle size={13} /> אשר ועבור לשלב "{nextStage}"
         </button>
       )}

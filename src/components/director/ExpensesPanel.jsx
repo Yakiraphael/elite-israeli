@@ -31,7 +31,7 @@ export default function ExpensesPanel({ expenses, revenueThisMonth, expensesThis
             className="bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-xs focus:outline-none" />
         </div>
         <button onClick={() => createExpense.mutate()} disabled={!form.description || !form.amount || !form.expense_date || createExpense.isPending}
-          className="mt-3 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2 disabled:opacity-40">
+          className="mt-3 bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2 disabled:opacity-40">
           {createExpense.isPending ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />} הוסף הוצאה
         </button>
       </div>

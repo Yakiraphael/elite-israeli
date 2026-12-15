@@ -183,7 +183,7 @@ export default function ContractFillModal({ contract, onClose, onSaved }) {
               <button
                 onClick={() => setEditorOpen(true)}
                 disabled={downloading}
-                className="flex items-center gap-1 text-[10px] font-bold text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-1.5 rounded-sm hover:bg-[#D4AF37]/10 transition-colors disabled:opacity-40">
+                className="flex items-center gap-1 text-[10px] font-bold text-elite-gold border border-elite-gold/30 px-2.5 py-1.5 rounded-sm hover:bg-elite-gold/10 transition-colors disabled:opacity-40">
                 {downloading ? <Loader2 size={11} className="animate-spin" /> : <PenTool size={11} />}
                 עריכת מילוי על ה-PDF המקורי
               </button>
@@ -200,11 +200,11 @@ export default function ContractFillModal({ contract, onClose, onSaved }) {
             <div className={`rounded-lg p-3 border ${mappingSummary.criticalCount > 0 ? 'bg-red-500/5 border-red-500/20' : mappingSummary.missingCount > 0 ? 'bg-amber-500/5 border-amber-500/20' : 'bg-green-500/5 border-green-500/20'}`}>
               <div className="flex items-center justify-between gap-2 mb-1.5">
                 <div className="flex items-center gap-1.5 text-white/70 text-xs font-bold">
-                  <Sparkles size={12} className="text-[#D4AF37]" />
+                  <Sparkles size={12} className="text-elite-gold" />
                   מנגנון מיפוי חכם
                 </div>
                 <button onClick={runAutoMapping}
-                  className="flex items-center gap-1 text-[10px] font-bold text-[#D4AF37] hover:text-amber-300 transition-colors">
+                  className="flex items-center gap-1 text-[10px] font-bold text-elite-gold hover:text-amber-300 transition-colors">
                   <Wand2 size={11} /> מיפוי מחדש
                 </button>
               </div>
@@ -262,7 +262,7 @@ export default function ContractFillModal({ contract, onClose, onSaved }) {
                 onClick={() => setShowNegotiable(v => !v)}
                 className="flex items-center gap-2 w-full text-right mb-3"
               >
-                <span className="text-[#D4AF37] font-black text-xs flex-1">📋 סעיפי חוזה — ניתנים למשא ומתן</span>
+                <span className="text-elite-gold font-black text-xs flex-1">📋 סעיפי חוזה — ניתנים למשא ומתן</span>
                 {showNegotiable ? <ChevronUp size={13} className="text-white/30" /> : <ChevronDown size={13} className="text-white/30" />}
               </button>
               {showNegotiable && (
@@ -347,7 +347,7 @@ export default function ContractFillModal({ contract, onClose, onSaved }) {
           <button
             onClick={() => save.mutate()}
             disabled={save.isPending}
-            className="flex-2 min-w-[180px] py-2.5 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 disabled:opacity-40 transition-colors flex items-center justify-center gap-2"
+            className="flex-2 min-w-[180px] py-2.5 bg-elite-gold text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 disabled:opacity-40 transition-colors flex items-center justify-center gap-2"
           >
             {save.isPending ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />}
             שמור ועדכן חוזה
@@ -369,7 +369,7 @@ export default function ContractFillModal({ contract, onClose, onSaved }) {
 }
 
 function FieldInput({ field, value, onChange }) {
-  const inputCls = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 mt-1";
+  const inputCls = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60 mt-1";
 
   return (
     <div>

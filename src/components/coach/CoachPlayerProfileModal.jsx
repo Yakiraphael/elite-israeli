@@ -117,7 +117,7 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
             </div>
             <div className="flex items-center gap-3 flex-shrink-0">
               <Link to={`/player-profile?id=${player.id}`} title="עבור לפרופיל השחקן המלא"
-                className="flex items-center gap-1.5 text-[#D4AF37] hover:text-amber-300 text-xs font-bold transition-colors">
+                className="flex items-center gap-1.5 text-elite-gold hover:text-amber-300 text-xs font-bold transition-colors">
                 <ExternalLink size={13} /> לפרופיל המלא
               </Link>
               <button onClick={onClose}><X size={18} className="text-white/40 hover:text-white" /></button>
@@ -143,7 +143,7 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
           <div className="flex gap-1 -mb-5 overflow-x-auto">
             {TABS.map(t => (
               <button key={t.id} onClick={() => setTab(t.id)}
-                className={`px-3 py-2 text-xs font-bold whitespace-nowrap transition-colors border-b-2 ${tab === t.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/40 border-transparent hover:text-white/70'}`}>
+                className={`px-3 py-2 text-xs font-bold whitespace-nowrap transition-colors border-b-2 ${tab === t.id ? 'text-elite-gold border-elite-gold' : 'text-white/40 border-transparent hover:text-white/70'}`}>
                 {t.label}
               </button>
             ))}
@@ -186,7 +186,7 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 space-y-3">
-                <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest flex items-center gap-1.5"><ClipboardList size={12} /> תקינות מפורטת</h4>
+                <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest flex items-center gap-1.5"><ClipboardList size={12} /> תקינות מפורטת</h4>
                 {eligibility.reasons.length === 0 ? (
                   <p className="text-green-400 text-xs font-bold">✓ כל הנתונים תקינים</p>
                 ) : (
@@ -201,8 +201,8 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
                   </div>
                 )}
                 <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
-                  <div className="flex items-center gap-1.5 text-white/50"><ShieldCheck size={11} className="text-[#D4AF37]" /> רישום IFA: <span className={player.ifa_ready ? 'text-green-400 font-bold' : 'text-red-400 font-bold'}>{player.ifa_ready ? 'מוכן' : 'חסר'}</span></div>
-                  <div className="flex items-center gap-1.5 text-white/50"><Gavel size={11} className="text-[#D4AF37]" /> כרטיסים צהובים: <span className="text-white font-bold">{player.yellow_cards_count || 0}</span></div>
+                  <div className="flex items-center gap-1.5 text-white/50"><ShieldCheck size={11} className="text-elite-gold" /> רישום IFA: <span className={player.ifa_ready ? 'text-green-400 font-bold' : 'text-red-400 font-bold'}>{player.ifa_ready ? 'מוכן' : 'חסר'}</span></div>
+                  <div className="flex items-center gap-1.5 text-white/50"><Gavel size={11} className="text-elite-gold" /> כרטיסים צהובים: <span className="text-white font-bold">{player.yellow_cards_count || 0}</span></div>
                   <div className="text-white/50">📅 היעדרויות רצופות: <span className="text-white font-bold">{player.consecutive_absences || 0}</span></div>
                   <div className="text-white/50">👕 ציוד: <span className="text-white font-bold">{[player.equipment_size?.shirt, player.equipment_size?.pants, player.equipment_size?.shoe].filter(Boolean).length}/3</span></div>
                   {player.medical_expiry_date && <div className="text-white/50 col-span-2">🩺 תוקף רפואי עד: <span className="text-white font-bold">{player.medical_expiry_date}</span></div>}
@@ -218,7 +218,7 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
           {tab === 'professional' && (
             <>
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 space-y-3">
-                <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest">פרופיל מקצועי-טקטי</h4>
+                <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest">פרופיל מקצועי-טקטי</h4>
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-white/50">ציון ביצועים</span>
                   {!editingRating ? (
@@ -236,7 +236,7 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
                   <div className="text-white/50 text-xs mb-1.5">מדדי אימפקט</div>
                   <div className="flex flex-wrap gap-1.5 mb-2">
                     {(player.coach_impact_tags || []).map((t, i) => (
-                      <span key={i} onClick={() => removeTag(i)} className="cursor-pointer text-[10px] font-bold bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/25 px-2 py-1 rounded-full">
+                      <span key={i} onClick={() => removeTag(i)} className="cursor-pointer text-[10px] font-bold bg-elite-gold/10 text-elite-gold border border-elite-gold/25 px-2 py-1 rounded-full">
                         {t} ✕
                       </span>
                     ))}
@@ -244,15 +244,15 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
                   <div className="flex gap-2">
                     <input value={tagInput} onChange={e => setTagInput(e.target.value)} placeholder="הוסף תיוג (למשל: מהירות גבוהה)"
                       onKeyDown={e => e.key === 'Enter' && addTag()}
-                      className="flex-1 bg-[#1B263B] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
-                    <button onClick={addTag} className="text-[11px] font-bold text-[#D4AF37]">הוסף</button>
+                      className="flex-1 bg-[#1B263B] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
+                    <button onClick={addTag} className="text-[11px] font-bold text-elite-gold">הוסף</button>
                   </div>
                 </div>
                 <CaseNotesPanel playerId={player.id} playerName={player.full_name} authorRole="מאמן" />
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 space-y-3">
-                <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest">פרופיל מנטלי וחברתי</h4>
+                <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest">פרופיל מנטלי וחברתי</h4>
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-white/50">מדד חוסן (1-5)</span>
                   <span className="text-white font-bold">{resilienceAvg ?? 'אין נתונים'}</span>
@@ -267,7 +267,7 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
                   ) : (
                     <div className="flex gap-2">
                       <input value={talkVal} onChange={e => setTalkVal(e.target.value)} placeholder="למשל: היה לו יום הולדת אתמול"
-                        className="flex-1 bg-[#1B263B] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+                        className="flex-1 bg-[#1B263B] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
                       <button onClick={saveTalk}><Check size={14} className="text-green-400" /></button>
                     </div>
                   )}
@@ -276,14 +276,14 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
 
               {/* אזור פעילות + מדדים אוטומטיים */}
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 space-y-3">
-                <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest">אזור פעילות ומדדי שטח</h4>
+                <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest">אזור פעילות ומדדי שטח</h4>
                 <div className="flex gap-1.5 flex-wrap">
                   {COACH_REGIONS.filter(r => r.id !== 'all').map(r => (
                     <button key={r.id}
                       onClick={() => update.mutate({ region: r.id })}
                       className={`text-[11px] font-bold px-2.5 py-1.5 rounded-full border transition-colors ${
                         (player.region || 'אחר') === r.id
-                          ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]'
+                          ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold'
                           : 'text-white/55 border-white/15 hover:text-white hover:border-white/40'
                       }`}>
                       {r.label}
@@ -302,12 +302,12 @@ export default function CoachPlayerProfileModal({ player, onClose }) {
           {tab === 'history' && (
             <>
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 space-y-3">
-                <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest">היסטוריה מהירה</h4>
+                <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest">היסטוריה מהירה</h4>
                 {minutes.length > 0 ? (
                   <div className="flex items-end gap-2 h-16">
                     {minutes.slice(-5).map((m, i) => (
                       <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                        <div className="w-full bg-[#D4AF37]/60 rounded-t-sm" style={{ height: `${Math.max(6, (m / maxMin) * 56)}px` }} />
+                        <div className="w-full bg-elite-gold/60 rounded-t-sm" style={{ height: `${Math.max(6, (m / maxMin) * 56)}px` }} />
                         <span className="text-white/30 text-[9px]">{m}'</span>
                       </div>
                     ))}

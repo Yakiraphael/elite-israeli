@@ -93,7 +93,7 @@ export default function CoachRosterContractsView({ players, onSelect }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <h3 className="text-white font-black text-base flex items-center gap-2">
-          <FileSignature size={16} className="text-[#D4AF37]" /> סגל — סטטוס חוזים
+          <FileSignature size={16} className="text-elite-gold" /> סגל — סטטוס חוזים
         </h3>
         <div className="flex gap-2 flex-wrap text-[10px] font-bold">
           <span className="bg-green-500/15 text-green-400 px-2 py-1 rounded-full border border-green-500/25">{counts.signed} ✓ חתומים</span>
@@ -109,12 +109,12 @@ export default function CoachRosterContractsView({ players, onSelect }) {
         <div className="relative flex-1">
           <Search size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30" />
           <input value={search} onChange={e => setSearch(e.target.value)} placeholder="חפש שם / קבוצה..."
-            className="w-full bg-[#1B263B] border border-white/15 rounded-lg pr-9 pl-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+            className="w-full bg-[#1B263B] border border-white/15 rounded-lg pr-9 pl-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
         </div>
         <div className="flex gap-2 flex-wrap">
           {AGE_FILTERS.map(f => (
             <button key={f.id} onClick={() => setAgeFilter(f.id)}
-              className={`text-xs font-bold px-3 py-2 rounded-lg border transition-colors flex items-center gap-1 ${ageFilter === f.id ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]' : 'text-white/50 border-white/15 hover:text-white'}`}>
+              className={`text-xs font-bold px-3 py-2 rounded-lg border transition-colors flex items-center gap-1 ${ageFilter === f.id ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold' : 'text-white/50 border-white/15 hover:text-white'}`}>
               {(f.id === 'minor') ? <Baby size={11} /> : (f.id === 'adult') ? <User size={11} /> : null}
               {f.label}
             </button>
@@ -127,7 +127,7 @@ export default function CoachRosterContractsView({ players, onSelect }) {
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center py-10"><Loader2 size={20} className="animate-spin text-[#D4AF37]" /></div>
+        <div className="flex justify-center py-10"><Loader2 size={20} className="animate-spin text-elite-gold" /></div>
       ) : enriched.length === 0 ? (
         <div className="text-center py-12 text-white/30 text-sm">אין שחקנים תואמים לסינון</div>
       ) : (
@@ -136,14 +136,14 @@ export default function CoachRosterContractsView({ players, onSelect }) {
             const Icon = cs.icon;
             return (
               <button key={p.id} onClick={() => onSelect?.(p)}
-                className="w-full bg-[#1B263B] border border-white/10 hover:border-[#D4AF37]/30 rounded-lg p-4 flex items-center gap-4 transition-colors text-right">
+                className="w-full bg-[#1B263B] border border-white/10 hover:border-elite-gold/30 rounded-lg p-4 flex items-center gap-4 transition-colors text-right">
                 <div className="flex-shrink-0">
                   {p.is_adult ? <User size={16} className="text-white/30" /> : <Baby size={16} className="text-amber-400" />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="text-white font-bold text-sm flex items-center gap-2">
                     {p.full_name}
-                    {p.ifa_ready && <ShieldCheck size={12} className="text-[#D4AF37]" />}
+                    {p.ifa_ready && <ShieldCheck size={12} className="text-elite-gold" />}
                     {p.is_free_agent && <span className="text-[9px] bg-green-500/15 text-green-400 px-1.5 py-0.5 rounded-full border border-green-500/20">Free Agent</span>}
                   </div>
                   <div className="text-white/40 text-xs">{p.position}{p.team_name ? ` · ${p.team_name}` : ''}</div>

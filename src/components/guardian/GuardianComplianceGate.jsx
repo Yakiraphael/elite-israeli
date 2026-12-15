@@ -103,7 +103,7 @@ export default function GuardianComplianceGate({ offer, player, guardianUser, on
   return (
     <div className="mt-3 rounded-lg border border-white/10 bg-[#0D1B2A]/60 p-3">
       <div className="text-white/70 text-[11px] font-bold mb-2 flex items-center gap-1.5">
-        <ShieldCheck size={12} className="text-[#D4AF37]" /> שער תקינות לפני חתימה (רמזור)
+        <ShieldCheck size={12} className="text-elite-gold" /> שער תקינות לפני חתימה (רמזור)
       </div>
       <div className="space-y-1.5">
         {gates.map(g => {
@@ -117,11 +117,11 @@ export default function GuardianComplianceGate({ offer, player, guardianUser, on
                 <div className="text-white/45 text-[10px] truncate">{g.detail}</div>
               </div>
               {g.href && (PLAYER_FILE_FIELDS[g.key] ? (
-                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={PLAYER_FILE_FIELDS[g.key]} title="פתח מסמך" className="text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
+                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={PLAYER_FILE_FIELDS[g.key]} title="פתח מסמך" className="text-elite-gold hover:text-amber-300 flex-shrink-0">
                   <ExternalLink size={12} />
                 </PrivateFileLink>
               ) : (
-                <a href={g.href} target="_blank" rel="noopener noreferrer" title="פתח מסמך" className="text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
+                <a href={g.href} target="_blank" rel="noopener noreferrer" title="פתח מסמך" className="text-elite-gold hover:text-amber-300 flex-shrink-0">
                   <ExternalLink size={12} />
                 </a>
               ))}
@@ -136,15 +136,15 @@ export default function GuardianComplianceGate({ offer, player, guardianUser, on
           <div className="space-y-2">
             {!otpSent ? (
               <button onClick={sendOtp} disabled={sendingOtp}
-                className="w-full flex items-center justify-center gap-2 bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-bold py-2.5 rounded hover:bg-[#D4AF37]/25 disabled:opacity-40">
+                className="w-full flex items-center justify-center gap-2 bg-elite-gold/15 text-elite-gold border border-elite-gold/30 text-xs font-bold py-2.5 rounded hover:bg-elite-gold/25 disabled:opacity-40">
                 {sendingOtp ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
                 שלח קוד אימות למייל האפוטרופוס
               </button>
             ) : (
               <div className="flex items-center gap-2">
                 <input value={otpCode} onChange={e => setOtpCode(e.target.value)} inputMode="numeric" maxLength={6} placeholder="הזן 6 ספרות"
-                  className="flex-1 bg-[#1B263B] border border-white/15 rounded px-3 py-2 text-white text-sm tracking-widest text-center focus:outline-none focus:border-[#D4AF37]/60" />
-                <button onClick={verifyOtp} className="bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-3 py-2 rounded hover:bg-amber-400">אמת</button>
+                  className="flex-1 bg-[#1B263B] border border-white/15 rounded px-3 py-2 text-white text-sm tracking-widest text-center focus:outline-none focus:border-elite-gold/60" />
+                <button onClick={verifyOtp} className="bg-elite-gold text-[#0D1B2A] font-black text-xs px-3 py-2 rounded hover:bg-amber-400">אמת</button>
                 <button onClick={sendOtp} disabled={sendingOtp} title="שלח שוב" className="text-white/40 hover:text-white px-2">
                   {sendingOtp ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
                 </button>
@@ -163,7 +163,7 @@ export default function GuardianComplianceGate({ offer, player, guardianUser, on
       {ready && otpVerified && (
         <div className="mt-3 border-t border-white/10 pt-3 space-y-2">
           <input value={signName} onChange={e => setSignName(e.target.value)} placeholder="הקלד את שמך המלא כאישור לחתימה דיגיטלית"
-            className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+            className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
           <button onClick={handleSign} disabled={!canSign || submitting}
             className="w-full bg-green-500/15 text-green-400 border border-green-500/30 font-bold text-xs py-2.5 rounded-sm hover:bg-green-500/25 transition-colors disabled:opacity-40 flex items-center justify-center gap-2">
             {submitting ? <Loader2 size={13} className="animate-spin" /> : <CheckCircle2 size={13} />}

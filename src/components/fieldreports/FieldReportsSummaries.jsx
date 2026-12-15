@@ -16,7 +16,7 @@ function MetricChip({ label, value }) {
   if (!value && value !== 0) return null;
   return (
     <span className="inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/70">
-      {label} <span className="text-[#D4AF37]">{value}</span>
+      {label} <span className="text-elite-gold">{value}</span>
     </span>
   );
 }
@@ -71,7 +71,7 @@ function ReportCard({ r }) {
           </div>
           {textFields.map(([k, l]) => r[k] && (
             <div key={k}>
-              <div className="text-[#D4AF37] text-[10px] font-bold">{l}</div>
+              <div className="text-elite-gold text-[10px] font-bold">{l}</div>
               <p className="text-white/70 text-[11px] leading-relaxed whitespace-pre-wrap mt-0.5">{r[k]}</p>
             </div>
           ))}
@@ -95,7 +95,7 @@ export default function FieldReportsSummaries({ team, players = [] }) {
   });
 
   if (!team?.id) return <div className="text-white/30 text-xs text-center py-8">בחר קבוצה כדי לראות סיכומי דיווחים</div>;
-  if (isLoading) return <div className="flex justify-center py-10"><Loader2 size={20} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-10"><Loader2 size={20} className="animate-spin text-elite-gold" /></div>;
 
   const byType = {
     'מקצועי': reports.filter(r => r.report_type === 'מקצועי'),
@@ -107,7 +107,7 @@ export default function FieldReportsSummaries({ team, players = [] }) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ClipboardList size={15} className="text-[#D4AF37]" />
+          <ClipboardList size={15} className="text-elite-gold" />
           <h3 className="text-white font-black text-base">סיכומי דיווחים — {team.name}</h3>
         </div>
         <span className="text-white/40 text-[11px]">{reports.length} דוחות</span>

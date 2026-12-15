@@ -64,7 +64,7 @@ export default function ClubDocumentsPanel() {
       <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
         <div>
           <h2 className="text-white font-black text-xl flex items-center gap-2">
-            <FolderOpen size={20} className="text-[#D4AF37]" />
+            <FolderOpen size={20} className="text-elite-gold" />
             ארכיון מסמכי מועדונים
           </h2>
           <p className="text-white/40 text-xs mt-1">
@@ -82,7 +82,7 @@ export default function ClubDocumentsPanel() {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-10"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>
+        <div className="text-center py-10"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>
       ) : clubs.length === 0 ? (
         <div className="text-center py-16 text-white/30 text-sm">אין מועדונים עדיין</div>
       ) : (
@@ -97,7 +97,7 @@ export default function ClubDocumentsPanel() {
                   onClick={() => setOpenClub(isOpen ? null : club.id)}
                   className="w-full flex items-center gap-4 p-4 hover:bg-white/[0.03] transition-colors text-right"
                 >
-                  <Building2 size={16} className="text-[#D4AF37] flex-shrink-0" />
+                  <Building2 size={16} className="text-elite-gold flex-shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="text-white font-bold text-sm">{club.club_name}</div>
                     <div className="text-white/40 text-xs mt-0.5">
@@ -218,7 +218,7 @@ function DocumentRow({ club, doc }) {
               </button>
             </div>
           ) : (
-            <label className="mt-2 flex items-center justify-center gap-2 border border-dashed border-white/20 rounded-sm py-2.5 cursor-pointer hover:border-[#D4AF37]/50 transition-colors">
+            <label className="mt-2 flex items-center justify-center gap-2 border border-dashed border-white/20 rounded-sm py-2.5 cursor-pointer hover:border-elite-gold/50 transition-colors">
               <input
                 type="file"
                 accept="image/*,application/pdf"
@@ -227,7 +227,7 @@ function DocumentRow({ club, doc }) {
                 disabled={uploading}
               />
               {uploading
-                ? <Loader2 size={12} className="animate-spin text-[#D4AF37]" />
+                ? <Loader2 size={12} className="animate-spin text-elite-gold" />
                 : <><Upload size={12} className="text-white/40" /><span className="text-white/50 text-[11px] font-bold">העלה מסמך</span></>}
             </label>
           )}

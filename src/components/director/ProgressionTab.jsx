@@ -9,7 +9,7 @@ export default function ProgressionTab({ player, mentalHistory, teammates }) {
   return (
     <div className="space-y-4">
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><TrendingUp size={13} /> גרף התקדמות — ציון מנטלי לאורך זמן</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><TrendingUp size={13} /> גרף התקדמות — ציון מנטלי לאורך זמן</h4>
         {growthData.length > 1 ? (
           <ResponsiveContainer width="100%" height={160}>
             <LineChart data={growthData}>
@@ -26,7 +26,7 @@ export default function ProgressionTab({ player, mentalHistory, teammates }) {
 
       {radarData.length > 0 && (
         <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-          <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-2">מדדי איכות פיזיים/טכניים</h4>
+          <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-2">מדדי איכות פיזיים/טכניים</h4>
           <ResponsiveContainer width="100%" height={180}>
             <RadarChart data={radarData}>
               <PolarGrid stroke="#ffffff10" />
@@ -42,11 +42,11 @@ export default function ProgressionTab({ player, mentalHistory, teammates }) {
       )}
 
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><Users size={13} /> השוואת עמדות — {player.position}</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><Users size={13} /> השוואת עמדות — {player.position}</h4>
         <div className="space-y-1.5">
           {ranked.map((p, i) => (
-            <div key={p.id} className={`flex items-center justify-between text-xs rounded px-3 py-2 ${p.id === player.id ? 'bg-[#D4AF37]/15 border border-[#D4AF37]/30' : 'bg-[#1B263B]'}`}>
-              <span className={p.id === player.id ? 'text-[#D4AF37] font-bold' : 'text-white/60'}>#{i + 1} {p.full_name}</span>
+            <div key={p.id} className={`flex items-center justify-between text-xs rounded px-3 py-2 ${p.id === player.id ? 'bg-elite-gold/15 border border-elite-gold/30' : 'bg-[#1B263B]'}`}>
+              <span className={p.id === player.id ? 'text-elite-gold font-bold' : 'text-white/60'}>#{i + 1} {p.full_name}</span>
               <span className="text-white font-bold">{p.overall_rating ?? '—'}</span>
             </div>
           ))}

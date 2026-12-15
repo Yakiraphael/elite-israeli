@@ -57,7 +57,7 @@ export default function ClauseCard({ clause, proposal, player, role, currentUser
             {clause.latestProposal && (
               <>
                 <span className="text-white/20">←</span>
-                <span className="text-[#D4AF37] font-bold">הצעה: {formatClauseValue(clause.clauseKey, clause.latestProposal)}</span>
+                <span className="text-elite-gold font-bold">הצעה: {formatClauseValue(clause.clauseKey, clause.latestProposal)}</span>
               </>
             )}
           </div>
@@ -79,7 +79,7 @@ export default function ClauseCard({ clause, proposal, player, role, currentUser
         {canEdit ? (
           <button onClick={() => setEditing(e => !e)}
           disabled={proposal.status === 'אושרה סופית'}
-          className="flex items-center gap-1 text-[10px] font-bold bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-1.5 rounded-sm hover:bg-[#D4AF37]/20 transition-colors disabled:opacity-40">
+          className="flex items-center gap-1 text-[10px] font-bold bg-elite-gold/10 text-elite-gold border border-elite-gold/30 px-2.5 py-1.5 rounded-sm hover:bg-elite-gold/20 transition-colors disabled:opacity-40">
           {clause.clubValue ? <Pencil size={11} /> : <Plus size={11} />} {clause.clubValue ? 'ערוך סעיף' : 'קבע סעיף'}
           </button>
         ) : canPropose ? (

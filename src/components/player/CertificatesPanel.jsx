@@ -29,15 +29,15 @@ export default function CertificatesPanel({ player }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
           {certificates.map((c, i) => (
             <div key={i} className="flex items-center gap-3 bg-[#0D1B2A] border border-white/10 rounded-lg p-3">
-              <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center flex-shrink-0">
-                <Award size={16} className="text-[#D4AF37]" />
+              <div className="w-9 h-9 rounded-lg bg-elite-gold/15 border border-elite-gold/30 flex items-center justify-center flex-shrink-0">
+                <Award size={16} className="text-elite-gold" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-white text-xs font-bold truncate">{c.title}</p>
                 <p className="text-white/40 text-[10px]">{c.issuer && `${c.issuer} · `}{c.date}</p>
               </div>
               {c.file_url && (
-                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="certificates" index={i} className="text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
+                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="certificates" index={i} className="text-elite-gold hover:text-amber-300 flex-shrink-0">
                   <Download size={14} />
                 </PrivateFileLink>
               )}
@@ -46,7 +46,7 @@ export default function CertificatesPanel({ player }) {
         </div>
       )}
 
-      <label className="flex items-center gap-2 border border-dashed border-white/20 text-white/50 text-xs px-4 py-3 rounded-lg hover:border-[#D4AF37]/50 hover:text-[#D4AF37] transition-colors w-full justify-center cursor-pointer">
+      <label className="flex items-center gap-2 border border-dashed border-white/20 text-white/50 text-xs px-4 py-3 rounded-lg hover:border-elite-gold/50 hover:text-elite-gold transition-colors w-full justify-center cursor-pointer">
         {uploading ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
         {uploading ? 'מעלה...' : 'הוסף תעודה / קובץ'}
         <input type="file" className="hidden" onChange={handleUpload} disabled={uploading} />

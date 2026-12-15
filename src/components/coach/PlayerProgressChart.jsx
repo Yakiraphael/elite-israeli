@@ -74,7 +74,7 @@ export default function PlayerProgressChart({ player }) {
   return (
     <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 space-y-4">
       <div className="flex items-center justify-between">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest flex items-center gap-1.5">
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest flex items-center gap-1.5">
           <TrendingUp size={12} /> דוח התקדמות לאורך זמן
         </h4>
         <button onClick={() => setShowForm(s => !s)} className="flex items-center gap-1 text-[10px] font-bold text-green-400 hover:text-green-300">
@@ -86,12 +86,12 @@ export default function PlayerProgressChart({ player }) {
         <div className="bg-[#1B263B] border border-white/10 rounded-lg p-3 space-y-2">
           <div className="grid grid-cols-2 gap-2">
             <input type="number" min="1" max="10" value={score} onChange={e => setScore(e.target.value)} placeholder="ציון כשירות (1-10)"
-              className="bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
             <input value={physioName} onChange={e => setPhysioName(e.target.value)} placeholder="שם הפיזיותרפיסט"
-              className="bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
           </div>
           <textarea value={notes} onChange={e => setNotes(e.target.value)} rows={2} placeholder="הערות (אופציונלי)"
-            className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 resize-none" />
+            className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60 resize-none" />
           <button onClick={() => addPhysio.mutate()} disabled={!score || addPhysio.isPending}
             className="w-full bg-green-500/15 text-green-400 border border-green-500/30 font-bold text-xs py-2 rounded-sm hover:bg-green-500/25 transition-colors disabled:opacity-40">
             {addPhysio.isPending ? 'שומר...' : 'שמור הערכה'}
@@ -100,7 +100,7 @@ export default function PlayerProgressChart({ player }) {
       )}
 
       {loading ? (
-        <div className="flex justify-center py-8"><Loader2 size={18} className="animate-spin text-[#D4AF37]" /></div>
+        <div className="flex justify-center py-8"><Loader2 size={18} className="animate-spin text-elite-gold" /></div>
       ) : timeline.length === 0 ? (
         <p className="text-white/30 text-xs text-center py-6">אין עדיין נתוני התקדמות עבור שחקן זה</p>
       ) : (

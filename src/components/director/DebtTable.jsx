@@ -36,7 +36,7 @@ export default function DebtTable({ payments, loading }) {
     queryClient.invalidateQueries({ queryKey: ['finance-payments'] });
   };
 
-  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>;
 
   const open = payments.filter(p => p.status !== 'Paid');
 
@@ -74,7 +74,7 @@ export default function DebtTable({ payments, loading }) {
                     <Send size={10} /> תזכורת
                   </button>
                   <button onClick={() => createLink(p)} disabled={creatingId === p.id}
-                    className="text-[10px] font-bold bg-[#D4AF37]/20 text-[#D4AF37] px-2 py-1.5 rounded hover:bg-[#D4AF37]/30 transition-colors flex items-center gap-1">
+                    className="text-[10px] font-bold bg-elite-gold/20 text-elite-gold px-2 py-1.5 rounded hover:bg-elite-gold/30 transition-colors flex items-center gap-1">
                     {creatingId === p.id ? <Loader2 size={10} className="animate-spin" /> : <ExternalLink size={10} />} קישור תשלום
                   </button>
                 </td>

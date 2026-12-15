@@ -37,7 +37,7 @@ export default function RoleGuard({ roles: allowedRoles, children }) {
   if (!authChecked || isLoadingAuth) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-[#0B0F1A]">
-        <div className="w-8 h-8 border-4 border-white/10 border-t-[#D4AF37] rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-white/10 border-t-elite-gold rounded-full animate-spin" />
       </div>
     );
   }

@@ -123,7 +123,7 @@ export default function PlayerRegistrationForm({ onSuccess }) {
     <div className="max-w-2xl mx-auto px-6 py-12">
       {/* Title + Age indicator */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-8">
-        <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">רישום שחקן · IEFA Onboarding</span>
+        <span className="text-elite-gold text-xs tracking-[0.3em] font-bold uppercase">רישום שחקן · IEFA Onboarding</span>
         <h1 className="text-white text-3xl md:text-4xl font-black mt-3 mb-2">הצטרף לעילית ישראלית</h1>
         <p className="text-white/50 text-sm">Zero Friction — המערכת מכינה את כל המסמכים מראש</p>
         <div className="flex justify-center mt-4">
@@ -147,12 +147,12 @@ export default function PlayerRegistrationForm({ onSuccess }) {
         {STATIONS.map((s, i) => (
           <div key={i} className="flex items-center flex-shrink-0">
             <div className="flex flex-col items-center gap-1">
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black transition-all ${i < step ? 'bg-[#D4AF37] text-[#0D1B2A]' : i === step ? 'bg-[#D4AF37] text-[#0D1B2A] ring-4 ring-[#D4AF37]/30' : 'bg-white/10 text-white/40'}`}>
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-black transition-all ${i < step ? 'bg-elite-gold text-[#0D1B2A]' : i === step ? 'bg-elite-gold text-[#0D1B2A] ring-4 ring-elite-gold/30' : 'bg-white/10 text-white/40'}`}>
                 {i < step ? <CheckCircle2 size={12} /> : i + 1}
               </div>
-              <span className={`text-[9px] font-semibold hidden md:block ${i === step ? 'text-[#D4AF37]' : 'text-white/30'}`}>{s}</span>
+              <span className={`text-[9px] font-semibold hidden md:block ${i === step ? 'text-elite-gold' : 'text-white/30'}`}>{s}</span>
             </div>
-            {i < STATIONS.length - 1 && <div className={`h-px w-4 md:w-8 mx-0.5 ${i < step ? 'bg-[#D4AF37]' : 'bg-white/10'}`} />}
+            {i < STATIONS.length - 1 && <div className={`h-px w-4 md:w-8 mx-0.5 ${i < step ? 'bg-elite-gold' : 'bg-white/10'}`} />}
           </div>
         ))}
       </div>
@@ -199,7 +199,7 @@ export default function PlayerRegistrationForm({ onSuccess }) {
 
               <div className="pt-2 border-t border-white/10">
                 <div className="flex items-center gap-2 mb-2">
-                  <ShieldCheck size={14} className="text-[#D4AF37]" />
+                  <ShieldCheck size={14} className="text-elite-gold" />
                   <span className="text-white font-bold text-sm">אימות זהות חברתי</span>
                 </div>
                 <p className="text-white/40 text-[11px] mb-3">
@@ -259,7 +259,7 @@ export default function PlayerRegistrationForm({ onSuccess }) {
 
               <div className="pt-3 border-t border-white/10">
                 <div className="flex items-center gap-2 mb-2">
-                  <PenLine size={14} className="text-[#D4AF37]" />
+                  <PenLine size={14} className="text-elite-gold" />
                   <span className="text-white font-bold text-sm">חתימה דיגיטלית על ההסכם העונתי</span>
                 </div>
                 <Field label={`הקלד ${isAdult ? 'את שמך המלא' : 'את שם ההורה'} כחתימה *`} name="digital_signature" value={form.digital_signature} onChange={handleChange} placeholder="שם מלא" />
@@ -317,7 +317,7 @@ export default function PlayerRegistrationForm({ onSuccess }) {
               <button
                 onClick={() => setStep(s => s + 1)}
                 disabled={!canProceed()}
-                className="bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-6 py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
+                className="bg-elite-gold text-[#0D1B2A] font-black text-sm px-6 py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 המשך <ChevronRight size={16} />
               </button>
@@ -325,7 +325,7 @@ export default function PlayerRegistrationForm({ onSuccess }) {
               <button
                 onClick={handleSubmit}
                 disabled={register.isPending}
-                className="bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-6 py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 flex items-center gap-2"
+                className="bg-elite-gold text-[#0D1B2A] font-black text-sm px-6 py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 flex items-center gap-2"
               >
                 {register.isPending ? <><Loader2 size={15} className="animate-spin" />שומר...</> : <>השלם רישום <CheckCircle2 size={15} /></>}
               </button>
@@ -339,10 +339,10 @@ export default function PlayerRegistrationForm({ onSuccess }) {
 
 // ---- Helpers ----
 function Field({ label, name, value, onChange, type = 'text', placeholder, dir, textarea, hint }) {
-  const cls = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 transition-colors";
+  const cls = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60 transition-colors";
   return (
     <div>
-      <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-2 block">{label}</label>
+      <label className="text-elite-gold text-xs font-bold tracking-wide mb-2 block">{label}</label>
       {hint && <p className="text-white/30 text-[10px] mb-1">{hint}</p>}
       {textarea
         ? <textarea name={name} value={value} onChange={onChange} placeholder={placeholder} rows={3} className={cls + " resize-none"} />
@@ -354,12 +354,12 @@ function Field({ label, name, value, onChange, type = 'text', placeholder, dir, 
 function SelectField({ label, name, value, onChange, options }) {
   return (
     <div>
-      <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-2 block">{label}</label>
+      <label className="text-elite-gold text-xs font-bold tracking-wide mb-2 block">{label}</label>
       <MobileSelect
         value={value}
         onChange={(val) => onChange({ target: { name, value: val } })}
         options={[{ value: '', label: 'בחר...' }, ...options.map(o => ({ value: o, label: o }))]}
-        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-3 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60 transition-colors"
+        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-3 text-white text-sm focus:outline-none focus:border-elite-gold/60 transition-colors"
         placeholder="בחר..."
       />
     </div>

@@ -26,7 +26,7 @@ export default function SessionDrillModal({ session, onOpenReport, onClose }) {
         <div className="flex items-center justify-between p-4 border-b border-white/10">
           <div>
             <h3 className="text-white font-black text-base flex items-center gap-2">
-              <Activity size={15} className="text-[#D4AF37]" /> התעמקות בדיווח שטח
+              <Activity size={15} className="text-elite-gold" /> התעמקות בדיווח שטח
             </h3>
             <p className="text-white/40 text-xs">{session.name} · {date}</p>
           </div>
@@ -42,7 +42,7 @@ export default function SessionDrillModal({ session, onOpenReport, onClose }) {
               <div className="text-white/40 text-[9px]">משתתפים</div>
             </div>
             <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-3 text-center">
-              <Star size={14} className="text-[#D4AF37] mx-auto mb-1" />
+              <Star size={14} className="text-elite-gold mx-auto mb-1" />
               <div className="text-white font-black text-sm">{avgDisc}</div>
               <div className="text-white/40 text-[9px]">משמעת ממוצעת</div>
             </div>
@@ -74,7 +74,7 @@ export default function SessionDrillModal({ session, onOpenReport, onClose }) {
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
                     {l.attended ? <span className="text-green-400 text-[10px] font-bold">נוכח</span> : <span className="text-red-400 text-[10px] font-bold">נעדר</span>}
-                    {l.discipline_score != null && <span className="text-[#D4AF37] text-[10px] font-bold">משמעת {l.discipline_score}/10</span>}
+                    {l.discipline_score != null && <span className="text-elite-gold text-[10px] font-bold">משמעת {l.discipline_score}/10</span>}
                     {l.leadership_score != null && <span className="text-blue-400 text-[10px] font-bold">מנהיגות {l.leadership_score}/5</span>}
                   </div>
                 </div>
@@ -104,7 +104,7 @@ export default function SessionDrillModal({ session, onOpenReport, onClose }) {
         {onOpenReport && (
           <div className="p-3 border-t border-white/10 flex justify-end">
             <button onClick={onOpenReport}
-              className="flex items-center gap-1.5 bg-[#D4AF37]/15 text-[#D4AF37] text-xs font-bold px-3 py-2 rounded-md hover:bg-[#D4AF37]/25 border border-[#D4AF37]/30">
+              className="flex items-center gap-1.5 bg-elite-gold/15 text-elite-gold text-xs font-bold px-3 py-2 rounded-md hover:bg-elite-gold/25 border border-elite-gold/30">
               <ChevronLeft size={13} /> צור דוח מפורט מסשן זה
             </button>
           </div>

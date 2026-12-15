@@ -60,7 +60,7 @@ export default function LegalTerms({ isAdult, accepted, onToggle }) {
   return (
     <div className="space-y-4">
       <div className="text-center mb-6">
-        <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">חתימה דיגיטלית · {isAdult ? 'בוגר' : 'קטין'}</span>
+        <span className="text-elite-gold text-xs tracking-[0.3em] font-bold uppercase">חתימה דיגיטלית · {isAdult ? 'בוגר' : 'קטין'}</span>
         <h3 className="text-white font-black text-lg mt-2">אישור תנאים משפטיים</h3>
         <p className="text-white/40 text-xs mt-1">
           {isAdult
@@ -84,7 +84,7 @@ export default function LegalTerms({ isAdult, accepted, onToggle }) {
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <term.icon size={14} className={isChecked ? 'text-green-400' : 'text-[#D4AF37]'} />
+                    <term.icon size={14} className={isChecked ? 'text-green-400' : 'text-elite-gold'} />
                     <span className="text-white font-bold text-sm">{term.title}</span>
                   </div>
                   <p className="text-white/50 text-xs leading-relaxed">{term.desc}</p>

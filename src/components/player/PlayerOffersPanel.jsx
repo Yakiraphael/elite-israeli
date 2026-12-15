@@ -66,7 +66,7 @@ export default function PlayerOffersPanel({ player }) {
   });
 
   if (isLoading) {
-    return <div className="flex justify-center py-6"><Loader2 size={18} className="animate-spin text-[#D4AF37]" /></div>;
+    return <div className="flex justify-center py-6"><Loader2 size={18} className="animate-spin text-elite-gold" /></div>;
   }
 
   const activeCount = offers.filter(o => !['אושרה סופית', 'נדחתה', 'נסגרה'].includes(o.status)).length;
@@ -78,7 +78,7 @@ export default function PlayerOffersPanel({ player }) {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
           <h3 className="text-white font-black text-base flex items-center gap-2">
-            <Inbox size={16} className="text-[#D4AF37]" />
+            <Inbox size={16} className="text-elite-gold" />
             הצעות העברה והשאלה שהתקבלו
           </h3>
           <p className="text-white/40 text-xs mt-0.5">כל הצעה מקצועית שהוגשה עבורך על ידי מועדון או סקאוט מוסמך</p>
@@ -111,8 +111,8 @@ export default function PlayerOffersPanel({ player }) {
                 {/* Card header */}
                 <div className="p-4 border-b border-white/5 flex items-start justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/25 flex items-center justify-center flex-shrink-0">
-                      <Building2 size={15} className="text-[#D4AF37]" />
+                    <div className="w-9 h-9 rounded-lg bg-elite-gold/10 border border-elite-gold/25 flex items-center justify-center flex-shrink-0">
+                      <Building2 size={15} className="text-elite-gold" />
                     </div>
                     <div>
                       <div className="text-white font-bold text-sm">{o.club_name || 'מועדון לא ידוע'}</div>
@@ -172,7 +172,7 @@ export default function PlayerOffersPanel({ player }) {
                       {/* Document link */}
                       {o.document_url && (
                         <PrivateFileLink entity="TransferProposal" recordId={o.id} field="document_url"
-                          className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 transition-colors border-t border-white/10 pt-3">
+                          className="flex items-center gap-1.5 text-elite-gold text-xs hover:text-amber-300 transition-colors border-t border-white/10 pt-3">
                           <FileText size={13} /> צפה במסמך ההצעה המקורי
                         </PrivateFileLink>
                       )}
@@ -192,7 +192,7 @@ export default function PlayerOffersPanel({ player }) {
                             <div className="space-y-2">
                               <input value={signName} onChange={e => setSignName(e.target.value)}
                                 placeholder="הקלד את שמך המלא כאישור ניהול עצמי"
-                                className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+                                className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
                               <button onClick={() => manageOwnTransfer.mutate(o)} disabled={!signName.trim() || manageOwnTransfer.isPending}
                                 className="w-full bg-green-500/15 text-green-400 border border-green-500/30 font-bold text-xs py-2.5 rounded-lg hover:bg-green-500/25 transition-colors disabled:opacity-40 flex items-center justify-center gap-2">
                                 {manageOwnTransfer.isPending ? <Loader2 size={13} className="animate-spin" /> : <CheckCircle2 size={13} />}
@@ -216,11 +216,11 @@ export default function PlayerOffersPanel({ player }) {
 
 function InfoItem({ icon: Icon, label, value, highlight, ltr }) {
   return (
-    <div className={`flex items-center gap-2 bg-[#0D1B2A]/60 border border-white/10 rounded-lg px-2.5 py-2 ${highlight ? 'border-[#D4AF37]/25' : ''}`}>
-      <Icon size={12} className={highlight ? 'text-[#D4AF37]' : 'text-white/40'} />
+    <div className={`flex items-center gap-2 bg-[#0D1B2A]/60 border border-white/10 rounded-lg px-2.5 py-2 ${highlight ? 'border-elite-gold/25' : ''}`}>
+      <Icon size={12} className={highlight ? 'text-elite-gold' : 'text-white/40'} />
       <div className="min-w-0">
         <div className="text-white/40 text-[10px] leading-none">{label}</div>
-        <div className={`text-xs font-bold ${highlight ? 'text-[#D4AF37]' : 'text-white'} truncate`} dir={ltr ? 'ltr' : 'rtl'}>{value}</div>
+        <div className={`text-xs font-bold ${highlight ? 'text-elite-gold' : 'text-white'} truncate`} dir={ltr ? 'ltr' : 'rtl'}>{value}</div>
       </div>
     </div>
   );

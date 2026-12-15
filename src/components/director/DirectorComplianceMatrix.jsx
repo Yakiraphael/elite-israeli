@@ -118,7 +118,7 @@ export default function DirectorComplianceMatrix({ players = [], viewerRole = 'd
     <div className="space-y-3">
       <div className="flex items-center justify-between bg-[#1B263B] border border-white/10 rounded-lg px-4 py-2.5">
         <label className="flex items-center gap-2 text-white/70 text-xs cursor-pointer select-none">
-          <input type="checkbox" checked={onlyAlerts} onChange={e => setOnlyAlerts(e.target.checked)} className="accent-[#D4AF37] w-3.5 h-3.5" />
+          <input type="checkbox" checked={onlyAlerts} onChange={e => setOnlyAlerts(e.target.checked)} className="accent-elite-gold w-3.5 h-3.5" />
           הצג שחקנים לא תקינים בלבד
           {alertCount > 0 && <span className="text-red-400 font-bold">({alertCount})</span>}
         </label>
@@ -290,8 +290,8 @@ function DetailRow({ player, contracts = [], viewerRole = 'director', onTriggerP
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           {facts.map(f => (
             <div key={f.label} className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded bg-[#D4AF37]/10 border border-[#D4AF37]/20 flex items-center justify-center flex-shrink-0">
-                <f.icon size={12} className="text-[#D4AF37]" />
+              <div className="w-7 h-7 rounded bg-elite-gold/10 border border-elite-gold/20 flex items-center justify-center flex-shrink-0">
+                <f.icon size={12} className="text-elite-gold" />
               </div>
               <div className="min-w-0">
                 <div className="text-white/40 text-[10px]">{f.label}</div>

@@ -99,8 +99,8 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
   return (
     <div className="bg-[#1B263B] border border-white/10 rounded-lg p-6">
       <div className="flex items-center gap-3 mb-4">
-        <div className="w-12 h-12 rounded-full bg-[#D4AF37]/15 border-2 border-[#D4AF37]/50 flex items-center justify-center flex-shrink-0">
-          <User size={20} className="text-[#D4AF37]" />
+        <div className="w-12 h-12 rounded-full bg-elite-gold/15 border-2 border-elite-gold/50 flex items-center justify-center flex-shrink-0">
+          <User size={20} className="text-elite-gold" />
         </div>
         <div className="flex-1">
           <h3 className="text-white font-black text-base">{player.full_name}</h3>
@@ -112,7 +112,7 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
         </div>
         <div className="flex items-center gap-1 flex-shrink-0">
           <button onClick={() => setShowProfile(true)} title="צפה בפרופיל השחקן"
-            className="flex items-center gap-1 text-[10px] font-bold text-[#D4AF37] bg-[#D4AF37]/10 border border-[#D4AF37]/25 px-2.5 py-1.5 rounded-sm hover:bg-[#D4AF37]/20 transition-colors">
+            className="flex items-center gap-1 text-[10px] font-bold text-elite-gold bg-elite-gold/10 border border-elite-gold/25 px-2.5 py-1.5 rounded-sm hover:bg-elite-gold/20 transition-colors">
             <Eye size={12} /> פרופיל
           </button>
           <button onClick={() => setShowClose(true)} title="סגירת כרטיס שחקן"
@@ -149,12 +149,12 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
       {(player.id_document_url || player.medical_certificate_url) && (
         <div className="flex gap-2 mb-4 flex-wrap">
           {player.id_document_url && (
-            <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="id_document_url" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
+            <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="id_document_url" className="flex items-center gap-1.5 text-elite-gold text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
               <Download size={12} /> תעודת זהות
             </PrivateFileLink>
           )}
           {player.medical_certificate_url && (
-            <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="medical_certificate_url" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
+            <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="medical_certificate_url" className="flex items-center gap-1.5 text-elite-gold text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
               <Download size={12} /> אישור רפואי
             </PrivateFileLink>
           )}
@@ -171,7 +171,7 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
               <div className="text-white font-bold text-sm mb-1">{offer.club_name}</div>
               <p className="text-white/60 text-xs leading-relaxed mb-2">{offer.proposal_details}</p>
               {offer.document_url && (
-                <PrivateFileLink entity="TransferProposal" recordId={offer.id} field="document_url" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 mb-3">
+                <PrivateFileLink entity="TransferProposal" recordId={offer.id} field="document_url" className="flex items-center gap-1.5 text-elite-gold text-xs hover:text-amber-300 mb-3">
                   <FileText size={12} /> צפה במסמך ההצעה
                 </PrivateFileLink>
               )}
@@ -186,7 +186,7 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
               <button
                 onClick={() => handleGenerateForm(offer)}
                 disabled={generatingForm[offer.id]}
-                className="flex items-center gap-1.5 text-[10px] font-bold bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-1.5 rounded-sm hover:bg-[#D4AF37]/20 transition-colors disabled:opacity-40 mb-3"
+                className="flex items-center gap-1.5 text-[10px] font-bold bg-elite-gold/10 text-elite-gold border border-elite-gold/30 px-2.5 py-1.5 rounded-sm hover:bg-elite-gold/20 transition-colors disabled:opacity-40 mb-3"
               >
                 {generatingForm[offer.id] ? <Loader2 size={11} className="animate-spin" /> : <FileSignature size={11} />}
                 הורד טיוטת PDF לעיון
@@ -202,7 +202,7 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
                   <div className="flex gap-2 mb-3 flex-wrap">
                     <button
                       onClick={() => setSignModal({ offer, formKey: primaryFormKeyForOffer(offer, player) })}
-                      className="flex items-center gap-1.5 text-[10px] font-bold bg-[#D4AF37] text-[#0D1B2A] border border-[#D4AF37] px-2.5 py-1.5 rounded-sm hover:bg-amber-400 transition-colors"
+                      className="flex items-center gap-1.5 text-[10px] font-bold bg-elite-gold text-[#0D1B2A] border border-elite-gold px-2.5 py-1.5 rounded-sm hover:bg-amber-400 transition-colors"
                     >
                       <FileSignature size={11} /> מלא וחתום על טופס {isLoanOffer(offer) ? 'ההשאלה' : 'ההעברה'}
                     </button>

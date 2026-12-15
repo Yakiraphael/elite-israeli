@@ -21,12 +21,12 @@ export default function AuditLogPanel() {
   return (
     <div>
       <div className="flex items-center gap-2 mb-6">
-        <History size={18} className="text-[#D4AF37]" />
+        <History size={18} className="text-elite-gold" />
         <h2 className="text-white font-black text-xl">יומן ביקורת (Audit Log)</h2>
       </div>
 
       {isLoading ? (
-        <div className="text-center py-10"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>
+        <div className="text-center py-10"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>
       ) : logs.length === 0 ? (
         <div className="text-center py-16 text-white/30 text-sm">אין רשומות ביקורת עדיין</div>
       ) : (

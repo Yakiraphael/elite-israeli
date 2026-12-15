@@ -114,7 +114,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
       <div className="space-y-4">
         <div className="flex gap-1 border-b border-white/10">
           <button onClick={() => setSubtab('reports')}
-            className="px-4 py-2.5 text-xs font-bold border-b-2 text-[#D4AF37] border-[#D4AF37] flex items-center gap-1.5">
+            className="px-4 py-2.5 text-xs font-bold border-b-2 text-elite-gold border-elite-gold flex items-center gap-1.5">
             <ClipboardList size={13} /> דוחות וסיכומים
           </button>
           <button onClick={() => setSubtab('attendance')}
@@ -135,14 +135,14 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
           <ClipboardList size={13} /> דוחות וסיכומים
         </button>
         <button onClick={() => setSubtab('attendance')}
-          className="px-4 py-2.5 text-xs font-bold border-b-2 text-[#D4AF37] border-[#D4AF37] flex items-center gap-1.5">
+          className="px-4 py-2.5 text-xs font-bold border-b-2 text-elite-gold border-elite-gold flex items-center gap-1.5">
           <Calendar size={13} /> דיווח נוכחות ואימון
         </button>
       </div>
       {/* Session header */}
       <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5 space-y-4">
         <div className="flex items-center gap-2 text-white font-black text-sm">
-          <Calendar size={15} className="text-[#D4AF37]" /> דיווח אימון / סדנה / תחרות
+          <Calendar size={15} className="text-elite-gold" /> דיווח אימון / סדנה / תחרות
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -152,7 +152,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
               type="text"
               value={form.sessionName}
               onChange={e => setForm(f => ({ ...f, sessionName: e.target.value }))}
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60"
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-elite-gold/60"
             />
           </div>
           <div>
@@ -161,7 +161,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
               type="date"
               value={form.sessionDate}
               onChange={e => setForm(f => ({ ...f, sessionDate: e.target.value }))}
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60"
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-elite-gold/60"
             />
           </div>
           <div>
@@ -169,7 +169,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
             <select
               value={form.sessionType}
               onChange={e => setForm(f => ({ ...f, sessionType: e.target.value }))}
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60"
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm focus:outline-none focus:border-elite-gold/60"
             >
               <option value="אימון">אימון</option>
               <option value="טורניר עם סדנה">טורניר עם סדנה</option>
@@ -188,7 +188,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
             onChange={e => setForm(f => ({ ...f, psychologicalNotes: e.target.value }))}
             placeholder="תצפית מסכמת — אווירה, משברים, מופעים של הובלה, רגעים חינוכיים..."
             rows={2}
-            className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 resize-none"
+            className="w-full bg-[#0D1B2A] border border-white/15 rounded px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60 resize-none"
           />
         </div>
       </div>
@@ -197,20 +197,20 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
       <div className="bg-[#1B263B] border border-white/10 rounded-lg overflow-hidden">
         <div className="flex items-center justify-between px-5 py-3 border-b border-white/10">
           <div className="flex items-center gap-2 text-white/70 text-sm font-bold">
-            <Users size={14} className="text-[#D4AF37]" /> סמן דיווח שטח
+            <Users size={14} className="text-elite-gold" /> סמן דיווח שטח
             {region && region !== 'all' && (
-              <span className="bg-[#D4AF37]/10 text-[#D4AF37] text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+              <span className="bg-elite-gold/10 text-elite-gold text-[10px] font-bold px-2 py-0.5 rounded-full border border-elite-gold/30">
                 {region}
               </span>
             )}
             <span className="text-white/40 text-xs">· {players.length} שחקנים</span>
           </div>
-          <span className="text-white/50 text-xs">נבחרו: <b className="text-[#D4AF37]">{rosterCount}</b></span>
+          <span className="text-white/50 text-xs">נבחרו: <b className="text-elite-gold">{rosterCount}</b></span>
         </div>
 
         {loadingPlayers ? (
           <div className="flex justify-center py-10">
-            <Loader2 size={20} className="animate-spin text-[#D4AF37]" />
+            <Loader2 size={20} className="animate-spin text-elite-gold" />
           </div>
         ) : players.length === 0 ? (
           <div className="text-center text-white/30 text-sm py-10">
@@ -222,14 +222,14 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
               const r = roster[p.id];
               const isSet = !!r;
               return (
-                <div key={p.id} className={`px-5 py-3 ${isSet ? 'bg-[#D4AF37]/[0.04]' : ''}`}>
+                <div key={p.id} className={`px-5 py-3 ${isSet ? 'bg-elite-gold/[0.04]' : ''}`}>
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => (isSet ? removeEntry(p.id) : ensureEntry(p.id))}
                       className={`w-7 h-7 rounded border flex items-center justify-center flex-shrink-0 transition-colors ${
                         isSet
                           ? 'bg-green-500/15 border-green-500/40 text-green-400 hover:bg-green-500/25'
-                          : 'bg-[#0D1B2A] border-white/20 text-white/25 hover:border-[#D4AF37]/50 hover:text-white/60'
+                          : 'bg-[#0D1B2A] border-white/20 text-white/25 hover:border-elite-gold/50 hover:text-white/60'
                       }`}
                     >
                       {isSet ? <CheckCircle2 size={14} /> : <Plus size={14} />}
@@ -292,7 +292,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
       {recentEvents.length > 0 && (
         <div className="bg-[#1B263B] border border-white/10 rounded-lg p-4">
           <div className="flex items-center gap-2 text-white/50 text-xs font-bold mb-2">
-            <Activity size={12} className="text-[#D4AF37]" />
+            <Activity size={12} className="text-elite-gold" />
             {region && region !== 'all' ? `דיווחים אחרונים · ${region}` : 'דיווחים אחרונים (כל האזורים)'}
           </div>
           <div className="space-y-1.5">
@@ -314,7 +314,7 @@ export default function CoachTrainingReportPanel({ region, team, teamPlayers = [
         <button
           onClick={() => submit.mutate()}
           disabled={submit.isPending || rosterCount === 0}
-          className="flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-bold px-5 py-2.5 rounded hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="flex items-center gap-2 bg-elite-gold text-[#0D1B2A] font-bold px-5 py-2.5 rounded hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed"
         >
           {submit.isPending ? (
             <Loader2 size={14} className="animate-spin" />

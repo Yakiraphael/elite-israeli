@@ -30,7 +30,7 @@ export default function SignContract() {
   }, [contractId, refreshKey]);
 
   if (loading) {
-    return <div className="min-h-screen bg-[#0D1B2A] flex items-center justify-center"><Loader2 className="animate-spin text-[#D4AF37]" size={28} /></div>;
+    return <div className="min-h-screen bg-[#0D1B2A] flex items-center justify-center"><Loader2 className="animate-spin text-elite-gold" size={28} /></div>;
   }
 
   if (!contract || (error && !contract)) {
@@ -54,7 +54,7 @@ export default function SignContract() {
         ) : (
           <>
             <div className="flex items-center gap-2 mb-4">
-              <FileText size={18} className="text-[#D4AF37]" />
+              <FileText size={18} className="text-elite-gold" />
               <h1 className="text-white font-black text-lg">חתימה דיגיטלית על חוזה</h1>
             </div>
             <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 space-y-2 text-xs mb-4">
@@ -79,13 +79,13 @@ export default function SignContract() {
 
             {officialForm?.pdf_url && (
               <a href={officialForm.pdf_url} target="_blank" rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 mb-4">
+                className="flex items-center gap-1.5 text-elite-gold text-xs hover:text-amber-300 mb-4">
                 <ExternalLink size={12} /> צפה בטופס הרשמי של ההתאחדות (PDF)
               </a>
             )}
 
             <button onClick={() => setOpenModal(true)}
-              className="w-full min-h-[44px] bg-[#D4AF37] text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 transition-colors flex items-center justify-center gap-2">
+              className="w-full min-h-[44px] bg-elite-gold text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 transition-colors flex items-center justify-center gap-2">
               <ShieldCheck size={16} /> חתום על החוזה
             </button>
           </>

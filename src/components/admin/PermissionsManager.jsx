@@ -34,12 +34,12 @@ export default function PermissionsManager() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['role-permissions'] }),
   });
 
-  if (isLoading) return <div className="text-center py-10"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>;
+  if (isLoading) return <div className="text-center py-10"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>;
 
   return (
     <div>
       <div className="flex items-center gap-2 mb-2">
-        <ShieldCheck size={18} className="text-[#D4AF37]" />
+        <ShieldCheck size={18} className="text-elite-gold" />
         <h2 className="text-white font-black text-xl">ניהול הרשאות לפי תפקיד</h2>
       </div>
       <p className="text-white/40 text-xs mb-6">לכל נתון — סמן <Eye size={11} className="inline text-white/50" /> לצפייה ו/או <Pencil size={11} className="inline text-white/50" /> לעריכה, עבור כל תפקיד (שחקן, הורה, מאמן, מנהל מקצועי, אדמין).</p>
@@ -50,7 +50,7 @@ export default function PermissionsManager() {
             <tr>
               <th className="text-white/40 font-bold py-3 px-4 text-right whitespace-nowrap">נתון \ תפקיד</th>
               {roles.map(r => (
-                <th key={r.id} className="text-[#D4AF37] font-bold py-3 px-4 text-center whitespace-nowrap">{r.role_label}</th>
+                <th key={r.id} className="text-elite-gold font-bold py-3 px-4 text-center whitespace-nowrap">{r.role_label}</th>
               ))}
             </tr>
           </thead>
@@ -69,7 +69,7 @@ export default function PermissionsManager() {
                             type="checkbox"
                             checked={!!entry.view}
                             onChange={e => toggle.mutate({ role: r, key: dp.key, mode: 'view', value: e.target.checked })}
-                            className="accent-[#D4AF37] w-3.5 h-3.5 cursor-pointer"
+                            className="accent-elite-gold w-3.5 h-3.5 cursor-pointer"
                           />
                         </label>
                         <label title="עריכה" className="flex flex-col items-center gap-0.5 cursor-pointer">

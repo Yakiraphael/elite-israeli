@@ -89,7 +89,7 @@ export default function GuardianConsentPanel({ player, guardianUser }) {
   return (
     <div className="bg-[#0D1B2A]/60 border border-white/10 rounded-lg p-4 mb-4">
       <div className="flex items-center justify-between mb-2.5">
-        <div className="flex items-center gap-1.5 text-[#D4AF37] text-xs font-bold">
+        <div className="flex items-center gap-1.5 text-elite-gold text-xs font-bold">
           <ShieldCheck size={13} /> סטודיו הסכמות אפוטרופוס
         </div>
         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${allRequiredDone ? 'text-green-400 bg-green-500/10 border-green-500/30' : 'text-amber-400 bg-amber-500/10 border-amber-500/30'}`}>
@@ -120,7 +120,7 @@ export default function GuardianConsentPanel({ player, guardianUser }) {
                   <span className="text-[10px] font-bold text-green-400 flex items-center gap-1"><CheckCircle2 size={11} /> נחתם</span>
                 ) : (
                   <button onClick={() => { setSigningKey(c.key); setErr(''); setAck(false); setSignName(''); }}
-                    className="text-[10px] font-bold text-[#D4AF37] bg-[#D4AF37]/10 border border-[#D4AF37]/30 px-2.5 py-1 rounded-sm hover:bg-[#D4AF37]/20 transition-colors flex items-center gap-1">
+                    className="text-[10px] font-bold text-elite-gold bg-elite-gold/10 border border-elite-gold/30 px-2.5 py-1 rounded-sm hover:bg-elite-gold/20 transition-colors flex items-center gap-1">
                     <PenLine size={10} /> חתום עכשיו
                   </button>
                 )}
@@ -132,15 +132,15 @@ export default function GuardianConsentPanel({ player, guardianUser }) {
                     {c.text}
                   </div>
                   <label className="flex items-start gap-2 text-white/70 text-[11px] cursor-pointer">
-                    <input type="checkbox" checked={ack} onChange={e => setAck(e.target.checked)} className="mt-0.5 accent-[#D4AF37]" />
+                    <input type="checkbox" checked={ack} onChange={e => setAck(e.target.checked)} className="mt-0.5 accent-elite-gold" />
                     <span>קראתי ואני מאשר/ת את התוכן לעיל</span>
                   </label>
                   <input value={signName} onChange={e => setSignName(e.target.value)} placeholder="הקלד שם מלא כחתימה דיגיטלית"
-                    className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+                    className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
                   {err && <p className="text-red-400 text-[10px]">{err}</p>}
                   <div className="flex gap-2">
                     <button onClick={() => signConsent.mutate({ key: c.key })} disabled={signConsent.isPending}
-                      className="flex-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs py-2 rounded-sm hover:bg-amber-400 disabled:opacity-40 flex items-center justify-center gap-1.5">
+                      className="flex-1 bg-elite-gold text-[#0D1B2A] font-black text-xs py-2 rounded-sm hover:bg-amber-400 disabled:opacity-40 flex items-center justify-center gap-1.5">
                       {signConsent.isPending ? <Loader2 size={12} className="animate-spin" /> : <PenLine size={12} />} חתום ושמור
                     </button>
                     <button onClick={() => { setSigningKey(null); setErr(''); }}

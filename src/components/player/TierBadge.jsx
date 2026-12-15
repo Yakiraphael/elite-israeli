@@ -23,7 +23,7 @@ export default function TierBadge({ tier = 'B1', size = 'md', showLabel = false,
     <div
       className={`inline-flex items-center rounded-full font-black border-2 ${SIZE_CLASSES[size]} ${
         isATier
-          ? 'bg-gradient-to-r from-[#D4AF37] to-[#B8941E] text-[#0B0F1A] border-[#D4AF37] shadow-md shadow-[#D4AF37]/20'
+          ? 'bg-gradient-to-r from-elite-gold to-[#B8941E] text-[#0B0F1A] border-elite-gold shadow-md shadow-elite-gold/20'
           : 'bg-[#1B263B] text-white/70 border-white/15'
       }`}
     >

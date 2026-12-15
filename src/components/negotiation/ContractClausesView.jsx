@@ -29,10 +29,10 @@ export default function ContractClausesView({ proposal, player, role = 'club', c
   return (
     <div className="space-y-4" dir="rtl">
       {/* כותרת */}
-      <div className="bg-[#0D1B2A] border border-[#D4AF37]/20 rounded-lg p-4">
+      <div className="bg-[#0D1B2A] border border-elite-gold/20 rounded-lg p-4">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <FileSignature size={16} className="text-[#D4AF37]" />
+            <FileSignature size={16} className="text-elite-gold" />
             <h3 className="text-white font-black text-sm">תיק סעיפי חוזה — תיעוד מלא</h3>
           </div>
           <div className="flex items-center gap-2 text-[10px] font-bold">
@@ -42,7 +42,7 @@ export default function ContractClausesView({ proposal, player, role = 'club', c
           </div>
         </div>
         <p className="text-white/40 text-[11px] leading-relaxed mt-2 flex items-center gap-1.5">
-          <ShieldCheck size={11} className="text-[#D4AF37]" />
+          <ShieldCheck size={11} className="text-elite-gold" />
           כל סעיף מוצג בנפרד עם הגרסה הנוכחית, הגורם האחרון שנגע בו, וסטטוס ההסכמה. עריכה ישירה נעולה למועדון; שחקן/אפוטרופוס רשאים להגיש הצעות (Draft) בלבד. כל פעולה נרשמת ב-Audit Trail.
         </p>
       </div>
@@ -53,8 +53,8 @@ export default function ContractClausesView({ proposal, player, role = 'club', c
         return (
           <div key={cat.id} className="bg-[#0D1B2A]/40 border border-white/10 rounded-lg p-3">
             <div className="flex items-center gap-1.5 mb-1">
-              <ScrollText size={12} className="text-[#D4AF37]" />
-              <h4 className="text-[#D4AF37] text-xs font-black">{cat.label}</h4>
+              <ScrollText size={12} className="text-elite-gold" />
+              <h4 className="text-elite-gold text-xs font-black">{cat.label}</h4>
             </div>
             <p className="text-white/40 text-[10px] mb-3">{cat.description}</p>
             <div className="space-y-2">

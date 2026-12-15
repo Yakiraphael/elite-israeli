@@ -75,14 +75,14 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
         <div className="flex-shrink-0 bg-gradient-to-l from-[#0D1B2A] to-[#1B263B] border-b border-white/10 p-5">
           <div className="flex items-start justify-between mb-4 gap-3">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-16 h-16 rounded-xl bg-[#D4AF37]/15 border-2 border-[#D4AF37]/50 flex items-center justify-center overflow-hidden flex-shrink-0">
+              <div className="w-16 h-16 rounded-xl bg-elite-gold/15 border-2 border-elite-gold/50 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {player.avatar_url
                   ? <img src={player.avatar_url} alt={player.full_name} className="w-full h-full object-cover" />
-                  : <User size={26} className="text-[#D4AF37]" />}
+                  : <User size={26} className="text-elite-gold" />}
               </div>
               <div className="min-w-0">
                 <h3 className="text-white font-black text-lg truncate">{player.full_name}</h3>
-                {player.elite_id && <div className="text-[#D4AF37] text-xs font-bold">{player.elite_id}</div>}
+                {player.elite_id && <div className="text-elite-gold text-xs font-bold">{player.elite_id}</div>}
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
                   {age !== null && (
                     <span className="text-[10px] text-white/60 bg-white/5 border border-white/10 px-2 py-0.5 rounded-full">
@@ -97,7 +97,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
                   {player.is_free_agent && (
                     <span className="text-[10px] text-green-400 bg-green-400/10 border border-green-400/30 px-2 py-0.5 rounded-full">Free Agent</span>
                   )}
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${ctx.isProfessional ? 'text-[#D4AF37] bg-[#D4AF37]/10 border-[#D4AF37]/30' : 'text-white/50 bg-white/5 border-white/15'}`} title="סיווג ארגוני מותאם-הקשר">
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${ctx.isProfessional ? 'text-elite-gold bg-elite-gold/10 border-elite-gold/30' : 'text-white/50 bg-white/5 border-white/15'}`} title="סיווג ארגוני מותאם-הקשר">
                     {ctx.label}
                   </span>
                 </div>
@@ -118,8 +118,8 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
               <div className="text-white/40 text-[10px]">עמדה משנית</div>
               <div className="text-white font-bold text-sm">{player.secondary_position || '—'}</div>
             </div>
-            <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-md p-2 text-center">
-              <div className="text-[#D4AF37] text-[10px]">Scout Rating (1-10)</div>
+            <div className="bg-elite-gold/10 border border-elite-gold/30 rounded-md p-2 text-center">
+              <div className="text-elite-gold text-[10px]">Scout Rating (1-10)</div>
               <input
                 type="number" min={1} max={10}
                 value={draft.scout_rating ?? ''}
@@ -144,7 +144,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
             { id: 'watch', label: '🎯 יומן מעקב סקאוט' },
           ].map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
-              className={`px-3 py-3 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${tab === t.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/45 border-transparent hover:text-white/70'}`}>
+              className={`px-3 py-3 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${tab === t.id ? 'text-elite-gold border-elite-gold' : 'text-white/45 border-transparent hover:text-white/70'}`}>
               {t.label}
             </button>
           ))}
@@ -157,7 +157,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
           {tab === 'dna' && (
             <>
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">מדד מנהיגות ומשמעת</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">מדד מנהיגות ומשמעת</h4>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <div className="text-white/40 text-[10px]">🧠 ציון מנהיגות (1-5)</div>
@@ -177,11 +177,11 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">תכונות בולטות (Tags)</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">תכונות בולטות (Tags)</h4>
                 {player.coach_impact_tags?.length ? (
                   <div className="flex flex-wrap gap-1.5">
                     {player.coach_impact_tags.map((t, i) => (
-                      <span key={i} className="text-[10px] font-bold bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/25 px-2 py-1 rounded-full">
+                      <span key={i} className="text-[10px] font-bold bg-elite-gold/10 text-elite-gold border border-elite-gold/25 px-2 py-1 rounded-full">
                         #{t.replace(/\s+/g, '_')}
                       </span>
                     ))}
@@ -192,7 +192,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">תמצית פסיכולוגית-חינוכית</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">תמצית פסיכולוגית-חינוכית</h4>
                 <p className="text-white/70 text-xs leading-relaxed">
                   {player.coach_talking_point || 'אין תצפיות מהצוות החינוכי-טיפולי עד כה.'}
                 </p>
@@ -209,29 +209,29 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
           {tab === 'perf' && (
             <>
               {ctx.show.officialAppearances && (
-                <div className="bg-[#0D1B2A] border border-[#D4AF37]/20 rounded-lg p-4">
-                  <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">הופעות רשמיות בהתאחדות · לפי עונה</h4>
+                <div className="bg-[#0D1B2A] border border-elite-gold/20 rounded-lg p-4">
+                  <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">הופעות רשמיות בהתאחדות · לפי עונה</h4>
                   {tm.career_stats?.length ? (
                     <div className="space-y-1.5">
                       {tm.career_stats.map((s, i) => (
                         <div key={i} className="flex items-center justify-between text-[11px] bg-white/5 border border-white/10 rounded px-2 py-1.5">
                           <span className="text-white/70 font-bold">{s.season} · {s.club || '—'}</span>
                           <span className="text-white/50">{s.competition || ''}</span>
-                          <span className="text-[#D4AF37] font-bold">{s.appearances ?? 0} הופע' · {s.goals ?? 0} שערים</span>
+                          <span className="text-elite-gold font-bold">{s.appearances ?? 0} הופע' · {s.goals ?? 0} שערים</span>
                         </div>
                       ))}
                     </div>
                   ) : <p className="text-white/30 text-xs">אין היסטוריית הופעות רשמית מסונכרנת מ-Transfermarkt.</p>}
                   {ctx.show.sellOnContribution && (
                     <div className="mt-3 pt-3 border-t border-white/10 text-[11px] text-white/50">
-                      דמי השבחה ומעקב חוזים · ערך שוק נוכחי: <span className="text-[#D4AF37] font-bold">{tm.market_value_current || '—'}</span>
+                      דמי השבחה ומעקב חוזים · ערך שוק נוכחי: <span className="text-elite-gold font-bold">{tm.market_value_current || '—'}</span>
                     </div>
                   )}
                 </div>
               )}
               {ctx.show.tournamentMetrics && (
                 <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                  <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">נתוני טורניר והשתתפות</h4>
+                  <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">נתוני טורניר והשתתפות</h4>
                   <div className="flex items-end gap-3">
                     <div className="text-white font-black text-2xl">{player.attendance_rate ?? 0}%</div>
                     <div className="text-white/40 text-xs mb-1">נוכחות באימונים</div>
@@ -240,7 +240,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
                 </div>
               )}
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">מדד נוכחות והתמדה</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">מדד נוכחות והתמדה</h4>
                 <div className="flex items-end gap-2">
                   <div className="text-white font-black text-3xl">{player.attendance_rate ?? 0}%</div>
                   <div className="text-white/40 text-xs mb-1">נוכחות באימונים</div>
@@ -254,13 +254,13 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">דקות משחק — {minutes.length} משחקים אחרונים</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">דקות משחק — {minutes.length} משחקים אחרונים</h4>
                 {minutes.length ? (
                   <div className="flex items-end gap-3 h-24">
                     {[...minutes].reverse().map((m, i) => (
                       <div key={i} className="flex flex-col items-center gap-1 flex-1">
                         <span className="text-white/60 text-[10px] font-bold">{m}'</span>
-                        <div className="w-full bg-[#D4AF37]/60 rounded-t-sm" style={{ height: `${Math.max(8, (m / maxMinutes) * 72)}px` }} />
+                        <div className="w-full bg-elite-gold/60 rounded-t-sm" style={{ height: `${Math.max(8, (m / maxMinutes) * 72)}px` }} />
                         <span className="text-white/30 text-[9px]">#{minutes.length - i}</span>
                       </div>
                     ))}
@@ -271,7 +271,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">מדדי מפתח · מעורבות במשחק</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">מדדי מפתח · מעורבות במשחק</h4>
                 {player.stats ? (
                   <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center text-xs">
                     {[
@@ -284,7 +284,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
                     ].map(s => (
                       <div key={s.l} className="bg-white/5 border border-white/10 rounded p-2">
                         <div className="text-white font-black text-sm">{s.v ?? '—'}</div>
-                        <div className="text-[#D4AF37] text-[9px] font-bold">{s.l}</div>
+                        <div className="text-elite-gold text-[9px] font-bold">{s.l}</div>
                         <div className="text-white/30 text-[9px]">{s.n}</div>
                       </div>
                     ))}
@@ -300,7 +300,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
           {tab === 'watch' && (
             <>
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">סטטוס מעקב (Pipeline)</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">סטטוס מעקב (Pipeline)</h4>
                 <div className="grid grid-cols-2 gap-2">
                   {PIPELINE.map(p => {
                     const active = draft.scout_pipeline_status === p.id;
@@ -310,7 +310,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
                           setDraft(d => ({ ...d, scout_pipeline_status: p.id }));
                           update.mutate({ scout_pipeline_status: p.id });
                         }}
-                        className={`text-xs font-bold py-2.5 rounded-md border transition-colors ${active ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]' : 'text-white/60 border-white/15 hover:border-white/40'}`}>
+                        className={`text-xs font-bold py-2.5 rounded-md border transition-colors ${active ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold' : 'text-white/60 border-white/15 hover:border-white/40'}`}>
                         {p.label}
                       </button>
                     );
@@ -319,7 +319,7 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3 flex items-center justify-between">
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3 flex items-center justify-between">
                   יומן מעקב אישי (Scout Log)
                   <span className="text-white/30 text-[10px] font-normal">גלוי לסקאוטים / מנהלים בלבד</span>
                 </h4>
@@ -328,22 +328,22 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
                   value={draft.scout_log}
                   onChange={(e) => setDraft(d => ({ ...d, scout_log: e.target.value }))}
                   placeholder="עקבתי אחריו בטורניר בקריית גת, יש לו ראיית משחק מצוינת לגיל 16, שווה לבדוק צירוף לסגל הבכיר בעונה הבאה..."
-                  className="w-full bg-[#1B263B] border border-white/15 rounded px-3 py-2 text-white text-xs leading-relaxed placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 resize-none"
+                  className="w-full bg-[#1B263B] border border-white/15 rounded px-3 py-2 text-white text-xs leading-relaxed placeholder-white/25 focus:outline-none focus:border-elite-gold/60 resize-none"
                 />
                 <button onClick={saveLog} disabled={update.isPending}
-                  className="mt-2 flex items-center gap-1.5 bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-bold px-3 py-1.5 rounded hover:bg-[#D4AF37]/20 transition-colors disabled:opacity-50">
+                  className="mt-2 flex items-center gap-1.5 bg-elite-gold/10 text-elite-gold border border-elite-gold/30 text-xs font-bold px-3 py-1.5 rounded hover:bg-elite-gold/20 transition-colors disabled:opacity-50">
                   {update.isPending ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />} שמור יומן
                 </button>
               </div>
 
               <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-                <h4 className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase mb-3">קישורי מדיה / וידאו מטורנירים</h4>
+                <h4 className="text-elite-gold text-xs font-bold tracking-widest uppercase mb-3">קישורי מדיה / וידאו מטורנירים</h4>
                 {player.media_links?.length ? (
                   <ul className="space-y-1.5">
                     {player.media_links.map((link, i) => (
                       <li key={i}>
                         <a href={link} target="_blank" rel="noopener noreferrer"
-                          className="text-[#D4AF37] text-xs hover:text-amber-300 flex items-center gap-1 truncate">
+                          className="text-elite-gold text-xs hover:text-amber-300 flex items-center gap-1 truncate">
                           <ExternalLink size={11} className="flex-shrink-0" /> {link.length > 70 ? `${link.slice(0, 70)}...` : link}
                         </a>
                       </li>
@@ -360,12 +360,12 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
         {/* FOOTER */}
         <div className="flex-shrink-0 p-5 border-t border-white/10 flex items-center justify-between gap-3">
           <Link to={`/player-profile?id=${player.id}`}
-            className="text-[#D4AF37] text-xs font-bold flex items-center gap-1.5 hover:text-amber-300 transition-colors">
+            className="text-elite-gold text-xs font-bold flex items-center gap-1.5 hover:text-amber-300 transition-colors">
             <ExternalLink size={12} /> פרופיל שחקן מלא
           </Link>
           {onOffer && (
             <button onClick={onOffer}
-              className="flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-5 py-2.5 rounded-sm hover:bg-amber-400 transition-colors">
+              className="flex items-center gap-2 bg-elite-gold text-[#0D1B2A] font-black text-sm px-5 py-2.5 rounded-sm hover:bg-amber-400 transition-colors">
               <Eye size={14} /> הגש הצעת חוזה
             </button>
           )}

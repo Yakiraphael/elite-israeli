@@ -159,6 +159,11 @@
   --ink-faint: rgba(255, 255, 255, 0.38);
   --hairline: rgba(255, 255, 255, 0.10);
   --hairline-strong: rgba(255, 255, 255, 0.18);
+  /* 4 צבעי הבסיס של עילית: זהב #D4AF37, כחול כהה #192155, בורדו #711B2B, ירוק #0C483A */
+  --elite-gold-rgb: 212 175 55;
+  --elite-navy-rgb: 25 33 85;
+  --elite-burgundy-rgb: 113 27 43;
+  --elite-green-rgb: 12 72 58;
   --brand: #D4AF37;
   --brand-ink: #0B0F1A;
   --brand-soft: rgba(212, 175, 55, 0.10);

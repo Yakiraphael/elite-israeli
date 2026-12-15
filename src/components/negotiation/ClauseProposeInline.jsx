@@ -99,7 +99,7 @@ export default function ClauseProposeInline({ def, proposal, player, role, curre
         value={value}
         onChange={e => setValue(e.target.value)}
         placeholder={def.type === 'percent' ? '%' : def.type === 'date' ? 'בחר תאריך' : 'הזן ערך מוצע'}
-        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-2 text-white text-xs focus:outline-none focus:border-[#D4AF37]/60"
+        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-2 text-white text-xs focus:outline-none focus:border-elite-gold/60"
         dir={def.type === 'date' ? 'ltr' : 'rtl'}
       />
       <textarea
@@ -107,12 +107,12 @@ export default function ClauseProposeInline({ def, proposal, player, role, curre
         onChange={e => setReasoning(e.target.value)}
         rows={2}
         placeholder={isClub ? 'הערה פנימית (אופציונלי)' : 'נימוק להצעה — הסבר למועדון'}
-        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-2 text-white text-xs placeholder-white/25 resize-none focus:outline-none focus:border-[#D4AF37]/60"
+        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-2 text-white text-xs placeholder-white/25 resize-none focus:outline-none focus:border-elite-gold/60"
       />
       {err && <div className="text-red-400 text-[10px]">{err}</div>}
       {isClub ? (
         <button onClick={applyDirectEdit} disabled={submitting || !value.trim()}
-          className="w-full flex items-center justify-center gap-1.5 text-[11px] font-bold bg-[#D4AF37] text-[#0D1B2A] py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
+          className="w-full flex items-center justify-center gap-1.5 text-[11px] font-bold bg-elite-gold text-[#0D1B2A] py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
           {submitting ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />} שמור כערך רשמי
         </button>
       ) : (

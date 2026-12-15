@@ -187,13 +187,13 @@ export default function IFAFormSignModal({ formKey, proposal, player, club, tran
         {/* Header */}
         <div className="sticky top-0 bg-[#0D1B2A] border-b border-white/10 px-6 py-4 flex items-start justify-between gap-3 z-10">
           <div className="flex items-start gap-2.5">
-            <FileSignature className="text-[#D4AF37] flex-shrink-0 mt-0.5" size={22} />
+            <FileSignature className="text-elite-gold flex-shrink-0 mt-0.5" size={22} />
             <div>
               <h2 className="text-white font-black text-base">{form.label}</h2>
               <p className="text-white/40 text-[11px] mt-0.5">{form.ifa_form_reference}</p>
               {form.reference_url && (
                 <a href={form.reference_url} target="_blank" rel="noopener noreferrer"
-                  className="text-[#D4AF37] hover:text-amber-300 text-[10px] inline-flex items-center gap-0.5 mt-1">
+                  className="text-elite-gold hover:text-amber-300 text-[10px] inline-flex items-center gap-0.5 mt-1">
                   צפה בתבנית המקור <FileText size={9} />
                 </a>
               )}
@@ -213,7 +213,7 @@ export default function IFAFormSignModal({ formKey, proposal, player, club, tran
                 נתוני החתימה תועדו: {signatureName} · {new Date().toLocaleString('he-IL')} · IP: {signerIp || '—'}
               </p>
               <button onClick={handleDownloadPdf} disabled={downloading}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold bg-[#D4AF37] text-[#0D1B2A] px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold bg-elite-gold text-[#0D1B2A] px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
                 {downloading ? <Loader2 size={13} className="animate-spin" /> : <PenLine size={13} />}
                 הורד עותק PDF חתום
               </button>
@@ -225,7 +225,7 @@ export default function IFAFormSignModal({ formKey, proposal, player, club, tran
             <>
               {/* הסבר — מה מעולאוטומטי, מה ידני */}
               <div className="bg-[#1B263B]/50 border border-white/5 rounded-lg p-3 text-[11px] text-white/50 leading-relaxed">
-                <Sparkles size={12} className="text-[#D4AF37] inline ml-1" />
+                <Sparkles size={12} className="text-elite-gold inline ml-1" />
                 המערכת מילאה אוטומטית שדות שבידיה (שם שחקן, ת.ז., מועדון וכו) מתוך תיק השחקן. שדות שלא ידועים דורשים השלמה — שדות <span className="text-amber-400 font-bold">בכתום</span> מחייבים מילוי ידני של המנהל המקצועי לפני החתימה.
               </div>
 
@@ -316,7 +316,7 @@ export default function IFAFormSignModal({ formKey, proposal, player, club, tran
                   value={signatureName}
                   onChange={e => setSignatureName(e.target.value)}
                   placeholder={`שם מלא — ${SIGNER_LABELS[signerRole] || signerRole}`}
-                  className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60"
+                  className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60"
                   dir="rtl"
                 />
                 <div className="text-white/30 text-[10px] mt-2">כתובת IP לתיעוד: {signerIp || 'טוען...'}</div>
@@ -328,7 +328,7 @@ export default function IFAFormSignModal({ formKey, proposal, player, club, tran
                 <button
                   onClick={() => persistDoc.mutate()}
                   disabled={!canSign || persistDoc.isPending}
-                  className="w-full mt-4 flex items-center justify-center gap-1.5 text-sm font-bold bg-[#D4AF37] text-[#0D1B2A] py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="w-full mt-4 flex items-center justify-center gap-1.5 text-sm font-bold bg-elite-gold text-[#0D1B2A] py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {persistDoc.isPending ? <Loader2 size={15} className="animate-spin" /> : <FileSignature size={15} />}
                   {persistDoc.isPending ? 'שומר חתימה...' : `חתום דיגיטלית ושמור מסמך`}
@@ -397,7 +397,7 @@ function EditableField({ field, value, onChange }) {
         value={value || ''}
         onChange={e => onChange(e.target.value)}
         placeholder={isDate ? 'בחר תאריך' : 'הזן ערך'}
-        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60"
+        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60"
         dir="rtl"
       />
     </label>

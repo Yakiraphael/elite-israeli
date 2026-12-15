@@ -55,12 +55,12 @@ export default function PaymentPlansPanel() {
           </select>
         </div>
         <button onClick={() => createPlan.mutate()} disabled={!form.name || !form.amount || createPlan.isPending}
-          className="mt-3 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2 disabled:opacity-40">
+          className="mt-3 bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2 disabled:opacity-40">
           {createPlan.isPending ? <Loader2 size={12} className="animate-spin" /> : <Plus size={12} />} צור מסלול
         </button>
       </div>
 
-      {isLoading ? <Loader2 size={20} className="animate-spin text-[#D4AF37]" /> : (
+      {isLoading ? <Loader2 size={20} className="animate-spin text-elite-gold" /> : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {plans.map(plan => (
             <div key={plan.id} className="bg-[#1B263B] border border-white/10 rounded-lg p-4">
@@ -69,7 +69,7 @@ export default function PaymentPlansPanel() {
                   <div className="text-white font-bold text-sm">{plan.name}</div>
                   <div className="text-white/40 text-xs">{plan.type} · {plan.frequency}</div>
                 </div>
-                <div className="text-[#D4AF37] font-black text-lg">₪{plan.amount}</div>
+                <div className="text-elite-gold font-black text-lg">₪{plan.amount}</div>
               </div>
               {showAssign === plan.id ? (
                 <div className="space-y-2 mt-2">
@@ -83,12 +83,12 @@ export default function PaymentPlansPanel() {
                   <input type="date" value={assignForm.due_date} onChange={e => setAssignForm({ ...assignForm, due_date: e.target.value })}
                     className="w-full bg-[#0D1B2A] border border-white/15 rounded px-2 py-1.5 text-white text-xs focus:outline-none" />
                   <button onClick={() => assignPayment.mutate(plan)} disabled={!assignForm.player_id || !assignForm.due_date || assignPayment.isPending}
-                    className="w-full bg-[#D4AF37] text-[#0D1B2A] font-bold text-xs py-1.5 rounded disabled:opacity-40">
+                    className="w-full bg-elite-gold text-[#0D1B2A] font-bold text-xs py-1.5 rounded disabled:opacity-40">
                     צור חיוב
                   </button>
                 </div>
               ) : (
-                <button onClick={() => setShowAssign(plan.id)} className="text-[10px] font-bold text-[#D4AF37] hover:text-amber-300 mt-1">
+                <button onClick={() => setShowAssign(plan.id)} className="text-[10px] font-bold text-elite-gold hover:text-amber-300 mt-1">
                   + הצמד לשחקן
                 </button>
               )}

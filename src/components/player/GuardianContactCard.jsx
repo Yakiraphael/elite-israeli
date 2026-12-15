@@ -28,13 +28,13 @@ export default function GuardianContactCard({ player }) {
   return (
     <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
       <div className="flex items-center gap-2 mb-3">
-        <UserCog size={14} className="text-[#D4AF37]" />
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase">{contact.label}</h3>
+        <UserCog size={14} className="text-elite-gold" />
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase">{contact.label}</h3>
       </div>
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
           {contact.name && <div className="text-white text-sm font-semibold truncate">{contact.name}</div>}
-          <a href={`mailto:${contact.email}`} className="text-white/60 text-xs hover:text-[#D4AF37] transition-colors flex items-center gap-1 truncate">
+          <a href={`mailto:${contact.email}`} className="text-white/60 text-xs hover:text-elite-gold transition-colors flex items-center gap-1 truncate">
             <Mail size={11} /> {contact.email}
           </a>
         </div>
@@ -47,9 +47,9 @@ export default function GuardianContactCard({ player }) {
       {open && (
         <div className="mt-3 space-y-2">
           <textarea value={message} onChange={e => setMessage(e.target.value)} rows={3} placeholder="תוכן ההודעה..."
-            className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 resize-none" />
+            className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60 resize-none" />
           <button onClick={handleSend} disabled={sending || !message.trim()}
-            className="w-full flex items-center justify-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
+            className="w-full flex items-center justify-center gap-2 bg-elite-gold text-[#0D1B2A] font-black text-xs py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40">
             {sending ? <Loader2 size={13} className="animate-spin" /> : sent ? <Check size={13} /> : <Send size={12} />}
             {sending ? 'שולח...' : sent ? 'נשלח' : 'שלח'}
           </button>

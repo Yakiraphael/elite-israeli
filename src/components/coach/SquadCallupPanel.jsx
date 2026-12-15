@@ -57,7 +57,7 @@ export default function SquadCallupPanel({ players }) {
         <h3 className="text-white font-black text-lg mb-1">הסגל אושר בהצלחה</h3>
         <p className="text-white/40 text-sm">{confirmedInfo.matchLabel} · {confirmedInfo.count} שחקנים</p>
         <button onClick={() => { setConfirmedInfo(null); setSelectedIds([]); setMatchLabel(''); setMatchDate(''); }}
-          className="mt-4 text-[#D4AF37] text-xs font-bold hover:text-amber-300">התחל זימון חדש →</button>
+          className="mt-4 text-elite-gold text-xs font-bold hover:text-amber-300">התחל זימון חדש →</button>
       </div>
     );
   }
@@ -66,11 +66,11 @@ export default function SquadCallupPanel({ players }) {
     <div>
       <div className="flex items-center gap-2 mb-4">
         <button onClick={() => setSubTab('build')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${subTab === 'build' ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]' : 'text-white/50 border-white/15 hover:text-white'}`}>
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${subTab === 'build' ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold' : 'text-white/50 border-white/15 hover:text-white'}`}>
           <ListChecks size={12} /> בניית סגל
         </button>
         <button onClick={() => setSubTab('flags')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${subTab === 'flags' ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]' : 'text-white/50 border-white/15 hover:text-white'}`}>
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${subTab === 'flags' ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold' : 'text-white/50 border-white/15 hover:text-white'}`}>
           <AlertOctagon size={12} /> טיפול נדרש
         </button>
       </div>
@@ -81,17 +81,17 @@ export default function SquadCallupPanel({ players }) {
         <>
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <input value={matchLabel} onChange={e => setMatchLabel(e.target.value)} placeholder="שם המשחק / יריב"
-              className="flex-1 min-w-[180px] bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="flex-1 min-w-[180px] bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
             <input type="date" value={matchDate} onChange={e => setMatchDate(e.target.value)}
               className="bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none" />
             <label className="flex items-center gap-1.5 text-white/50 text-xs cursor-pointer">
-              <input type="checkbox" checked={showIneligible} onChange={e => setShowIneligible(e.target.checked)} className="accent-[#D4AF37]" />
+              <input type="checkbox" checked={showIneligible} onChange={e => setShowIneligible(e.target.checked)} className="accent-elite-gold" />
               הצג גם שחקנים לא כשירים
             </label>
           </div>
 
           <div className={`flex items-center justify-between bg-[#1B263B] border rounded-lg px-4 py-2.5 mb-4 ${countColor === 'text-red-400' ? 'border-red-500/30' : 'border-green-500/30'}`}>
-            <span className="text-white font-bold text-sm flex items-center gap-2"><UserCheck size={15} className="text-[#D4AF37]" /> {selected.length}/{MAX_SQUAD} שחקנים נבחרו</span>
+            <span className="text-white font-bold text-sm flex items-center gap-2"><UserCheck size={15} className="text-elite-gold" /> {selected.length}/{MAX_SQUAD} שחקנים נבחרו</span>
             {selected.length < MIN_SQUAD && <span className="text-red-400 text-xs font-bold">⚠️ מתחת למינימום ({MIN_SQUAD})</span>}
             {selected.length > MAX_SQUAD && <span className="text-red-400 text-xs font-bold">⚠️ חריגה מהמכסה המותרת</span>}
           </div>
@@ -119,8 +119,8 @@ export default function SquadCallupPanel({ players }) {
 
               <Droppable droppableId="selected">
                 {(provided) => (
-                  <div ref={provided.innerRef} {...provided.droppableProps} className="bg-[#0D1B2A] border border-[#D4AF37]/20 rounded-lg p-3 min-h-[300px]">
-                    <div className="text-[#D4AF37] text-xs font-bold mb-2 flex items-center gap-1.5"><UserCheck size={12} /> נבחרו למשחק ({selected.length})</div>
+                  <div ref={provided.innerRef} {...provided.droppableProps} className="bg-[#0D1B2A] border border-elite-gold/20 rounded-lg p-3 min-h-[300px]">
+                    <div className="text-elite-gold text-xs font-bold mb-2 flex items-center gap-1.5"><UserCheck size={12} /> נבחרו למשחק ({selected.length})</div>
                     <div className="space-y-2">
                       {selected.map((p, i) => <PlayerCallupCard key={p.id} player={p} index={i} />)}
                       {provided.placeholder}
@@ -133,7 +133,7 @@ export default function SquadCallupPanel({ players }) {
           </DragDropContext>
 
           <button onClick={() => setShowConfirm(true)} disabled={!matchLabel.trim() || selected.length === 0}
-            className="w-full mt-4 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm disabled:opacity-40 hover:bg-amber-400 transition-colors">
+            className="w-full mt-4 bg-elite-gold text-[#0D1B2A] font-black text-sm py-3 rounded-sm disabled:opacity-40 hover:bg-amber-400 transition-colors">
             אשר סגל למשחק
           </button>
         </>

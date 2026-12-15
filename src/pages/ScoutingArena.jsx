@@ -56,7 +56,7 @@ export default function ScoutingArena() {
       <section className="pt-10 pb-10 px-6 border-b border-white/10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
-            <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">IEFA Scouting Arena</span>
+            <span className="text-elite-gold text-xs tracking-[0.3em] font-bold uppercase">IEFA Scouting Arena</span>
             <h1 className="text-white text-3xl md:text-4xl font-black mt-3 mb-2">{tab === 'discover' ? 'חיפוש שחקנים' : 'ניהול סגל'}</h1>
             <p className="text-white/40 text-sm">
               {tab === 'discover' ? 'כרטיסי שחקן ויזואליים · גרף מנטלי · הצעה מהירה בלחיצה' : 'רשימת הסגל ומבנה עמדות'}
@@ -66,11 +66,11 @@ export default function ScoutingArena() {
           {/* Tabs */}
           <div className="flex justify-center gap-2 mb-6">
             <button onClick={() => setTab('discover')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold transition-colors border ${tab === 'discover' ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0D1B2A]' : 'border-white/15 text-white/60 hover:border-white/30'}`}>
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold transition-colors border ${tab === 'discover' ? 'bg-elite-gold border-elite-gold text-[#0D1B2A]' : 'border-white/15 text-white/60 hover:border-white/30'}`}>
               <Search size={14} /> חיפוש שחקנים
             </button>
             <button onClick={() => setTab('squad')}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold transition-colors border ${tab === 'squad' ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0D1B2A]' : 'border-white/15 text-white/60 hover:border-white/30'}`}>
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold transition-colors border ${tab === 'squad' ? 'bg-elite-gold border-elite-gold text-[#0D1B2A]' : 'border-white/15 text-white/60 hover:border-white/30'}`}>
               <Users size={14} /> ניהול סגל
             </button>
           </div>
@@ -84,7 +84,7 @@ export default function ScoutingArena() {
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                   placeholder="חיפוש לפי שם, קבוצה, עיר..."
-                  className="w-full bg-[#1B263B] border border-white/15 rounded-lg pr-10 pl-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 transition-colors"
+                  className="w-full bg-[#1B263B] border border-white/15 rounded-lg pr-10 pl-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60 transition-colors"
                 />
               </div>
               <select
@@ -115,16 +115,16 @@ export default function ScoutingArena() {
           <>
             {/* Compare bar */}
             {compareList.length > 0 && (
-              <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-6 bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg p-4 flex items-center justify-between">
+              <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-6 bg-[#1B263B] border border-elite-gold/30 rounded-lg p-4 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <BarChart3 size={18} className="text-[#D4AF37]" />
+                  <BarChart3 size={18} className="text-elite-gold" />
                   <span className="text-white font-bold text-sm">השוואת שחקנים:</span>
                   {compareList.map(p => (
-                    <span key={p.id} className="bg-[#D4AF37]/20 text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-full">{p.full_name}</span>
+                    <span key={p.id} className="bg-elite-gold/20 text-elite-gold text-xs font-bold px-3 py-1 rounded-full">{p.full_name}</span>
                   ))}
                 </div>
                 {compareList.length === 2 && (
-                  <button onClick={() => setSelectedPlayer({ compare: compareList })} className="bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
+                  <button onClick={() => setSelectedPlayer({ compare: compareList })} className="bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
                     השווה עכשיו
                   </button>
                 )}
@@ -133,7 +133,7 @@ export default function ScoutingArena() {
 
             {isLoading ? (
               <div className="flex justify-center py-16">
-                <Loader2 size={28} className="animate-spin text-[#D4AF37]" />
+                <Loader2 size={28} className="animate-spin text-elite-gold" />
               </div>
             ) : (
               <>
@@ -182,21 +182,21 @@ function PlayerCard({ player, onView, onOffer, onCompare, inCompare }) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-[#1B263B] border border-white/10 hover:border-[#D4AF37]/40 rounded-lg overflow-hidden transition-all group"
+      className="bg-[#1B263B] border border-white/10 hover:border-elite-gold/40 rounded-lg overflow-hidden transition-all group"
     >
       {/* Card top */}
       <div className="relative bg-gradient-to-br from-[#0D1B2A] to-[#1B263B] p-4 text-center">
-        <div className="w-16 h-16 rounded-full bg-[#D4AF37]/20 border-2 border-[#D4AF37]/50 flex items-center justify-center mx-auto mb-2">
-          {player.is_adult ? <Star size={24} className="text-[#D4AF37]" /> : <Baby size={24} className="text-[#D4AF37]" />}
+        <div className="w-16 h-16 rounded-full bg-elite-gold/20 border-2 border-elite-gold/50 flex items-center justify-center mx-auto mb-2">
+          {player.is_adult ? <Star size={24} className="text-elite-gold" /> : <Baby size={24} className="text-elite-gold" />}
         </div>
         <div className="text-white font-black text-sm truncate">{player.full_name}</div>
-        <div className="text-[#D4AF37] text-xs mt-0.5">{player.position}</div>
+        <div className="text-elite-gold text-xs mt-0.5">{player.position}</div>
         <div className="flex justify-center gap-1 mt-2">
           {player.is_free_agent && (
             <span className="bg-green-500/20 text-green-400 text-[9px] font-bold px-2 py-0.5 rounded-full border border-green-500/30">Free Agent</span>
           )}
           {player.ifa_ready && (
-            <span className="bg-[#D4AF37]/20 text-[#D4AF37] text-[9px] font-bold px-2 py-0.5 rounded-full border border-[#D4AF37]/30">IFA Ready</span>
+            <span className="bg-elite-gold/20 text-elite-gold text-[9px] font-bold px-2 py-0.5 rounded-full border border-elite-gold/30">IFA Ready</span>
           )}
         </div>
       </div>
@@ -224,12 +224,12 @@ function PlayerCard({ player, onView, onOffer, onCompare, inCompare }) {
         </button>
         <button
           onClick={onCompare}
-          className={`px-2 py-2 rounded-sm text-xs transition-colors ${inCompare ? 'bg-[#D4AF37]/20 text-[#D4AF37]' : 'bg-white/5 hover:bg-white/10 text-white/50'}`}
+          className={`px-2 py-2 rounded-sm text-xs transition-colors ${inCompare ? 'bg-elite-gold/20 text-elite-gold' : 'bg-white/5 hover:bg-white/10 text-white/50'}`}
           title="השווה"
         >
           <BarChart3 size={12} />
         </button>
-        <button onClick={onOffer} className="flex-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs py-2 rounded-sm hover:bg-amber-400 transition-colors flex items-center justify-center gap-1">
+        <button onClick={onOffer} className="flex-1 bg-elite-gold text-[#0D1B2A] font-black text-xs py-2 rounded-sm hover:bg-amber-400 transition-colors flex items-center justify-center gap-1">
           <Send size={10} /> הצע
         </button>
       </div>
@@ -251,7 +251,7 @@ function PlayerDetailModal({ player, onClose, onOffer }) {
           <h3 className="text-white font-black text-base">{player.full_name}</h3>
           <div className="flex items-center gap-3">
             <Link to={`/player-profile?id=${player.id}`} title="עבור לפרופיל השחקן המלא"
-              className="flex items-center gap-1.5 text-[#D4AF37] hover:text-amber-300 text-xs font-bold transition-colors">
+              className="flex items-center gap-1.5 text-elite-gold hover:text-amber-300 text-xs font-bold transition-colors">
               <ExternalLink size={13} /> לפרופיל המלא
             </Link>
             <button onClick={onClose} className="text-white/30 hover:text-white"><X size={18} /></button>
@@ -280,7 +280,7 @@ function PlayerDetailModal({ player, onClose, onOffer }) {
 
           <button
             onClick={onOffer}
-            className="w-full bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-4 rounded-sm hover:bg-amber-400 transition-colors flex items-center justify-center gap-2"
+            className="w-full bg-elite-gold text-[#0D1B2A] font-black text-sm py-4 rounded-sm hover:bg-amber-400 transition-colors flex items-center justify-center gap-2"
           >
             <Send size={16} /> הגש הצעת חוזה
           </button>
@@ -309,7 +309,7 @@ function CompareModal({ players, onClose }) {
             {players.map(p => (
               <div key={p.id} className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
                 <div className="text-white font-black text-sm mb-1">{p.full_name}</div>
-                <div className="text-[#D4AF37] text-xs mb-3">{p.position}</div>
+                <div className="text-elite-gold text-xs mb-3">{p.position}</div>
                 <div className="space-y-2 text-xs">
                   {[
                     ['גובה', p.height_cm ? `${p.height_cm}ס״מ` : '—'],

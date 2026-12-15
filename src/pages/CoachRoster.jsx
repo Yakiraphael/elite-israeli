@@ -73,7 +73,7 @@ export default function CoachRoster() {
 
       <div className="max-w-6xl mx-auto px-6 py-8">
         {isLoading ? (
-          <div className="flex justify-center py-16"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>
+          <div className="flex justify-center py-16"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>
         ) : (
           <CoachRosterContractsView players={players} onSelect={setSelectedPlayer} />
         )}

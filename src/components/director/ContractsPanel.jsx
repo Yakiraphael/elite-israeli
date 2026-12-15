@@ -67,7 +67,7 @@ export default function ContractsPanel() {
       <div className="flex items-center justify-between">
         <h3 className="text-white font-black text-base">ניהול חוזים — טפסי ההתאחדות הרשמיים</h3>
         <button onClick={() => setShowCreate(true)}
-          className="min-h-[44px] flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 rounded-sm hover:bg-amber-400 transition-colors">
+          className="min-h-[44px] flex items-center gap-2 bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 rounded-sm hover:bg-amber-400 transition-colors">
           <Plus size={14} /> חוזה חדש
         </button>
       </div>
@@ -87,7 +87,7 @@ export default function ContractsPanel() {
         </button>
       </div>
 
-      {isLoading && <div className="flex justify-center py-12"><Loader2 size={22} className="animate-spin text-[#D4AF37]" /></div>}
+      {isLoading && <div className="flex justify-center py-12"><Loader2 size={22} className="animate-spin text-elite-gold" /></div>}
 
       <div className="space-y-2">
         {!isLoading && contracts.length === 0 && (
@@ -102,7 +102,7 @@ export default function ContractsPanel() {
           return (
             <div key={c.id} className="bg-[#1B263B] border border-white/10 rounded-lg p-4">
               <div className="flex items-center gap-4">
-                <FileText size={16} className="text-[#D4AF37] flex-shrink-0" />
+                <FileText size={16} className="text-elite-gold flex-shrink-0" />
                 <div className="flex-1 min-w-0">
                   <div className="text-white font-bold text-sm">{c.player_name}</div>
                   <div className="text-white/40 text-xs">{c.contract_type} · {c.start_date || '—'} עד {c.end_date}</div>
@@ -134,7 +134,7 @@ export default function ContractsPanel() {
                     </button>
                     <button
                       onClick={() => setSigning({ contract: c, formKey })}
-                      className="flex items-center gap-1 text-[10px] font-bold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-1 rounded-full hover:bg-[#D4AF37]/25 transition-colors">
+                      className="flex items-center gap-1 text-[10px] font-bold bg-elite-gold/15 text-elite-gold border border-elite-gold/30 px-2.5 py-1 rounded-full hover:bg-elite-gold/25 transition-colors">
                       <PenLine size={11} /> פתח לחתימה
                     </button>
                     <a href={shareLink(c)} target="_blank" rel="noopener noreferrer"
@@ -145,7 +145,7 @@ export default function ContractsPanel() {
                 )}
                 {form?.pdf_url && (
                   <a href={form.pdf_url} target="_blank" rel="noopener noreferrer"
-                    className="text-white/30 text-[10px] hover:text-[#D4AF37] flex items-center gap-1">
+                    className="text-white/30 text-[10px] hover:text-elite-gold flex items-center gap-1">
                     <ExternalLink size={10} /> PDF מקורי
                   </a>
                 )}
@@ -298,12 +298,12 @@ function CreateContractModal({ onClose }) {
           <div className="space-y-2">
             {forms.map(f => (
               <button key={f.key} onClick={() => setSelectedFormKey(f.key)}
-                className={`w-full text-right p-3 rounded-lg border transition-colors ${selectedFormKey === f.key ? 'bg-[#D4AF37]/10 border-[#D4AF37]/40' : 'border-white/10 hover:border-white/20'}`}>
+                className={`w-full text-right p-3 rounded-lg border transition-colors ${selectedFormKey === f.key ? 'bg-elite-gold/10 border-elite-gold/40' : 'border-white/10 hover:border-white/20'}`}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-white font-bold text-xs">{f.label}</span>
                   <a href={f.pdf_url} target="_blank" rel="noopener noreferrer"
                     onClick={e => e.stopPropagation()}
-                    className="text-white/30 hover:text-[#D4AF37] flex-shrink-0">
+                    className="text-white/30 hover:text-elite-gold flex-shrink-0">
                     <ExternalLink size={11} />
                   </a>
                 </div>
@@ -321,7 +321,7 @@ function CreateContractModal({ onClose }) {
           <div>
             <label className="text-white/40 text-xs">חפש שחקן/מאמן</label>
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="שם..."
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-elite-gold/60" />
             {matches.length > 0 && (
               <div className="mt-1 bg-[#0D1B2A] border border-white/10 rounded-lg overflow-hidden">
                 {matches.map(p => (
@@ -344,13 +344,13 @@ function CreateContractModal({ onClose }) {
           <div>
             <label className="text-white/40 text-xs">שם המועדון</label>
             <input value={clubName} onChange={e => setClubName(e.target.value)} placeholder="שם מועדון"
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-elite-gold/60" />
           </div>
 
           <div>
             <label className="text-white/40 text-xs">שכר חודשי (₪) — אם רלוונטי</label>
             <input type="number" value={salary} onChange={e => setSalary(e.target.value)} placeholder="0 = חובבני ללא שכר"
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-elite-gold/60" />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -371,7 +371,7 @@ function CreateContractModal({ onClose }) {
             <div className="bg-[#0D1B2A]/60 border border-white/10 rounded-lg p-3 space-y-2.5">
               <label className="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" checked={openTransfer} onChange={e => setOpenTransfer(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-[#D4AF37] flex-shrink-0" />
+                  className="mt-0.5 w-4 h-4 accent-elite-gold flex-shrink-0" />
                 <div>
                   <div className="text-white font-bold text-xs flex items-center gap-1.5">
                     <Repeat size={11} className="text-blue-400" /> פתח תהליך העברה/השאלה במקביל
@@ -385,7 +385,7 @@ function CreateContractModal({ onClose }) {
               </label>
               <label className="flex items-start gap-2.5 cursor-pointer">
                 <input type="checkbox" checked={notifyPlayer} onChange={e => setNotifyPlayer(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 accent-[#D4AF37] flex-shrink-0" />
+                  className="mt-0.5 w-4 h-4 accent-elite-gold flex-shrink-0" />
                 <div>
                   <div className="text-white font-bold text-xs flex items-center gap-1.5">
                     <Send size={11} className="text-green-400" /> שלח הודעה לשחקן{!playerData.is_adult ? '/הורה' : ''}
@@ -401,7 +401,7 @@ function CreateContractModal({ onClose }) {
           <button
             disabled={(!playerData && !search) || !endDate || create.isPending}
             onClick={() => create.mutate()}
-            className="w-full min-h-[44px] bg-[#D4AF37] text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 disabled:opacity-40 transition-colors flex items-center justify-center gap-2">
+            className="w-full min-h-[44px] bg-elite-gold text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 disabled:opacity-40 transition-colors flex items-center justify-center gap-2">
             {create.isPending ? <Loader2 size={16} className="animate-spin" /> : 'צור חוזה ושלח לחתימה'}
           </button>
           <p className="text-white/25 text-[10px] text-center">

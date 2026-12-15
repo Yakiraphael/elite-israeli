@@ -52,12 +52,12 @@ export default function EliteIdEditorModal({ player, onClose }) {
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
         onClick={e => e.stopPropagation()}
-        className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto"
+        className="bg-[#1B263B] border border-elite-gold/30 rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto"
       >
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-white/10 sticky top-0 bg-[#1B263B] z-10">
           <div>
-            <div className="text-[#D4AF37] text-xs font-bold tracking-wide uppercase">עריכת כרטיס Elite ID</div>
+            <div className="text-elite-gold text-xs font-bold tracking-wide uppercase">עריכת כרטיס Elite ID</div>
             <h3 className="text-white font-black text-lg mt-0.5">{player.full_name}</h3>
           </div>
           <button onClick={onClose} className="text-white/40 hover:text-white transition-colors">
@@ -80,14 +80,14 @@ export default function EliteIdEditorModal({ player, onClose }) {
               categoryLabels={CATEGORY_LABELS}
             />
             <div className="mt-4 w-full">
-              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-2 block">Elite ID</label>
+              <label className="text-elite-gold text-xs font-bold tracking-wide mb-2 block">Elite ID</label>
               <div className="flex gap-2">
                 <input
                   value={eliteId} onChange={e => setEliteId(e.target.value)} dir="ltr"
                   placeholder="ELITE-2026-0042"
-                  className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60 transition-colors"
+                  className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none focus:border-elite-gold/60 transition-colors"
                 />
-                <button onClick={autoId} className="text-xs font-bold text-[#D4AF37] border border-[#D4AF37]/30 rounded-sm px-3 hover:bg-[#D4AF37]/10 transition-colors flex items-center gap-1">
+                <button onClick={autoId} className="text-xs font-bold text-elite-gold border border-elite-gold/30 rounded-sm px-3 hover:bg-elite-gold/10 transition-colors flex items-center gap-1">
                   <RotateCcw size={12} /> חישוב
                 </button>
               </div>
@@ -123,7 +123,7 @@ export default function EliteIdEditorModal({ player, onClose }) {
 
             <button
               onClick={handleSave} disabled={save.isPending}
-              className="w-full mt-6 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full mt-6 bg-elite-gold text-[#0D1B2A] font-black text-sm py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {save.isPending ? <><Loader2 size={15} className="animate-spin" />שומר...</> : <><CheckCircle2 size={15} />שמור כרטיס Elite ID</>}
             </button>

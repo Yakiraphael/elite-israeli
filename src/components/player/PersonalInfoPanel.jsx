@@ -34,9 +34,9 @@ export default function PersonalInfoPanel({ player }) {
     <div className="space-y-4">
     <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase">נתוני שחקן</h3>
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase">נתוני שחקן</h3>
         <button onClick={() => (editing ? handleSave() : setEditing(true))} disabled={saving}
-          className="text-white/40 hover:text-[#D4AF37] transition-colors flex items-center gap-1 text-[10px] font-bold">
+          className="text-white/40 hover:text-elite-gold transition-colors flex items-center gap-1 text-[10px] font-bold">
           {saving ? <Loader2 size={12} className="animate-spin" /> : editing ? <Check size={12} /> : <Pencil size={12} />}
           {saving ? 'שומר...' : editing ? 'שמור' : 'ערוך'}
         </button>
@@ -68,13 +68,13 @@ export default function PersonalInfoPanel({ player }) {
               <label className="text-white/40 text-[10px] font-bold mb-1 block">{f.label}</label>
               {f.type === 'select' ? (
                 <select value={form[f.key] || ''} onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))}
-                  className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-[#D4AF37]/60">
+                  className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-elite-gold/60">
                   <option value="">בחר...</option>
                   {f.options.map(o => <option key={o} value={o}>{o}</option>)}
                 </select>
               ) : (
                 <input type={f.type} value={form[f.key] || ''} onChange={e => setForm(p => ({ ...p, [f.key]: e.target.value }))}
-                  className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-[#D4AF37]/60" />
+                  className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-elite-gold/60" />
               )}
             </div>
           ))}

@@ -21,7 +21,7 @@ export default function DepthChart({ players, onSelect }) {
               <div className="space-y-1.5">
                 {posPlayers.map(p => (
                   <button key={p.id} onClick={() => onSelect?.(p)}
-                    className="w-full text-right text-[11px] text-white/70 hover:text-[#D4AF37] transition-colors truncate">
+                    className="w-full text-right text-[11px] text-white/70 hover:text-elite-gold transition-colors truncate">
                     {p.full_name}
                   </button>
                 ))}

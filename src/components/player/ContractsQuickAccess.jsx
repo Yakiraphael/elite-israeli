@@ -24,7 +24,7 @@ export default function ContractsQuickAccess({ playerId }) {
   if (isLoading) {
     return (
       <div className="bg-[#1B263B] border border-white/10 rounded-lg p-6 text-center">
-        <Loader2 size={16} className="animate-spin text-[#D4AF37] mx-auto" />
+        <Loader2 size={16} className="animate-spin text-elite-gold mx-auto" />
       </div>
     );
   }
@@ -43,7 +43,7 @@ export default function ContractsQuickAccess({ playerId }) {
             <div key={c.id} className="bg-[#0D1B2A] border border-white/10 rounded-lg p-3 space-y-2">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <FileText size={15} className="text-[#D4AF37] flex-shrink-0" />
+                  <FileText size={15} className="text-elite-gold flex-shrink-0" />
                   <div className="min-w-0">
                     <div className="text-white text-xs font-bold truncate">{c.contract_type}</div>
                     <div className="text-white/40 text-[10px]">{c.start_date} — {c.end_date}</div>
@@ -51,12 +51,12 @@ export default function ContractsQuickAccess({ playerId }) {
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   {c.document_url && (
-                    <PrivateFileLink entity="Contract" recordId={c.id} field="document_url" className="text-[#D4AF37] hover:text-amber-300" title="הורד חוזה">
+                    <PrivateFileLink entity="Contract" recordId={c.id} field="document_url" className="text-elite-gold hover:text-amber-300" title="הורד חוזה">
                       <Download size={14} />
                     </PrivateFileLink>
                   )}
                   {!fullySigned && (
-                    <button onClick={() => setSigning(c)} className="flex items-center gap-1 text-[10px] font-bold bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-1 rounded-full hover:bg-[#D4AF37]/25 transition-colors">
+                    <button onClick={() => setSigning(c)} className="flex items-center gap-1 text-[10px] font-bold bg-elite-gold/15 text-elite-gold border border-elite-gold/30 px-2.5 py-1 rounded-full hover:bg-elite-gold/25 transition-colors">
                       <PenLine size={11} /> חתום
                     </button>
                   )}

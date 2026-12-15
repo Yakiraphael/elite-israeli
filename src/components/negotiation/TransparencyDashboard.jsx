@@ -73,7 +73,7 @@ export default function TransparencyDashboard({ proposal, role = 'club' }) {
               <div key={c.clauseKey} className={`grid grid-cols-12 gap-2 px-3 py-2.5 border-b border-white/5 text-[11px] ${conflict ? 'bg-amber-500/5' : ''}`}>
                 <div className="col-span-3 text-white font-bold">{c.clauseLabel}</div>
                 <div className="col-span-3 text-white/80">{c.clubValue || '—'}</div>
-                <div className="col-span-3 text-[#D4AF37] font-bold">{c.latestProposal || '—'}</div>
+                <div className="col-span-3 text-elite-gold font-bold">{c.latestProposal || '—'}</div>
                 <div className="col-span-3">
                   <span className={`inline-flex items-center gap-1 text-[9px] font-bold px-2 py-0.5 rounded-full border ${sm.bg} ${sm.color} ${sm.border}`}>
                     <SIcon size={10} /> {sm.label}

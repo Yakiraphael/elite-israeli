@@ -34,7 +34,7 @@ export default function TransfermarktCareerPanel({ player }) {
   if (!data && loading) {
     return (
       <div className="bg-[#1B263B] border border-white/10 rounded-lg p-6 text-center">
-        <Loader2 size={20} className="text-[#D4AF37] mx-auto mb-2 animate-spin" />
+        <Loader2 size={20} className="text-elite-gold mx-auto mb-2 animate-spin" />
         <p className="text-white/50 text-xs">שולף נתוני קריירה מ-Transfermarkt...</p>
       </div>
     );
@@ -43,10 +43,10 @@ export default function TransfermarktCareerPanel({ player }) {
   if (!data) {
     return (
       <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5 text-center">
-        <Globe size={20} className="text-[#D4AF37] mx-auto mb-2" />
+        <Globe size={20} className="text-elite-gold mx-auto mb-2" />
         <h3 className="text-white font-black text-sm mb-1">נתוני Transfermarkt</h3>
         {error && <p className="text-red-400 text-xs mb-2">שגיאה בטעינת הנתונים, נסה שוב</p>}
-        <button onClick={() => sync()} className="bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors inline-flex items-center gap-2">
+        <button onClick={() => sync()} className="bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors inline-flex items-center gap-2">
           <RefreshCw size={14} /> טען נתונים
         </button>
       </div>
@@ -58,8 +58,8 @@ export default function TransfermarktCareerPanel({ player }) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase">קריירה מקצועית · Transfermarkt</h3>
-        <button onClick={() => sync(true)} disabled={loading} className="flex items-center gap-1.5 text-white/40 hover:text-[#D4AF37] text-[10px] transition-colors disabled:opacity-40">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase">קריירה מקצועית · Transfermarkt</h3>
+        <button onClick={() => sync(true)} disabled={loading} className="flex items-center gap-1.5 text-white/40 hover:text-elite-gold text-[10px] transition-colors disabled:opacity-40">
           {loading ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />}
           {lastChecked ? `עודכן לאחרונה: ${new Date(lastChecked).toLocaleString('he-IL')}` : 'רענן'}
         </button>
@@ -67,8 +67,8 @@ export default function TransfermarktCareerPanel({ player }) {
 
       {chartData.length > 1 && (
         <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-          <h4 className="text-white font-black text-sm mb-1 flex items-center gap-2"><TrendingUp size={14} className="text-[#D4AF37]" /> שווי שוק לאורך זמן</h4>
-          {data.market_value_current && <p className="text-[#D4AF37] font-black text-lg mb-3">{data.market_value_current}</p>}
+          <h4 className="text-white font-black text-sm mb-1 flex items-center gap-2"><TrendingUp size={14} className="text-elite-gold" /> שווי שוק לאורך זמן</h4>
+          {data.market_value_current && <p className="text-elite-gold font-black text-lg mb-3">{data.market_value_current}</p>}
           <ResponsiveContainer width="100%" height={180}>
             <LineChart data={chartData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#ffffff10" />

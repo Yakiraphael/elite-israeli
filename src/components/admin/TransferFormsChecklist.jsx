@@ -106,7 +106,7 @@ export default function TransferFormsChecklist({ proposal, signerRole = 'directo
     }
   };
 
-  if (isLoading) return <div className="flex justify-center py-4"><Loader2 size={16} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-4"><Loader2 size={16} className="animate-spin text-elite-gold" /></div>;
 
   const STATUS_UI = {
     signed: { label: 'נחתם דיגיטלית', color: 'text-green-400', bg: 'bg-green-400/10', border: 'border-green-400/30', Icon: CheckCircle2 },
@@ -131,13 +131,13 @@ export default function TransferFormsChecklist({ proposal, signerRole = 'directo
     <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-1.5 text-white/70 text-xs font-bold">
-          <FileText size={13} className="text-[#D4AF37]" />
+          <FileText size={13} className="text-elite-gold" />
           טפסי ההתאחדות ל{isLoan ? 'השאלה' : 'העברה'} — שלב נוכחי
         </div>
         <button
           onClick={handleBundle}
           disabled={busy.__bundle || !player}
-          className="flex items-center gap-1.5 text-[10px] font-bold bg-[#D4AF37] text-[#0D1B2A] px-3 py-1.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40"
+          className="flex items-center gap-1.5 text-[10px] font-bold bg-elite-gold text-[#0D1B2A] px-3 py-1.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40"
         >
           {busy.__bundle ? <Loader2 size={11} className="animate-spin" /> : <Download size={11} />}
           הורד ZIP מלא
@@ -184,7 +184,7 @@ export default function TransferFormsChecklist({ proposal, signerRole = 'directo
                     onClick={() => setSignModal(form.key)}
                     disabled={busy[form.key]}
                     title="מילוי + חתימה דיגיטלית"
-                    className="flex items-center gap-1 text-[10px] font-bold px-2 py-1.5 rounded-sm bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 hover:bg-[#D4AF37]/20 transition-colors flex-shrink-0 disabled:opacity-40"
+                    className="flex items-center gap-1 text-[10px] font-bold px-2 py-1.5 rounded-sm bg-elite-gold/10 text-elite-gold border border-elite-gold/30 hover:bg-elite-gold/20 transition-colors flex-shrink-0 disabled:opacity-40"
                   >
                     <FileSignature size={11} /> מלא וחתום
                   </button>

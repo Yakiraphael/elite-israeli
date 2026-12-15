@@ -151,7 +151,7 @@ export default function TransferApprovalGate({ proposal, onReadyChange }) {
           <FolderLock size={12} /> כספת מסמכי מקור — גישה מלאה ({category})
         </div>
         {isLoading ? (
-          <div className="flex justify-center py-3"><Loader2 size={16} className="animate-spin text-[#D4AF37]" /></div>
+          <div className="flex justify-center py-3"><Loader2 size={16} className="animate-spin text-elite-gold" /></div>
         ) : (
           <TransferDocumentsChecklist transferId={proposal.id} category={category} />
         )}

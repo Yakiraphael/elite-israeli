@@ -47,8 +47,8 @@ export default function PlayerVerificationModal({ player, onClose }) {
                 <span className="text-white text-xs">{c.label}</span>
               </div>
               {c.url && (c.field
-                ? <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={c.field} className="text-[#D4AF37] hover:text-amber-300"><ExternalLink size={13} /></PrivateFileLink>
-                : <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300"><ExternalLink size={13} /></a>)}
+                ? <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={c.field} className="text-elite-gold hover:text-amber-300"><ExternalLink size={13} /></PrivateFileLink>
+                : <a href={c.url} target="_blank" rel="noopener noreferrer" className="text-elite-gold hover:text-amber-300"><ExternalLink size={13} /></a>)}
             </div>
           ))}
           <div className={`flex items-center gap-2 p-2.5 rounded-lg border ${allLegal ? 'border-green-500/20 bg-green-500/5' : 'border-red-500/20 bg-red-500/5'}`}>

@@ -45,14 +45,14 @@ export default function QaEnginePanel() {
       <div className="flex items-center justify-between mb-5 flex-wrap gap-3">
         <div>
           <h2 className="text-white font-black text-xl flex items-center gap-2">
-            <Bug size={18} className="text-[#D4AF37]" /> מנוע QA פנימי רציף
+            <Bug size={18} className="text-elite-gold" /> מנוע QA פנימי רציף
           </h2>
           <p className="text-white/40 text-xs mt-0.5">סריקה יומית אוטומטית · אימות רגולציית IFA · תיקון אוטומטי · מניעת גלילה כפולה</p>
         </div>
         <button
           onClick={() => runScan.mutate()}
           disabled={runScan.isPending}
-          className="flex items-center gap-1.5 text-xs font-bold bg-[#D4AF37] text-[#0D1B2A] px-4 py-2 rounded-sm hover:bg-amber-400 disabled:opacity-40"
+          className="flex items-center gap-1.5 text-xs font-bold bg-elite-gold text-[#0D1B2A] px-4 py-2 rounded-sm hover:bg-amber-400 disabled:opacity-40"
         >
           {runScan.isPending ? <Loader2 size={13} className="animate-spin" /> : <RotateCw size={13} />}
           הרץ סריקה עכשיו
@@ -77,7 +77,7 @@ export default function QaEnginePanel() {
           <button
             key={id}
             onClick={() => setFilter(id)}
-            className={`text-[11px] font-bold px-3 py-1.5 rounded-md ${filter === id ? 'bg-[#D4AF37] text-[#0D1B2A]' : 'bg-[#1B263B] text-white/60 hover:text-white'}`}
+            className={`text-[11px] font-bold px-3 py-1.5 rounded-md ${filter === id ? 'bg-elite-gold text-[#0D1B2A]' : 'bg-[#1B263B] text-white/60 hover:text-white'}`}
           >
             {label}
           </button>
@@ -85,7 +85,7 @@ export default function QaEnginePanel() {
       </div>
 
       {isLoading ? (
-        <div className="text-center py-16"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>
+        <div className="text-center py-16"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>
       ) : list.length === 0 ? (
         <div className="text-center py-16">
           <ShieldCheck size={28} className="text-white/20 mx-auto mb-2" />

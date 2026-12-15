@@ -37,10 +37,10 @@ export default function LeagueStandingsCard({ teamId }) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-white font-black text-base flex items-center gap-2"><Trophy size={14} className="text-[#D4AF37]" /> טבלת ליגה — {ag}</h3>
+        <h3 className="text-white font-black text-base flex items-center gap-2"><Trophy size={14} className="text-elite-gold" /> טבלת ליגה — {ag}</h3>
         <span className="text-white/30 text-[10px]">מתעדכנת אוטומטית עם אימות תוצאות המשחקים</span>
       </div>
-      {isLoading ? <div className="flex justify-center py-10"><Loader2 className="animate-spin text-[#D4AF37]" /></div>
+      {isLoading ? <div className="flex justify-center py-10"><Loader2 className="animate-spin text-elite-gold" /></div>
         : (!rows || !rows.length) ? <Empty label="טרם אומתו תוצאות משחקים בשנתון זה." />
         : <StandingsTable rows={rows} highlightTeam={team?.name} />}
     </div>

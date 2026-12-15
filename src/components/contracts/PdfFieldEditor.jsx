@@ -174,7 +174,7 @@ export default function PdfFieldEditor({ pdfUrl, initialAnnotations = [], onSave
       {/* כלים */}
       <div className="bg-[#1B263B] border-b border-white/10 px-5 py-3 flex items-center justify-between gap-3 flex-shrink-0">
         <div className="flex items-center gap-3 min-w-0">
-          <Type size={16} className="text-[#D4AF37] flex-shrink-0" />
+          <Type size={16} className="text-elite-gold flex-shrink-0" />
           <div className="min-w-0">
             <div className="text-white font-black text-sm truncate">עריכת מילוי על גבי ה-PDF המקורי</div>
             <div className="text-white/40 text-[11px]">לחץ על נקודה בעמוד → הקלד טקסט → אישור. לחץ על הערה קיימת למחיקה.</div>
@@ -190,7 +190,7 @@ export default function PdfFieldEditor({ pdfUrl, initialAnnotations = [], onSave
           )}
           <button onClick={handleSave}
             disabled={annotations.length === 0 || saving}
-            className="flex items-center gap-1.5 text-xs font-bold bg-[#D4AF37] text-[#0D1B2A] px-3 py-1.5 rounded hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed">
+            className="flex items-center gap-1.5 text-xs font-bold bg-elite-gold text-[#0D1B2A] px-3 py-1.5 rounded hover:bg-amber-400 disabled:opacity-60 disabled:cursor-not-allowed">
             {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
             {saving ? 'שומר...' : 'שמור וסגור'}
           </button>
@@ -203,7 +203,7 @@ export default function PdfFieldEditor({ pdfUrl, initialAnnotations = [], onSave
       {/* אזור ההקלדה צף */}
       {activeDraft && (
         <div className="bg-[#0D1B2A] border-b border-white/10 px-5 py-2.5 flex items-center gap-2 flex-shrink-0">
-          <Plus size={14} className="text-[#D4AF37]" />
+          <Plus size={14} className="text-elite-gold" />
           <input
             ref={draftInputRef}
             type="text"
@@ -211,7 +211,7 @@ export default function PdfFieldEditor({ pdfUrl, initialAnnotations = [], onSave
             onChange={(e) => setDraftText(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') commitDraft(); if (e.key === 'Escape') setActiveDraft(null); }}
             placeholder="הקלד טקסט להצמדה במיקום שנבחר..."
-            className="flex-1 bg-[#1B263B] border border-white/15 rounded px-3 py-1.5 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60"
+            className="flex-1 bg-[#1B263B] border border-white/15 rounded px-3 py-1.5 text-white text-sm focus:outline-none focus:border-elite-gold/60"
           />
           <select value={draftFontSize} onChange={(e) => setDraftFontSize(Number(e.target.value))}
             className="bg-[#1B263B] border border-white/15 rounded px-2 py-1.5 text-white text-xs">
@@ -219,7 +219,7 @@ export default function PdfFieldEditor({ pdfUrl, initialAnnotations = [], onSave
           </select>
           <button onClick={commitDraft}
             disabled={!draftText.trim()}
-            className="bg-[#D4AF37] text-[#0D1B2A] text-xs font-bold px-3 py-1.5 rounded hover:bg-amber-400 disabled:opacity-40 flex items-center gap-1">
+            className="bg-elite-gold text-[#0D1B2A] text-xs font-bold px-3 py-1.5 rounded hover:bg-amber-400 disabled:opacity-40 flex items-center gap-1">
             <Plus size={13} /> הצמד
           </button>
           <button onClick={() => setActiveDraft(null)} className="text-white/40 hover:text-white text-xs px-2">בטל</button>
@@ -230,7 +230,7 @@ export default function PdfFieldEditor({ pdfUrl, initialAnnotations = [], onSave
       <div className="flex-1 overflow-auto bg-[#0D1B2A] p-6">
         {loading && (
           <div className="flex flex-col items-center justify-center h-full gap-3">
-            <Loader2 size={28} className="animate-spin text-[#D4AF37]" />
+            <Loader2 size={28} className="animate-spin text-elite-gold" />
             <div className="text-white/40 text-sm">טוען את ה-PDF המקורי...</div>
           </div>
         )}

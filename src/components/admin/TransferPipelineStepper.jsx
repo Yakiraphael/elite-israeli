@@ -32,7 +32,7 @@ export default function TransferPipelineStepper({ status, isAdult }) {
           const active = i === currentIndex;
           return (
             <div key={step} className="flex items-center gap-1 flex-shrink-0">
-              <div className={`flex items-center gap-1 text-[9px] font-bold ${done ? 'text-green-400' : active ? 'text-[#D4AF37]' : 'text-white/25'}`}>
+              <div className={`flex items-center gap-1 text-[9px] font-bold ${done ? 'text-green-400' : active ? 'text-elite-gold' : 'text-white/25'}`}>
                 {done ? <CheckCircle2 size={12} /> : <Circle size={12} />}
                 <span className="whitespace-nowrap max-w-[90px] truncate">{step}</span>
               </div>

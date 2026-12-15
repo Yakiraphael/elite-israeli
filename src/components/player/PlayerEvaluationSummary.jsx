@@ -31,7 +31,7 @@ export default function PlayerEvaluationSummary({ player, evaluator, canEvaluate
   if (isLoading) {
     return (
       <div className="bg-[#1B263B] border border-white/10 rounded-xl p-5 flex justify-center">
-        <div className="w-6 h-6 border-2 border-white/10 border-t-[#D4AF37] rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-white/10 border-t-elite-gold rounded-full animate-spin" />
       </div>
     );
   }
@@ -56,7 +56,7 @@ export default function PlayerEvaluationSummary({ player, evaluator, canEvaluate
               <button
                 type="button"
                 onClick={() => setShowForm(true)}
-                className="mt-3 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold px-4 py-2 rounded-lg hover:bg-[#D4AF37]/20 transition-colors"
+                className="mt-3 bg-elite-gold/10 border border-elite-gold/30 text-elite-gold text-xs font-bold px-4 py-2 rounded-lg hover:bg-elite-gold/20 transition-colors"
               >
                 + {strings.submit}
               </button>
@@ -99,7 +99,7 @@ export default function PlayerEvaluationSummary({ player, evaluator, canEvaluate
               <button
                 type="button"
                 onClick={() => setShowForm(true)}
-                className="w-full mt-4 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-bold py-2.5 rounded-lg hover:bg-[#D4AF37]/20 transition-colors"
+                className="w-full mt-4 bg-elite-gold/10 border border-elite-gold/30 text-elite-gold text-xs font-bold py-2.5 rounded-lg hover:bg-elite-gold/20 transition-colors"
               >
                 + {strings.submit}
               </button>

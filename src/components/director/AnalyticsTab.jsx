@@ -70,7 +70,7 @@ function PracticalSnapshot({ players, payments, contracts, transfers }) {
 
       {/* Position distribution (live chart) */}
       <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3">פילוח שחקנים לפי עמדה</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3">פילוח שחקנים לפי עמדה</h4>
         {posData.length === 0 ? (
           <div className="text-white/30 text-sm py-8 text-center">אין נתוני עמדות</div>
         ) : (
@@ -90,7 +90,7 @@ function PracticalSnapshot({ players, payments, contracts, transfers }) {
       {/* Registration status + Verification funnel */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-          <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3">סטטוס רישום שחקנים</h4>
+          <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3">סטטוס רישום שחקנים</h4>
           {regStatus.length === 0 ? (
             <div className="text-white/30 text-sm py-8 text-center">אין נתונים</div>
           ) : (
@@ -107,7 +107,7 @@ function PracticalSnapshot({ players, payments, contracts, transfers }) {
           )}
         </div>
         <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-          <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3">אימות חשבון (פנאל אישי)</h4>
+          <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3">אימות חשבון (פנאל אישי)</h4>
           {accStatus.length === 0 ? (
             <div className="text-white/30 text-sm py-8 text-center">אין נתונים</div>
           ) : (
@@ -126,7 +126,7 @@ function PracticalSnapshot({ players, payments, contracts, transfers }) {
       {/* Medical expiring funnel + Transfer stages */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-          <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-1.5">
+          <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-1.5">
             <Calendar size={12} /> פקיעת אישורים רפואיים
           </h4>
           <div className="space-y-2.5">
@@ -137,7 +137,7 @@ function PracticalSnapshot({ players, payments, contracts, transfers }) {
           </div>
         </div>
         <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-          <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3">סטטוס העברות פעילות</h4>
+          <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3">סטטוס העברות פעילות</h4>
           {transferStages.length === 0 ? (
             <div className="text-white/30 text-sm py-8 text-center">אין העברות פעילות</div>
           ) : (
@@ -238,14 +238,14 @@ export default function AnalyticsTab({ players }) {
           { id: 'insights', label: 'מנוע תובנות' },
         ].map(t => (
           <button key={t.id} onClick={() => setSubTab(t.id)}
-            className={`text-xs font-bold px-3 py-1.5 rounded min-h-[36px] transition-colors whitespace-nowrap ${subTab === t.id ? 'bg-[#D4AF37] text-[#0D1B2A]' : 'text-white/40 hover:text-white/70'}`}>
+            className={`text-xs font-bold px-3 py-1.5 rounded min-h-[36px] transition-colors whitespace-nowrap ${subTab === t.id ? 'bg-elite-gold text-[#0D1B2A]' : 'text-white/40 hover:text-white/70'}`}>
             {t.label}
           </button>
         ))}
       </div>
 
       {subTab === 'snapshot' && (loadingPayments
-        ? <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>
+        ? <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>
         : <PracticalSnapshot players={players} payments={payments} contracts={contracts} transfers={transfers} />)}
 
       {subTab === 'reports' && <ReportCenter players={players} />}

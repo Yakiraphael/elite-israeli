@@ -30,7 +30,7 @@ function AdminDashboard() {
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4">
             <img src="https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png" alt="עילית ישראלית" className="h-9" />
-            <span className="text-[#D4AF37] text-xs font-bold tracking-widest uppercase">ממשק ניהול</span>
+            <span className="text-elite-gold text-xs font-bold tracking-widest uppercase">ממשק ניהול</span>
           </div>
           <div className="flex items-center gap-4">
             <Link to="/" className="text-white/40 hover:text-white text-xs transition-colors flex items-center gap-1">
@@ -48,7 +48,7 @@ function AdminDashboard() {
         <div className="max-w-5xl mx-auto px-6 flex gap-0">
           {[{ id: 'mission_control', label: 'חדר בקרה עליון', icon: BarChart3 }, { id: 'clubs', label: 'מועדונים', icon: Building2 }, { id: 'club-docs', label: 'ארכיון מסמכים', icon: FolderOpen }, { id: 'events', label: 'אירועים', icon: Calendar }, { id: 'players', label: 'שחקנים', icon: Users }, { id: 'transfers', label: 'העברות', icon: Send }, { id: 'permissions', label: 'הרשאות', icon: ShieldCheck }, { id: 'audit', label: 'יומן ביקורת', icon: History }, { id: 'data_security', label: 'אבטחת מידע', icon: ShieldCheck }].map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
-              className={`px-6 py-4 text-sm font-bold transition-colors border-b-2 flex items-center gap-2 ${tab === t.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/40 border-transparent hover:text-white/70'}`}>
+              className={`px-6 py-4 text-sm font-bold transition-colors border-b-2 flex items-center gap-2 ${tab === t.id ? 'text-elite-gold border-elite-gold' : 'text-white/40 border-transparent hover:text-white/70'}`}>
               <t.icon size={14} />{t.label}
             </button>
           ))}
@@ -102,7 +102,7 @@ function EventsManager() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-white font-black text-xl">אירועים וטורנירים</h2>
-        <button onClick={() => setShowForm(true)} className="bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-5 py-2.5 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2">
+        <button onClick={() => setShowForm(true)} className="bg-elite-gold text-[#0D1B2A] font-black text-xs px-5 py-2.5 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2">
           <Plus size={14} /> אירוע חדש
         </button>
       </div>
@@ -111,7 +111,7 @@ function EventsManager() {
       <AnimatePresence>
         {showForm && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg p-6 mb-6">
+            className="bg-[#1B263B] border border-elite-gold/30 rounded-lg p-6 mb-6">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-white font-black">{editing ? 'עריכת אירוע' : 'אירוע חדש'}</h3>
               <button onClick={closeForm}><X size={16} className="text-white/40 hover:text-white" /></button>
@@ -133,7 +133,7 @@ function EventsManager() {
             </div>
             <div className="flex items-center gap-3 mt-5">
               <button onClick={() => save.mutate(form)} disabled={!form.name || save.isPending}
-                className="bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-6 py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center gap-2">
+                className="bg-elite-gold text-[#0D1B2A] font-black text-sm px-6 py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center gap-2">
                 {save.isPending ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
                 {editing ? 'שמור שינויים' : 'צור אירוע'}
               </button>
@@ -145,7 +145,7 @@ function EventsManager() {
 
       {/* List */}
       {isLoading ? (
-        <div className="text-center py-10"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>
+        <div className="text-center py-10"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>
       ) : events.length === 0 ? (
         <div className="text-center py-16 text-white/30 text-sm">אין אירועים עדיין — צור את הראשון!</div>
       ) : (
@@ -154,7 +154,7 @@ function EventsManager() {
             <div key={ev.id} className="bg-[#1B263B] border border-white/10 rounded-lg p-5 flex items-start justify-between gap-4">
               <div>
                 <div className="text-white font-bold text-sm">{ev.name}</div>
-                <div className="text-[#D4AF37] text-xs mt-1">{ev.type}{ev.city ? ` · ${ev.city}` : ''}{ev.age_group ? ` · ${ev.age_group}` : ''}</div>
+                <div className="text-elite-gold text-xs mt-1">{ev.type}{ev.city ? ` · ${ev.city}` : ''}{ev.age_group ? ` · ${ev.age_group}` : ''}</div>
                 <div className="text-white/30 text-xs mt-0.5">{ev.date_start}{ev.date_end ? ` — ${ev.date_end}` : ''}</div>
               </div>
               <div className="flex gap-2 flex-shrink-0">
@@ -233,7 +233,7 @@ function PlayersViewer() {
           const count = st.id === 'all' ? players.length : players.filter(p => (p.status || 'ממתין') === st.id).length;
           return (
             <button key={st.id} onClick={() => setSubTab(st.id)}
-              className={`text-xs font-bold px-3.5 py-1.5 rounded-md transition-colors flex items-center gap-1.5 ${subTab === st.id ? 'bg-[#D4AF37] text-[#0D1B2A]' : 'text-white/50 hover:text-white'}`}>
+              className={`text-xs font-bold px-3.5 py-1.5 rounded-md transition-colors flex items-center gap-1.5 ${subTab === st.id ? 'bg-elite-gold text-[#0D1B2A]' : 'text-white/50 hover:text-white'}`}>
               {st.label}
               <span className={`text-[10px] font-black px-1.5 rounded-full ${subTab === st.id ? 'bg-[#0D1B2A]/20' : 'bg-white/10'}`}>{count}</span>
             </button>
@@ -241,7 +241,7 @@ function PlayersViewer() {
         })}
       </div>
       {isLoading ? (
-        <div className="text-center py-10"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>
+        <div className="text-center py-10"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>
       ) : players.length === 0 ? (
         <div className="text-center py-16 text-white/30 text-sm">אין שחקנים רשומים עדיין</div>
       ) : (
@@ -252,7 +252,7 @@ function PlayersViewer() {
                 <div className="flex-1">
                   <div className="text-white font-bold text-sm">{p.full_name}</div>
                   <div className="text-white/50 text-xs mt-1">{p.position}{p.team_name ? ` · ${p.team_name}` : ''}{p.city ? ` · ${p.city}` : ''}</div>
-                  {p.event_name && <div className="text-[#D4AF37] text-xs mt-0.5">אירוע: {p.event_name}</div>}
+                  {p.event_name && <div className="text-elite-gold text-xs mt-0.5">אירוע: {p.event_name}</div>}
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <button onClick={() => setFullPlayer(p)} title="תיק רישום מלא"
@@ -264,8 +264,8 @@ function PlayersViewer() {
                     <ShieldCheck size={13} className="text-blue-400" />
                   </button>
                   <button onClick={() => setEditingPlayer(p)} title="כרטיס Elite ID"
-                    className="w-8 h-8 rounded bg-white/5 hover:bg-[#D4AF37]/20 flex items-center justify-center transition-colors">
-                    <Star size={13} className="text-[#D4AF37]" />
+                    className="w-8 h-8 rounded bg-white/5 hover:bg-elite-gold/20 flex items-center justify-center transition-colors">
+                    <Star size={13} className="text-elite-gold" />
                   </button>
                   <button onClick={() => setDocsPlayer(p)} title="כספת מסמכים"
                     className="w-8 h-8 rounded bg-white/5 hover:bg-green-500/20 flex items-center justify-center transition-colors">
@@ -286,7 +286,7 @@ function PlayersViewer() {
                 <div className="flex items-center gap-2 text-xs">
                   <span className="text-white/40">אימות זהות:</span>
                   {p.verification_link ? (
-                    <a href={p.verification_link} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300">
+                    <a href={p.verification_link} target="_blank" rel="noopener noreferrer" className="text-elite-gold hover:text-amber-300">
                       {p.verification_source || 'קישור'} ↗
                     </a>
                   ) : <span className="text-white/20">לא סופק</span>}
@@ -318,10 +318,10 @@ function emptyEvent() {
 }
 
 function AField({ label, name, value, onChange, type = 'text', textarea }) {
-  const cls = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#D4AF37]/60 transition-colors";
+  const cls = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-elite-gold/60 transition-colors";
   return (
     <div>
-      <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
+      <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
       {textarea
         ? <textarea name={name} value={value || ''} onChange={onChange} rows={3} className={cls + " resize-none"} />
         : <input type={type} name={name} value={value || ''} onChange={onChange} className={cls} />}
@@ -332,8 +332,8 @@ function AField({ label, name, value, onChange, type = 'text', textarea }) {
 function ASelect({ label, name, value, onChange, options }) {
   return (
     <div>
-      <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
-      <select name={name} value={value || ''} onChange={onChange} className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60 transition-colors">
+      <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
+      <select name={name} value={value || ''} onChange={onChange} className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-elite-gold/60 transition-colors">
         <option value="">בחר...</option>
         {options.map(o => <option key={o} value={o}>{o}</option>)}
       </select>

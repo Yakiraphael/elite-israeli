@@ -79,7 +79,7 @@ export default function PlayerProfileView({ player, events }) {
       {/* Header — סרגל כלים עליון אחיד */}
       <div className="sticky top-0 z-20 bg-[#0D1B2A]/95 backdrop-blur border-b border-white/10">
         <div className="max-w-7xl mx-auto h-14 px-5 flex items-center justify-between gap-3">
-          <BackButton label="חזרה" fallback="/transfer-portal" className="flex items-center gap-1.5 text-white/60 hover:text-[#D4AF37] transition-colors text-xs font-bold" />
+          <BackButton label="חזרה" fallback="/transfer-portal" className="flex items-center gap-1.5 text-white/60 hover:text-elite-gold transition-colors text-xs font-bold" />
           <img src={LOGO_URL} alt="עילית ישראלית" className="h-7" />
           <button onClick={() => setShowNotificationSettings(true)} className="flex items-center gap-1.5 text-white/60 hover:text-white text-xs font-bold transition-colors px-2.5 py-1.5 rounded hover:bg-white/5">
             <Settings size={12} /> <span className="hidden sm:inline">הגדרות התראות</span>
@@ -118,20 +118,20 @@ export default function PlayerProfileView({ player, events }) {
         <div className="absolute bottom-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-15" style={{ backgroundColor: posInfo.color.replace('from-', '').split(' ')[0] }} />
         <div className="relative max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center gap-6">
           {/* אווטאר עשיר */}
-          <div className="w-24 h-24 rounded-2xl bg-[#D4AF37]/15 border-4 border-[#D4AF37] flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xl">
+          <div className="w-24 h-24 rounded-2xl bg-elite-gold/15 border-4 border-elite-gold flex items-center justify-center flex-shrink-0 overflow-hidden shadow-2xl">
             {player.avatar_url ?
             <img src={player.avatar_url} alt={player.full_name} className="w-full h-full object-cover" /> :
-            <User size={42} className="text-[#D4AF37]" />}
+            <User size={42} className="text-elite-gold" />}
           </div>
           <div className="flex-1 text-center md:text-right">
-            <div className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase mb-1 flex items-center gap-2 justify-center md:justify-start flex-wrap">
+            <div className="text-elite-gold text-xs tracking-[0.3em] font-bold uppercase mb-1 flex items-center gap-2 justify-center md:justify-start flex-wrap">
               {player.is_adult ? 'שחקן בוגר' : 'שחקן נוער'} · עילית ישראלית
-              {player.elite_id && <span className="bg-[#D4AF37] text-[#0D1B2A] text-[10px] px-2 py-0.5 rounded-full tracking-normal font-black">{player.elite_id}</span>}
+              {player.elite_id && <span className="bg-elite-gold text-[#0D1B2A] text-[10px] px-2 py-0.5 rounded-full tracking-normal font-black">{player.elite_id}</span>}
             </div>
             <h1 className="text-white text-3xl md:text-5xl font-black">{player.full_name}</h1>
             {/* שורת זהות ויזואלית — עמדות, אזור, גיל */}
             <div className="flex flex-wrap gap-2 mt-3 justify-center md:justify-start">
-              <span className="bg-[#D4AF37] text-[#0D1B2A] text-xs font-black px-3 py-1 rounded-full flex items-center gap-1">
+              <span className="bg-elite-gold text-[#0D1B2A] text-xs font-black px-3 py-1 rounded-full flex items-center gap-1">
                 <Star size={11} /> {player.position}
               </span>
               
@@ -150,17 +150,17 @@ export default function PlayerProfileView({ player, events }) {
             {/* שיוך מקצועי — קבוצה / ליגה / ארגון */}
             <div className="flex flex-wrap gap-2 mt-2 justify-center md:justify-start">
               {player.team_name &&
-              <span className="bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+              <span className="bg-elite-gold/15 border border-elite-gold/40 text-elite-gold text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                   ⚽ {player.team_name}
                 </span>
               }
               {player.league_name &&
-              <span className="bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+              <span className="bg-elite-gold/15 border border-elite-gold/40 text-elite-gold text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                   🏅 {player.league_name}
                 </span>
               }
               {player.organization_name &&
-              <span className="bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+              <span className="bg-elite-gold/15 border border-elite-gold/40 text-elite-gold text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
                   🏥 {player.organization_name}
                 </span>
               }
@@ -183,8 +183,8 @@ export default function PlayerProfileView({ player, events }) {
               <div className="text-white/70 text-xs">{MEDICAL_LIGHT_INFO[medicalLight].label}</div>
             </div>
             {player.overall_rating != null &&
-            <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/40 rounded-lg px-4 py-2 text-center">
-                <div className="text-[#D4AF37] text-xs font-bold">דירוג מקצועי</div>
+            <div className="bg-elite-gold/15 border border-elite-gold/40 rounded-lg px-4 py-2 text-center">
+                <div className="text-elite-gold text-xs font-bold">דירוג מקצועי</div>
                 <div className="flex items-center justify-center mt-1"><FootballBalls score={player.overall_rating} size={18} /></div>
               </div>
             }
@@ -220,7 +220,7 @@ export default function PlayerProfileView({ player, events }) {
             const locked = !isApproved && RESTRICTED_TABS.includes(t.id);
             return (
               <button key={t.id} onClick={() => !locked && setTab(t.id)} disabled={locked}
-              className={`px-4 py-4 text-xs font-bold whitespace-nowrap transition-colors border-b-2 flex items-center gap-1.5 ${locked ? 'text-white/25 border-transparent cursor-not-allowed' : tab === t.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/60 border-transparent hover:text-white/90'}`}>
+              className={`px-4 py-4 text-xs font-bold whitespace-nowrap transition-colors border-b-2 flex items-center gap-1.5 ${locked ? 'text-white/25 border-transparent cursor-not-allowed' : tab === t.id ? 'text-elite-gold border-elite-gold' : 'text-white/60 border-transparent hover:text-white/90'}`}>
                 {t.label} {locked && <Lock size={10} />}
               </button>);
 
@@ -236,7 +236,7 @@ export default function PlayerProfileView({ player, events }) {
           <motion.div key="showcase" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-5">
               {/* תיק רגולטורי — באנר פרטיות */}
               <div className="bg-[#1B263B] border border-white/10 rounded-lg p-4 flex items-start gap-3">
-                <Shield size={16} className="text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                <Shield size={16} className="text-elite-gold flex-shrink-0 mt-0.5" />
                 <p className="text-xs text-white/60 leading-relaxed">
                   <span className="font-bold text-white">תיק פרופיל משפטי.</span> פרטים אישיים ורפואיים נקבצים בנפרד ואסורים לפרטיות נתונים — נגישים לאדמיניסטרציה מורשית בלבד. שחקן או אפוטרופוס יכולים לחתום מסמכים בכספת האישית. כל צפייה בתיק המלא נרשמת ביומן פיקוח רגולטורי.
                 </p>
@@ -249,7 +249,7 @@ export default function PlayerProfileView({ player, events }) {
                 {/* כרטיס סטטוס מקצועי */}
                 <div className="bg-[#1B263B] border border-white/10 rounded-lg p-4">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase flex items-center gap-2"><Briefcase size={12} /> סטטוס מקצועי</h3>
+                      <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase flex items-center gap-2"><Briefcase size={12} /> סטטוס מקצועי</h3>
                       <span className="text-white/30 text-[10px]">מידע גלוי לאדמיניסטרציה</span>
                     </div>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -265,8 +265,8 @@ export default function PlayerProfileView({ player, events }) {
                         <div className={`font-bold text-[11px] ${player.ifa_ready ? 'text-green-400' : 'text-amber-400'}`}>מוכן IFA</div>
                         <div className={`font-black text-sm mt-1 ${player.ifa_ready ? 'text-green-400' : 'text-amber-400'}`}>{player.ifa_ready ? '✓ מוכן' : 'חסר'}</div>
                       </div>
-                      <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-lg p-3 text-center">
-                        <div className="font-bold text-[11px] text-[#D4AF37]">דירוג מקצועי</div>
+                      <div className="bg-elite-gold/10 border border-elite-gold/30 rounded-lg p-3 text-center">
+                        <div className="font-bold text-[11px] text-elite-gold">דירוג מקצועי</div>
                         <div className="flex items-center justify-center mt-1.5"><FootballBalls score={player.overall_rating || 0} size={16} /></div>
                       </div>
                     </div>
@@ -312,7 +312,7 @@ export default function PlayerProfileView({ player, events }) {
 
               {player.achievements &&
             <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-                  <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2"><Trophy size={12} /> הישגים</h3>
+                  <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2"><Trophy size={12} /> הישגים</h3>
                   <p className="text-white/80 text-sm leading-relaxed">{player.achievements}</p>
                 </div>
             }
@@ -354,7 +354,7 @@ export default function PlayerProfileView({ player, events }) {
                     }
                       </div>
                       {doc.url &&
-                  <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={doc.field} className="text-[#D4AF37] text-xs hover:text-amber-300">
+                  <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field={doc.field} className="text-elite-gold text-xs hover:text-amber-300">
                           <Download size={14} />
                         </PrivateFileLink>
                   }
@@ -396,19 +396,19 @@ export default function PlayerProfileView({ player, events }) {
                     <h3 className="text-white font-black text-base">💼 מחולל קורות החיים</h3>
                     <p className="text-white/40 text-xs">מחולל קורות חיים דינמי ומקצועי</p>
                   </div>
-                  <button className="flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
+                  <button className="flex items-center gap-2 bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
                     <Download size={14} /> ייצוא PDF
                   </button>
                 </div>
 
                 <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-5 space-y-4">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-full bg-[#D4AF37]/20 border-2 border-[#D4AF37] flex items-center justify-center flex-shrink-0">
-                      <User size={28} className="text-[#D4AF37]" />
+                    <div className="w-16 h-16 rounded-full bg-elite-gold/20 border-2 border-elite-gold flex items-center justify-center flex-shrink-0">
+                      <User size={28} className="text-elite-gold" />
                     </div>
                     <div>
                       <h4 className="text-white font-black text-xl">{player.full_name}</h4>
-                      <p className="text-[#D4AF37] text-sm font-bold">{player.position} {posInfo.role && `· ${posInfo.role}`}</p>
+                      <p className="text-elite-gold text-sm font-bold">{player.position} {posInfo.role && `· ${posInfo.role}`}</p>
                       <p className="text-white/50 text-xs">{player.city} {player.phone && `· ${player.phone}`}</p>
                     </div>
                   </div>
@@ -417,13 +417,13 @@ export default function PlayerProfileView({ player, events }) {
 
                   <div className="grid grid-cols-2 gap-4 text-xs">
                     <div>
-                      <p className="text-[#D4AF37] font-bold mb-1">נתונים פיזיים</p>
+                      <p className="text-elite-gold font-bold mb-1">נתונים פיזיים</p>
                       {player.height_cm && <p className="text-white/60">גובה: {player.height_cm} ס״מ</p>}
                       {player.weight_kg && <p className="text-white/60">משקל: {player.weight_kg} ק״ג</p>}
                       {player.dominant_foot && <p className="text-white/60">רגל דומיננטית: {player.dominant_foot}</p>}
                     </div>
                     <div>
-                      <p className="text-[#D4AF37] font-bold mb-1">מקצועי</p>
+                      <p className="text-elite-gold font-bold mb-1">מקצועי</p>
                       {player.team_name && <p className="text-white/60">קבוצה נוכחית: {player.team_name}</p>}
                       {player.experience_years && <p className="text-white/60">ניסיון: {player.experience_years} שנים</p>}
                       {player.ifa_id && <p className="text-white/60">מספר כרטיס שחקן: {player.ifa_id}</p>}
@@ -432,20 +432,20 @@ export default function PlayerProfileView({ player, events }) {
 
                   {player.previous_clubs &&
                 <div>
-                      <p className="text-[#D4AF37] font-bold text-xs mb-1">היסטוריית קריירה</p>
+                      <p className="text-elite-gold font-bold text-xs mb-1">היסטוריית קריירה</p>
                       <p className="text-white/60 text-xs">{player.previous_clubs}</p>
                     </div>
                 }
 
                   {player.achievements &&
                 <div>
-                      <p className="text-[#D4AF37] font-bold text-xs mb-1">🏆 הישגים</p>
+                      <p className="text-elite-gold font-bold text-xs mb-1">🏆 הישגים</p>
                       <p className="text-white/60 text-xs">{player.achievements}</p>
                     </div>
                 }
 
                   {player.transfermarkt_url &&
-                <a href={player.transfermarkt_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[#D4AF37] text-xs hover:text-amber-300">
+                <a href={player.transfermarkt_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-elite-gold text-xs hover:text-amber-300">
                       <Globe size={12} /> פרופיל Transfermarkt
                     </a>
                 }

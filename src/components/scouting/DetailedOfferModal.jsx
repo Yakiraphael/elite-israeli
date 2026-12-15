@@ -95,7 +95,7 @@ export default function DetailedOfferModal({ player, onClose }) {
             ? `ל${player.full_name} — בוגר. ההצעה תופיע לאישור השחקן ואימות תשלום.`
             : `ל${player.full_name} — נוער. ההצעה תעבור אישור הנהלה, אפוטרופוס ואימות התאחדות.`}
         </p>
-        <button onClick={onClose} className="mt-4 w-full bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm">סגור</button>
+        <button onClick={onClose} className="mt-4 w-full bg-elite-gold text-[#0D1B2A] font-black text-sm py-3 rounded-sm">סגור</button>
       </motion.div>
     </div>
   );
@@ -104,7 +104,7 @@ export default function DetailedOfferModal({ player, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose}>
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto"
+        className="bg-[#1B263B] border border-elite-gold/30 rounded-lg max-w-lg w-full max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()} dir="rtl"
       >
         <div className="flex items-center justify-between p-5 border-b border-white/10 sticky top-0 bg-[#1B263B] z-10">
@@ -121,8 +121,8 @@ export default function DetailedOfferModal({ player, onClose }) {
         <div className="p-5 space-y-4">
           {/* סיכום נמען — שחקן */}
           <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 flex items-center gap-3">
-            <div className="w-12 h-12 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center flex-shrink-0">
-              {isAdult ? <User size={20} className="text-[#D4AF37]" /> : <Baby size={20} className="text-[#D4AF37]" />}
+            <div className="w-12 h-12 rounded-lg bg-elite-gold/15 border border-elite-gold/30 flex items-center justify-center flex-shrink-0">
+              {isAdult ? <User size={20} className="text-elite-gold" /> : <Baby size={20} className="text-elite-gold" />}
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-white font-black text-sm">{player.full_name}</div>
@@ -137,14 +137,14 @@ export default function DetailedOfferModal({ player, onClose }) {
 
           {/* 1 — סוג פעולה */}
           <div>
-            <label className="text-[#D4AF37] text-xs font-bold mb-2 block flex items-center gap-1.5">
+            <label className="text-elite-gold text-xs font-bold mb-2 block flex items-center gap-1.5">
               <Repeat size={12} /> סוג פעולה · קובע שרשרת אישורים + דרישות מסמכים
             </label>
             <MobileSelect
               value={form.transfer_category}
               onChange={(v) => setForm(p => ({ ...p, transfer_category: v }))}
               options={TRANSFER_CATEGORIES.map(c => ({ value: c, label: c }))}
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60"
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-elite-gold/60"
             />
             {!isAdult && (form.transfer_category.includes('בוגרים')) && (
               <p className="text-amber-400 text-[10px] mt-1.5 flex items-center gap-1">
@@ -155,21 +155,21 @@ export default function DetailedOfferModal({ player, onClose }) {
 
           {/* 2 — תנאי החוזה · ליבת ההצעה */}
           <div>
-            <p className="text-[#D4AF37] text-xs font-bold mb-2">תנאי החוזה {isAdult ? '' : '(נוער — השאלה/העברה ללא שכר)'}</p>
+            <p className="text-elite-gold text-xs font-bold mb-2">תנאי החוזה {isAdult ? '' : '(נוער — השאלה/העברה ללא שכר)'}</p>
             <div className="space-y-2.5">
-              <input value={form.role_offered} onChange={set('role_offered')} placeholder="עמדה מוצעת בסגל" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
+              <input value={form.role_offered} onChange={set('role_offered')} placeholder="עמדה מוצעת בסגל" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
               {isAdult && (
                 <div className="grid grid-cols-3 gap-2.5">
-                  <input type="number" value={form.salary} onChange={set('salary')} placeholder="שכר חודשי" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
+                  <input type="number" value={form.salary} onChange={set('salary')} placeholder="שכר חודשי" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
                   <MobileSelect value={form.currency} onChange={(v) => setForm(p => ({ ...p, currency: v }))}
                     options={[{ value: 'ILS', label: '₪ ILS' }, { value: 'EUR', label: '€ EUR' }, { value: 'USD', label: '$ USD' }]}
                     className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none"
                   />
-                  <input type="number" value={form.contract_years} onChange={set('contract_years')} placeholder="שנות חוזה" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
+                  <input type="number" value={form.contract_years} onChange={set('contract_years')} placeholder="שנות חוזה" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
                 </div>
               )}
               {isAdult && (
-                <input type="number" value={form.signing_bonus} onChange={set('signing_bonus')} placeholder="בונוס חתימה (אופציונלי)" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
+                <input type="number" value={form.signing_bonus} onChange={set('signing_bonus')} placeholder="בונוס חתימה (אופציונלי)" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
               )}
               {isLoan && (
                 <div className="bg-amber-500/5 border border-amber-500/20 rounded-sm p-3">
@@ -189,7 +189,7 @@ export default function DetailedOfferModal({ player, onClose }) {
                 </div>
               )}
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={form.trial_period} onChange={set('trial_period')} className="accent-[#D4AF37]" />
+                <input type="checkbox" checked={form.trial_period} onChange={set('trial_period')} className="accent-elite-gold" />
                 <span className="text-white/70 text-sm">כולל תקופת מבחן ראשונית</span>
               </label>
             </div>
@@ -197,27 +197,27 @@ export default function DetailedOfferModal({ player, onClose }) {
 
           {/* 3 — פרטי המועדון הפונה · מנהלתי */}
           <div>
-            <p className="text-[#D4AF37] text-xs font-bold mb-2">פרטי המועדון הפונה</p>
+            <p className="text-elite-gold text-xs font-bold mb-2">פרטי המועדון הפונה</p>
             <div className="space-y-2.5">
-              <input value={form.club_name} onChange={set('club_name')} placeholder="שם המועדון הפונה" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
+              <input value={form.club_name} onChange={set('club_name')} placeholder="שם המועדון הפונה" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
               <div className="grid grid-cols-2 gap-2.5">
-                <input value={form.contact_name} onChange={set('contact_name')} placeholder="איש קשר ותפקיד" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
-                <input value={form.contact_phone} onChange={set('contact_phone')} placeholder="טלפון ליצירת קשר" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
+                <input value={form.contact_name} onChange={set('contact_name')} placeholder="איש קשר ותפקיד" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
+                <input value={form.contact_phone} onChange={set('contact_phone')} placeholder="טלפון ליצירת קשר" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
               </div>
-              <input value={form.contact_email} onChange={set('contact_email')} placeholder="מייל רשמי להעברת מסמכים" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60" />
+              <input value={form.contact_email} onChange={set('contact_email')} placeholder="מייל רשמי להעברת מסמכים" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60" />
             </div>
           </div>
 
           {/* 4 — הודעה אישית */}
           <div>
-            <p className="text-[#D4AF37] text-xs font-bold mb-2">הודעה אישית</p>
-            <textarea value={form.message} onChange={set('message')} rows={3} placeholder="ספר על החזון, התפקיד הצפוי בסגל..." className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-[#D4AF37]/60 resize-none" />
+            <p className="text-elite-gold text-xs font-bold mb-2">הודעה אישית</p>
+            <textarea value={form.message} onChange={set('message')} rows={3} placeholder="ספר על החזון, התפקיד הצפוי בסגל..." className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/35 focus:outline-none focus:border-elite-gold/60 resize-none" />
           </div>
 
           {/* 5 — מסמך נלווה */}
           <div>
-            <p className="text-[#D4AF37] text-xs font-bold mb-2">מסמך נלווה (PDF, אופציונלי)</p>
-            <label className="flex items-center justify-center gap-2 border border-dashed border-white/25 rounded-sm py-3 text-white/60 text-xs cursor-pointer hover:border-[#D4AF37]/50 hover:text-[#D4AF37] transition-colors">
+            <p className="text-elite-gold text-xs font-bold mb-2">מסמך נלווה (PDF, אופציונלי)</p>
+            <label className="flex items-center justify-center gap-2 border border-dashed border-white/25 rounded-sm py-3 text-white/60 text-xs cursor-pointer hover:border-elite-gold/50 hover:text-elite-gold transition-colors">
               {uploading ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
               {file ? 'קובץ הועלה ✓' : 'העלה קובץ'}
               <input type="file" accept=".pdf" className="hidden" onChange={handleFile} />
@@ -254,7 +254,7 @@ export default function DetailedOfferModal({ player, onClose }) {
           <button
             onClick={handleSend}
             disabled={!form.club_name || (isAdult && (!form.salary || !form.contract_years)) || sending}
-            className="flex-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-3 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2"
+            className="flex-1 bg-elite-gold text-[#0D1B2A] font-black text-sm py-3 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2"
           >
             {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />} שלח הצעה
           </button>

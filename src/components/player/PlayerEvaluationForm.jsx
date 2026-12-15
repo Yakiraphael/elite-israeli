@@ -91,7 +91,7 @@ export default function PlayerEvaluationForm({ player, evaluator, onSubmitted })
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-white/70 text-sm font-bold">{strings.categories[cat]}</span>
               {scores[cat] > 0 && (
-                <span className="text-[10px] font-bold text-[#D4AF37]">{strings.labels[scores[cat]]}</span>
+                <span className="text-[10px] font-bold text-elite-gold">{strings.labels[scores[cat]]}</span>
               )}
             </div>
             <FootballBalls
@@ -116,13 +116,13 @@ export default function PlayerEvaluationForm({ player, evaluator, onSubmitted })
               onClick={() => setConfidenceLevel(level)}
               className={`w-full text-right p-3 rounded-lg border-2 transition-all flex items-center justify-between gap-3 ${
                 confidenceLevel === level
-                  ? 'bg-[#D4AF37]/10 border-[#D4AF37]'
+                  ? 'bg-elite-gold/10 border-elite-gold'
                   : 'bg-[#0D1B2A] border-white/10 hover:border-white/20'
               }`}
             >
               <div className="flex items-center gap-2.5">
                 <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                  confidenceLevel === level ? 'border-[#D4AF37] bg-[#D4AF37]' : 'border-white/20'
+                  confidenceLevel === level ? 'border-elite-gold bg-elite-gold' : 'border-white/20'
                 }`}>
                   {confidenceLevel === level && (
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none">
@@ -154,7 +154,7 @@ export default function PlayerEvaluationForm({ player, evaluator, onSubmitted })
           onChange={e => setNotes(e.target.value)}
           placeholder={strings.notesPlaceholder}
           rows={3}
-          className="w-full bg-[#0D1B2A] border border-white/10 rounded-lg p-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/40 resize-none"
+          className="w-full bg-[#0D1B2A] border border-white/10 rounded-lg p-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/40 resize-none"
         />
       </div>
 
@@ -170,7 +170,7 @@ export default function PlayerEvaluationForm({ player, evaluator, onSubmitted })
         type="button"
         onClick={handleSubmit}
         disabled={submitMutation.isPending}
-        className="w-full bg-[#D4AF37] text-[#0B0F1A] font-black text-sm py-3 rounded-lg hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full bg-elite-gold text-[#0B0F1A] font-black text-sm py-3 rounded-lg hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {submitMutation.isPending ? strings.submitting : strings.submit}
       </button>

@@ -32,14 +32,14 @@ function VideoTile({ link, cardKey, playingId, setPlayingId, onRemove, editing }
           <button onClick={() => setPlayingId(cardKey)} className="group relative w-full h-full block">
             <img src={`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`} alt={cardKey} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-              <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 rounded-full bg-elite-gold flex items-center justify-center shadow-lg">
                 <Play size={16} className="text-[#0D1B2A] ml-0.5" fill="currentColor" />
               </div>
             </div>
           </button>
         )
       ) : (
-        <a href={link} target="_blank" rel="noopener noreferrer" className="group relative w-full h-full flex flex-col items-center justify-center gap-2 text-white/40 hover:text-[#D4AF37] transition-colors">
+        <a href={link} target="_blank" rel="noopener noreferrer" className="group relative w-full h-full flex flex-col items-center justify-center gap-2 text-white/40 hover:text-elite-gold transition-colors">
           <LinkIcon size={20} />
           <span className="text-[10px] px-3 text-center truncate max-w-full">{link}</span>
         </a>
@@ -80,10 +80,10 @@ export default function VideoHighlightsGallery({ player }) {
   return (
     <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase flex items-center gap-2">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase flex items-center gap-2">
           <Video size={12} /> Highlights <span className="text-white/30 normal-case">({links.length})</span>
         </h3>
-        <button onClick={() => setEditing(e => !e)} className="text-white/40 hover:text-[#D4AF37] transition-colors flex items-center gap-1 text-[10px] font-bold">
+        <button onClick={() => setEditing(e => !e)} className="text-white/40 hover:text-elite-gold transition-colors flex items-center gap-1 text-[10px] font-bold">
           {editing ? <><Check size={12} /> סיום עריכה</> : <><Pencil size={12} /> ערוך</>}
         </button>
       </div>
@@ -116,9 +116,9 @@ export default function VideoHighlightsGallery({ player }) {
             value={newUrl}
             onChange={e => setNewUrl(e.target.value)}
             placeholder="קישור לסרטון (YouTube וכו')"
-            className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60"
+            className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60"
           />
-          <button onClick={handleAdd} disabled={saving || !newUrl.trim()} className="bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-3 py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center gap-1">
+          <button onClick={handleAdd} disabled={saving || !newUrl.trim()} className="bg-elite-gold text-[#0D1B2A] font-black text-xs px-3 py-2 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center gap-1">
             <Plus size={13} /> הוסף
           </button>
         </div>

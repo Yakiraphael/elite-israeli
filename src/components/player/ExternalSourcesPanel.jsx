@@ -51,13 +51,13 @@ export default function ExternalSourcesPanel({ player }) {
   return (
     <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
       <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase flex items-center gap-2">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase flex items-center gap-2">
           <Globe size={12} /> מקורות מידע חיצוניים
         </h3>
         <button
           onClick={() => (editing ? save() : setEditing(true))}
           disabled={saving}
-          className="text-white/40 hover:text-[#D4AF37] transition-colors flex items-center gap-1 text-[10px] font-bold disabled:opacity-50"
+          className="text-white/40 hover:text-elite-gold transition-colors flex items-center gap-1 text-[10px] font-bold disabled:opacity-50"
         >
           {saving ? <Loader2 size={12} className="animate-spin" />
             : editing ? <Check size={12} />
@@ -71,9 +71,9 @@ export default function ExternalSourcesPanel({ player }) {
           const Icon = src.icon;
           const has = !!form[src.idKey];
           return (
-            <div key={src.id} className={`rounded-lg border p-3 ${has ? 'border-[#D4AF37]/30 bg-[#D4AF37]/5' : 'border-red-500/15 bg-red-500/5'}`}>
+            <div key={src.id} className={`rounded-lg border p-3 ${has ? 'border-elite-gold/30 bg-elite-gold/5' : 'border-red-500/15 bg-red-500/5'}`}>
               <div className="flex items-center gap-2 mb-1.5">
-                <Icon size={14} className={has ? 'text-[#D4AF37]' : 'text-white/40'} />
+                <Icon size={14} className={has ? 'text-elite-gold' : 'text-white/40'} />
                 <span className="text-white text-xs font-bold">{src.label}</span>
               </div>
               <div className="text-white/40 text-[10px] mb-2 leading-relaxed">{src.hint}</div>
@@ -81,7 +81,7 @@ export default function ExternalSourcesPanel({ player }) {
               {!editing ? (
                 src.isLink && has ? (
                   <a href={form[src.idKey]} target="_blank" rel="noopener noreferrer"
-                    className="text-[#D4AF37] text-xs truncate hover:underline flex items-center gap-1"
+                    className="text-elite-gold text-xs truncate hover:underline flex items-center gap-1"
                     title={form[src.idKey]}>
                     <ExternalLink size={10} /> <span className="truncate">{form[src.idKey].replace(/^https?:\/\//, '').replace(/\/$/, '').slice(0, 34)}</span>
                   </a>
@@ -97,7 +97,7 @@ export default function ExternalSourcesPanel({ player }) {
                   onChange={e => setForm(f => ({ ...f, [src.idKey]: e.target.value }))}
                   placeholder={src.isLink ? 'https://transfermarkt.com/... ' : 'מזהה רישום'}
                   dir="ltr"
-                  className="w-full bg-[#0D1B2A] border border-white/15 rounded px-2 py-1.5 text-white text-[11px] placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60"
+                  className="w-full bg-[#0D1B2A] border border-white/15 rounded px-2 py-1.5 text-white text-[11px] placeholder-white/25 focus:outline-none focus:border-elite-gold/60"
                 />
               )}
             </div>

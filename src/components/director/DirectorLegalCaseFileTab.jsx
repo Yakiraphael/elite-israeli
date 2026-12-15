@@ -43,14 +43,14 @@ function DocLink({ url, label, recordId, field, index }) {
   if (field) {
     return (
       <PrivateFileLink entity="PlayerRegistration" recordId={recordId} field={field} index={index}
-        className="inline-flex items-center gap-1 text-[#D4AF37] hover:text-amber-300 text-[11px] font-bold">
+        className="inline-flex items-center gap-1 text-elite-gold hover:text-amber-300 text-[11px] font-bold">
         <ExternalLink size={11} /> {label || 'צפייה'}
       </PrivateFileLink>
     );
   }
   return (
     <a href={url} target="_blank" rel="noopener noreferrer"
-      className="inline-flex items-center gap-1 text-[#D4AF37] hover:text-amber-300 text-[11px] font-bold">
+      className="inline-flex items-center gap-1 text-elite-gold hover:text-amber-300 text-[11px] font-bold">
       <ExternalLink size={11} /> {label || 'צפייה'}
     </a>
   );
@@ -83,7 +83,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
       {/* כותרת + סטטוס רישום IFA */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-white font-black text-base">
-          <Gavel size={15} className="text-[#D4AF37]" /> תיק משפטי — {player.full_name}
+          <Gavel size={15} className="text-elite-gold" /> תיק משפטי — {player.full_name}
         </div>
         <StatusPill ok={player.ifa_registration_status === 'Under Contract'} label={`IFA: ${player.ifa_registration_status || 'Unverified'}`} />
       </div>
@@ -106,7 +106,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
       {/* תנאים משפטיים חתומים */}
       <div className={SECTION}>
         <div className={SECTION_TITLE}>
-          <PenLine size={14} className="text-[#D4AF37]" />
+          <PenLine size={14} className="text-elite-gold" />
           תנאים משפטיים — {signedTerms}/{termsList.length} אושרו
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
@@ -148,7 +148,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
       {/* חתימות שחקן + אישור חתימה Pre-Signature */}
       <div className={SECTION}>
         <div className={SECTION_TITLE}>
-          <ScrollText size={14} className="text-[#D4AF37]" /> חתימות ואימותים
+          <ScrollText size={14} className="text-elite-gold" /> חתימות ואימותים
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div className="flex items-center justify-between gap-2 text-[11px]">
@@ -167,7 +167,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
       {/* אימות זהות / סטטוס חשבון */}
       <div className={SECTION}>
         <div className={SECTION_TITLE}>
-          <Fingerprint size={14} className="text-[#D4AF37]" /> אימות זהות וסטטוס
+          <Fingerprint size={14} className="text-elite-gold" /> אימות זהות וסטטוס
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <Row label="סטטוס חשבון" value={player.account_status} />
@@ -189,7 +189,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
       {/* מסמכים מצורפים */}
       <div className={SECTION}>
         <div className={SECTION_TITLE}>
-          <FileText size={14} className="text-[#D4AF37]" /> מסמכים ({docs.length})
+          <FileText size={14} className="text-elite-gold" /> מסמכים ({docs.length})
         </div>
         {docs.length === 0 ? (
           <div className="text-white/30 text-[11px]">לא הועלו מסמכים</div>
@@ -216,7 +216,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
       {/* חוזים פעילים */}
       <div className={SECTION}>
         <div className={SECTION_TITLE}>
-          <ShieldCheck size={14} className="text-[#D4AF37]" /> חוזים ({contracts.length})
+          <ShieldCheck size={14} className="text-elite-gold" /> חוזים ({contracts.length})
         </div>
         {contracts.length === 0 ? (
           <div className="text-white/30 text-[11px]">אין חוזים רשומים</div>
@@ -238,7 +238,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
       {/* היסטוריית העברות / השאלות */}
       <div className={SECTION}>
         <div className={SECTION_TITLE}>
-          <UserCog size={14} className="text-[#D4AF37]" /> היסטוריית העברות ({transfers.length})
+          <UserCog size={14} className="text-elite-gold" /> היסטוריית העברות ({transfers.length})
         </div>
         {transfers.length === 0 ? (
           <div className="text-white/30 text-[11px]">אין העברות רשומות</div>
@@ -255,7 +255,7 @@ export default function DirectorLegalCaseFileTab({ player, contracts = [], trans
             ))}
           </div>
         )}
-        {loadingProposals && <div className="flex justify-center py-2"><Loader2 size={14} className="animate-spin text-[#D4AF37]" /></div>}
+        {loadingProposals && <div className="flex justify-center py-2"><Loader2 size={14} className="animate-spin text-elite-gold" /></div>}
         {!loadingProposals && proposals.length > 0 && (
           <div className="pt-2 border-t border-white/10">
             <div className="text-white/40 text-[10px] font-bold mb-1">הצעות העברה פתוחות ({proposals.length})</div>

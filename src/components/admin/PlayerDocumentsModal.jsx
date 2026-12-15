@@ -63,14 +63,14 @@ export default function PlayerDocumentsModal({ player, onClose }) {
         <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4 mb-5 space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <input value={label} onChange={e => setLabel(e.target.value)} placeholder="שם המסמך"
-              className="bg-transparent border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="bg-transparent border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
             <select value={docType} onChange={e => setDocType(e.target.value)}
-              className="bg-transparent border border-white/15 rounded-sm px-3 py-2 text-white text-xs focus:outline-none focus:border-[#D4AF37]/60">
+              className="bg-transparent border border-white/15 rounded-sm px-3 py-2 text-white text-xs focus:outline-none focus:border-elite-gold/60">
               {DOC_TYPES.map(t => <option key={t} value={t} className="bg-[#1B263B]">{t}</option>)}
             </select>
           </div>
-          <label className={`flex items-center justify-center gap-2 border-2 border-dashed rounded-sm py-4 cursor-pointer transition-colors ${!label.trim() ? 'border-white/10 opacity-40 cursor-not-allowed' : 'border-white/15 hover:border-[#D4AF37]/50'}`}>
-            {uploading ? <Loader2 size={16} className="animate-spin text-[#D4AF37]" /> : <Upload size={16} className="text-white/30" />}
+          <label className={`flex items-center justify-center gap-2 border-2 border-dashed rounded-sm py-4 cursor-pointer transition-colors ${!label.trim() ? 'border-white/10 opacity-40 cursor-not-allowed' : 'border-white/15 hover:border-elite-gold/50'}`}>
+            {uploading ? <Loader2 size={16} className="animate-spin text-elite-gold" /> : <Upload size={16} className="text-white/30" />}
             <span className="text-white/40 text-xs">{uploading ? 'מעלה...' : 'לחץ להעלאת קובץ'}</span>
             <input type="file" accept="image/*,.pdf" className="hidden" disabled={!label.trim() || uploading}
               onChange={e => handleUpload(e.target.files?.[0])} />
@@ -84,14 +84,14 @@ export default function PlayerDocumentsModal({ player, onClose }) {
           ) : docs.map((d, i) => (
             <div key={i} className="flex items-center justify-between bg-[#0D1B2A] border border-white/10 rounded-lg p-3">
               <div className="flex items-center gap-2 min-w-0">
-                <FileText size={14} className="text-[#D4AF37] flex-shrink-0" />
+                <FileText size={14} className="text-elite-gold flex-shrink-0" />
                 <div className="min-w-0">
                   <div className="text-white text-xs font-bold truncate">{d.label}</div>
                   <div className="text-white/30 text-[10px]">{d.doc_type} · {d.uploaded_at ? new Date(d.uploaded_at).toLocaleDateString('he-IL') : ''}</div>
                 </div>
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
-                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="documents" index={i} className="text-[#D4AF37] hover:text-amber-300"><Download size={14} /></PrivateFileLink>
+                <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="documents" index={i} className="text-elite-gold hover:text-amber-300"><Download size={14} /></PrivateFileLink>
                 <button onClick={() => handleRemove(i)} className="text-white/30 hover:text-red-400"><Trash2 size={14} /></button>
               </div>
             </div>

@@ -87,7 +87,7 @@ export default function ReportStudio() {
           <div className="relative">
             <Search size={15} className="absolute right-4 top-1/2 -translate-y-1/2 text-white/30" />
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="חיפוש שחקן..."
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg pr-10 pl-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-lg pr-10 pl-4 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
           </div>
 
           {/* תת-לשוניות */}
@@ -95,7 +95,7 @@ export default function ReportStudio() {
             {SUBTABS.map(st => (
               <button key={st.id} onClick={() => setSubtab(st.id)}
                 className={`px-5 py-3.5 text-xs font-bold whitespace-nowrap transition-colors border-b-2 flex items-center gap-2 ${
-                  subtab === st.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/40 border-transparent hover:text-white/70'
+                  subtab === st.id ? 'text-elite-gold border-elite-gold' : 'text-white/40 border-transparent hover:text-white/70'
                 }`}>
                 <st.icon size={13} /> {st.label}
               </button>
@@ -137,7 +137,7 @@ export default function ReportStudio() {
 // SummariesView — היסטוריית דוחות + סיכום מצטבר לכל שחקן
 // ============================================================
 function SummariesView({ players, loading, onSelect }) {
-  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>;
 
   return (
     <div className="space-y-3">
@@ -161,11 +161,11 @@ function PlayerReportSummary({ player, onSelect }) {
   const aggregated = computeAggregatedEvaluation(reports);
 
   return (
-    <div className="bg-[#1B263B] border border-white/10 rounded-lg p-4 hover:border-[#D4AF37]/30 transition-colors">
+    <div className="bg-[#1B263B] border border-white/10 rounded-lg p-4 hover:border-elite-gold/30 transition-colors">
       <button onClick={() => onSelect(player)} className="w-full flex items-center gap-4 text-right">
         {/* אווטאר */}
-        <div className="w-10 h-10 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center flex-shrink-0">
-          <User size={18} className="text-[#D4AF37]" />
+        <div className="w-10 h-10 rounded-lg bg-elite-gold/15 border border-elite-gold/30 flex items-center justify-center flex-shrink-0">
+          <User size={18} className="text-elite-gold" />
         </div>
         {/* שם + פרטים */}
         <div className="flex-1 min-w-0">
@@ -238,7 +238,7 @@ function CreateView({ player, evaluator, team, onSubmitted, onCancel }) {
 function DocumentView({ players, loading }) {
   const [selectedPlayer, setSelectedPlayer] = useState(null);
 
-  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>;
+  if (loading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -249,7 +249,7 @@ function DocumentView({ players, loading }) {
           <button key={p.id} onClick={() => setSelectedPlayer(p)}
             className={`w-full text-right p-3 rounded-lg border transition-all flex items-center gap-2 ${
               selectedPlayer?.id === p.id
-                ? 'bg-[#D4AF37]/10 border-[#D4AF37]/40'
+                ? 'bg-elite-gold/10 border-elite-gold/40'
                 : 'bg-[#1B263B] border-white/10 hover:border-white/20'
             }`}>
             <User size={14} className="text-white/40" />
@@ -282,7 +282,7 @@ function EvaluationDocumentPreview({ playerId, playerName }) {
     },
   });
 
-  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={20} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={20} className="animate-spin text-elite-gold" /></div>;
 
   return (
     <div className="bg-[#1B263B] border border-white/10 rounded-lg p-6">
@@ -297,7 +297,7 @@ function EvaluationDocumentPreview({ playerId, playerName }) {
           a.click();
           URL.revokeObjectURL(url);
         }}
-          className="flex items-center gap-1.5 bg-[#D4AF37] text-[#0B0F1A] text-xs font-black px-3 py-1.5 rounded hover:brightness-110">
+          className="flex items-center gap-1.5 bg-elite-gold text-[#0B0F1A] text-xs font-black px-3 py-1.5 rounded hover:brightness-110">
           <FileText size={12} /> ייצוא
         </button>
       </div>

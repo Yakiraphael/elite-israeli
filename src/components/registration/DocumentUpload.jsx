@@ -45,7 +45,7 @@ export default function DocumentUpload({ label, name, value, onChange, required,
 
   return (
     <div>
-      <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-2 block">
+      <label className="text-elite-gold text-xs font-bold tracking-wide mb-2 block">
         {label} {required && <span className="text-red-400">*</span>}
       </label>
       {hint && <p className="text-white/30 text-[10px] mb-2">{hint}</p>}
@@ -60,9 +60,9 @@ export default function DocumentUpload({ label, name, value, onChange, required,
           </button>
         </div>
       ) : (
-        <label className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-sm py-6 cursor-pointer transition-colors ${error ? 'border-red-400/40' : 'border-white/15 hover:border-[#D4AF37]/50'}`}>
+        <label className={`flex flex-col items-center justify-center gap-2 border-2 border-dashed rounded-sm py-6 cursor-pointer transition-colors ${error ? 'border-red-400/40' : 'border-white/15 hover:border-elite-gold/50'}`}>
           {uploading ? (
-            <Loader2 size={20} className="animate-spin text-[#D4AF37]" />
+            <Loader2 size={20} className="animate-spin text-elite-gold" />
           ) : (
             <Upload size={20} className="text-white/30" />
           )}

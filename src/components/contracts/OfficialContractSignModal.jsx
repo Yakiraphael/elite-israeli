@@ -368,7 +368,7 @@ export default function OfficialContractSignModal({
                       value={signatureName}
                       onChange={e => setSignatureName(e.target.value)}
                       placeholder={`שם מלא של ${SIGNER_LABELS[signerRole]}`}
-                      className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60"
+                      className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60"
                     />
 
                     <SignatureCanvas onDrawn={setSignatureDataUrl} />
@@ -378,7 +378,7 @@ export default function OfficialContractSignModal({
                     <button
                       onClick={() => signContract.mutate()}
                       disabled={signatureName.trim().length < 2 || signContract.isPending}
-                      className="w-full flex items-center justify-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-bold py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="w-full flex items-center justify-center gap-2 bg-elite-gold text-[#0D1B2A] font-bold py-3 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {signContract.isPending || signingPdf
                         ? <><Loader2 size={15} className="animate-spin" /> שומר חתימה על ה-PDF...</>

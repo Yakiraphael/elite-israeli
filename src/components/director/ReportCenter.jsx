@@ -45,7 +45,7 @@ export default function ReportCenter({ players }) {
   return (
     <div className="space-y-6">
       <div className="flex justify-end">
-        <button onClick={exportPdf} className="flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
+        <button onClick={exportPdf} className="flex items-center gap-2 bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
           <Download size={14} /> ייצוא PDF
         </button>
       </div>

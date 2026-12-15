@@ -35,7 +35,7 @@ export default function TransferTrackerPanel({ playerId, playerName, isClubView 
   });
 
   if (isLoading) {
-    return <div className="flex justify-center py-8"><Loader2 size={20} className="animate-spin text-[#D4AF37]" /></div>;
+    return <div className="flex justify-center py-8"><Loader2 size={20} className="animate-spin text-elite-gold" /></div>;
   }
 
   return (
@@ -48,7 +48,7 @@ export default function TransferTrackerPanel({ playerId, playerName, isClubView 
         {isClubView && (
           <button
             onClick={() => setShowNew(true)}
-            className="flex items-center gap-1 text-xs font-bold text-[#D4AF37] hover:text-amber-300 transition-colors"
+            className="flex items-center gap-1 text-xs font-bold text-elite-gold hover:text-amber-300 transition-colors"
           >
             <PlusCircle size={14} /> הוסף מעקב
           </button>
@@ -109,7 +109,7 @@ function TransferCard({ transfer, isClubView }) {
           </div>
           {transfer.offer_amount && (
             <div className="text-right flex-shrink-0">
-              <div className="text-[#D4AF37] font-black text-sm">{sym}{transfer.offer_amount?.toLocaleString()}</div>
+              <div className="text-elite-gold font-black text-sm">{sym}{transfer.offer_amount?.toLocaleString()}</div>
               {transfer.contract_years && <div className="text-white/30 text-[10px]">{transfer.contract_years} שנים</div>}
             </div>
           )}
@@ -126,14 +126,14 @@ function TransferCard({ transfer, isClubView }) {
           >
             {transfer.trial_date && (
               <div className="flex items-center gap-2 text-xs text-white/50">
-                <Calendar size={12} className="text-[#D4AF37]" />
+                <Calendar size={12} className="text-elite-gold" />
                 <span>תאריך מבחן: <span className="text-white">{transfer.trial_date}</span></span>
               </div>
             )}
             {transfer.iefa_fee_amount && (
               <div className="flex items-center gap-2 text-xs text-white/50">
-                <DollarSign size={12} className="text-[#D4AF37]" />
-                <span>עמלת IEFA (2%): <span className="text-[#D4AF37] font-bold">{sym}{transfer.iefa_fee_amount?.toLocaleString()}</span></span>
+                <DollarSign size={12} className="text-elite-gold" />
+                <span>עמלת IEFA (2%): <span className="text-elite-gold font-bold">{sym}{transfer.iefa_fee_amount?.toLocaleString()}</span></span>
               </div>
             )}
             {transfer.itc_required && (
@@ -149,7 +149,7 @@ function TransferCard({ transfer, isClubView }) {
               </div>
             )}
             {transfer.contract_url && (
-              <PrivateFileLink entity="TransferTracker" recordId={transfer.id} field="contract_url" className="flex items-center gap-2 text-xs text-[#D4AF37] hover:text-amber-300 transition-colors">
+              <PrivateFileLink entity="TransferTracker" recordId={transfer.id} field="contract_url" className="flex items-center gap-2 text-xs text-elite-gold hover:text-amber-300 transition-colors">
                 <FileText size={12} /> צפה בטיוטת חוזה (PDF)
               </PrivateFileLink>
             )}
@@ -203,7 +203,7 @@ function NewTransferModal({ playerId, playerName, onClose, onSaved }) {
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg p-6 max-w-md w-full max-h-[90vh] overflow-y-auto"
+        className="bg-[#1B263B] border border-elite-gold/30 rounded-lg p-6 max-w-md w-full max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}
         dir="rtl"
       >
@@ -213,10 +213,10 @@ function NewTransferModal({ playerId, playerName, onClose, onSaved }) {
             className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none">
             {TRANSFER_CATEGORIES.map(c => <option key={c} value={c} className="bg-[#1B263B]">{c}</option>)}
           </select>
-          <input value={form.club_from} onChange={e => setForm(p => ({ ...p, club_from: e.target.value }))} placeholder="מועדון מוצא" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
-          <input value={form.club_to} onChange={e => setForm(p => ({ ...p, club_to: e.target.value }))} placeholder="מועדון קולט" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+          <input value={form.club_from} onChange={e => setForm(p => ({ ...p, club_from: e.target.value }))} placeholder="מועדון מוצא" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
+          <input value={form.club_to} onChange={e => setForm(p => ({ ...p, club_to: e.target.value }))} placeholder="מועדון קולט" className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
           <div className="grid grid-cols-2 gap-3">
-            <input type="number" value={form.offer_amount} onChange={e => setForm(p => ({ ...p, offer_amount: e.target.value }))} placeholder="שווי הצעה" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+            <input type="number" value={form.offer_amount} onChange={e => setForm(p => ({ ...p, offer_amount: e.target.value }))} placeholder="שווי הצעה" className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
             <select value={form.currency} onChange={e => setForm(p => ({ ...p, currency: e.target.value }))} className="bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none">
               <option value="ILS">₪ ILS</option>
               <option value="EUR">€ EUR</option>
@@ -226,14 +226,14 @@ function NewTransferModal({ playerId, playerName, onClose, onSaved }) {
           </div>
           <input type="date" value={form.trial_date} onChange={e => setForm(p => ({ ...p, trial_date: e.target.value }))} className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm focus:outline-none" />
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={form.is_international} onChange={e => setForm(p => ({ ...p, is_international: e.target.checked }))} className="accent-[#D4AF37]" />
+            <input type="checkbox" checked={form.is_international} onChange={e => setForm(p => ({ ...p, is_international: e.target.checked }))} className="accent-elite-gold" />
             <span className="text-white/70 text-sm">העברה בינלאומית (ITC נדרש)</span>
           </label>
           <textarea value={form.notes} onChange={e => setForm(p => ({ ...p, notes: e.target.value }))} placeholder="הערות" rows={2} className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none resize-none" />
         </div>
         <div className="flex gap-3 mt-5">
           <button onClick={onClose} className="flex-1 border border-white/20 text-white/60 text-sm py-2 rounded-sm hover:bg-white/5">ביטול</button>
-          <button onClick={handleSave} disabled={saving || !form.club_to} className="flex-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-2 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2">
+          <button onClick={handleSave} disabled={saving || !form.club_to} className="flex-1 bg-elite-gold text-[#0D1B2A] font-black text-sm py-2 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2">
             {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />} שמור
           </button>
         </div>

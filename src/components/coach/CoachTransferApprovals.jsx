@@ -20,7 +20,7 @@ export default function CoachTransferApprovals() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['coach-transfer-approvals'] }),
   });
 
-  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>;
 
   if (proposals.length === 0) {
     return (
@@ -42,8 +42,8 @@ export default function CoachTransferApprovals() {
           return (
             <div key={p.id} className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-9 h-9 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center flex-shrink-0">
-                  <User size={14} className="text-[#D4AF37]" />
+                <div className="w-9 h-9 rounded-full bg-elite-gold/10 border border-elite-gold/30 flex items-center justify-center flex-shrink-0">
+                  <User size={14} className="text-elite-gold" />
                 </div>
                 <div>
                   <div className="text-white font-bold text-sm">{player?.full_name || p.player_name}</div>

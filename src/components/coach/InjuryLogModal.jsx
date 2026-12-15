@@ -29,7 +29,7 @@ export default function InjuryLogModal({ player, onClose, onSaved }) {
           <HeartPulse size={16} className="text-red-400" />
           <h3 className="text-white font-black text-base">תיעוד פציעה — {player.full_name}</h3>
         </div>
-        <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-2 block">תיאור הפציעה *</label>
+        <label className="text-elite-gold text-xs font-bold tracking-wide mb-2 block">תיאור הפציעה *</label>
         <textarea value={note} onChange={e => setNote(e.target.value)} rows={3} placeholder="לדוגמה: נקע קרסול, יעדר כ-3 שבועות"
           className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-red-400/60 resize-none" />
         <p className="text-white/30 text-[10px] mt-2">השחקן יסומן אוטומטית כלא זמין וכ"פציעה פעילה" בכל מסכי התקינות עד לסימון החלמה.</p>

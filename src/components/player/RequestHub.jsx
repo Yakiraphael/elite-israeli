@@ -44,14 +44,14 @@ export default function RequestHub({ playerId, playerName }) {
           <p className="text-white/40 text-xs">שלח בקשות למנהל המקצועי ועקוב אחר סטטוס</p>
         </div>
         <button onClick={() => setShowNew(true)}
-          className="flex items-center gap-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
+          className="flex items-center gap-1 bg-elite-gold text-[#0D1B2A] font-black text-xs px-4 py-2 rounded-sm hover:bg-amber-400 transition-colors">
           <Plus size={13} /> בקשה חדשה
         </button>
       </div>
 
       {/* Request list */}
       {isLoading ? (
-        <div className="flex justify-center py-8"><Loader2 size={18} className="animate-spin text-[#D4AF37]" /></div>
+        <div className="flex justify-center py-8"><Loader2 size={18} className="animate-spin text-elite-gold" /></div>
       ) : requests.length === 0 ? (
         <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-8 text-center">
           <div className="text-3xl mb-2">📭</div>
@@ -105,13 +105,13 @@ function RequestRow({ req }) {
             <p className="text-white/60 text-xs leading-relaxed">{req.details}</p>
             {req.requested_date && <p className="text-white/30 text-xs">📅 תאריך מבוקש: {req.requested_date}</p>}
             {req.attachment_url && (
-              <PrivateFileLink entity="PlayerRequest" recordId={req.id} field="attachment_url" className="text-[#D4AF37] text-xs flex items-center gap-1 hover:text-amber-300">
+              <PrivateFileLink entity="PlayerRequest" recordId={req.id} field="attachment_url" className="text-elite-gold text-xs flex items-center gap-1 hover:text-amber-300">
                 <FileText size={12} /> קובץ מצורף
               </PrivateFileLink>
             )}
             {req.manager_notes && (
               <div className="bg-[#1B263B] border border-white/10 rounded p-3">
-                <p className="text-[#D4AF37] text-[10px] font-bold mb-1">הערות מנהל:</p>
+                <p className="text-elite-gold text-[10px] font-bold mb-1">הערות מנהל:</p>
                 <p className="text-white/60 text-xs">{req.manager_notes}</p>
               </div>
             )}
@@ -126,7 +126,7 @@ function CategoryPicker({ onSelect, onClose }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose}>
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto"
+        className="bg-[#1B263B] border border-elite-gold/30 rounded-lg max-w-md w-full max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()} dir="rtl">
         <div className="flex items-center justify-between p-5 border-b border-white/10">
           <h3 className="text-white font-black text-base">+ בקשה חדשה</h3>
@@ -137,14 +137,14 @@ function CategoryPicker({ onSelect, onClose }) {
           <div className="space-y-2">
             {CATEGORIES.map(cat => (
               <button key={cat.id} onClick={() => onSelect(cat)}
-                className="w-full bg-[#0D1B2A] border border-white/10 hover:border-[#D4AF37]/40 rounded-lg p-4 flex items-center gap-3 text-right transition-all group">
+                className="w-full bg-[#0D1B2A] border border-white/10 hover:border-elite-gold/40 rounded-lg p-4 flex items-center gap-3 text-right transition-all group">
                 <span className="text-xl flex-shrink-0">{cat.icon}</span>
                 <div className="flex-1">
                   <div className="text-white font-bold text-sm">{cat.label}</div>
                   <div className="text-white/35 text-xs">{cat.desc}</div>
                 </div>
                 {cat.urgent && <span className="text-[9px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full border border-red-500/20">דחוף</span>}
-                <ChevronRight size={14} className="text-white/20 group-hover:text-[#D4AF37] transition-colors flex-shrink-0" />
+                <ChevronRight size={14} className="text-white/20 group-hover:text-elite-gold transition-colors flex-shrink-0" />
               </button>
             ))}
           </div>
@@ -178,7 +178,7 @@ function RequestForm({ category, playerId, playerName, onClose, onSaved }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose}>
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg max-w-md w-full"
+        className="bg-[#1B263B] border border-elite-gold/30 rounded-lg max-w-md w-full"
         onClick={e => e.stopPropagation()} dir="rtl">
         <div className="flex items-center justify-between p-5 border-b border-white/10">
           <div className="flex items-center gap-2">
@@ -189,26 +189,26 @@ function RequestForm({ category, playerId, playerName, onClose, onSaved }) {
         </div>
         <div className="p-5 space-y-4">
           <div>
-            <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">נושא הבקשה *</label>
+            <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">נושא הבקשה *</label>
             <input value={form.subject} onChange={e => setForm(p => ({ ...p, subject: e.target.value }))} placeholder="תאר בקצרה את הבקשה"
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
           </div>
           <div>
-            <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">פירוט * <span className="text-white/30 font-normal">(חובה — עוזר למנהל להחליט)</span></label>
+            <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">פירוט * <span className="text-white/30 font-normal">(חובה — עוזר למנהל להחליט)</span></label>
             <textarea value={form.details} onChange={e => setForm(p => ({ ...p, details: e.target.value }))} placeholder="הסבר בפירוט את הסיבה ואת מה שאתה צריך..." rows={3}
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 resize-none" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60 resize-none" />
           </div>
           {category.needsDate && (
             <div>
-              <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">תאריך מבוקש</label>
+              <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">תאריך מבוקש</label>
               <input type="date" value={form.requested_date} onChange={e => setForm(p => ({ ...p, requested_date: e.target.value }))}
-                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60" />
+                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-elite-gold/60" />
             </div>
           )}
           <div className="flex gap-3">
             <button onClick={onClose} className="flex-1 border border-white/20 text-white/60 text-sm py-2.5 rounded-sm hover:bg-white/5">ביטול</button>
             <button onClick={handleSave} disabled={!form.subject || !form.details || saving}
-              className="flex-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-2.5 rounded-sm hover:bg-amber-400 disabled:opacity-40 flex items-center justify-center gap-2">
+              className="flex-1 bg-elite-gold text-[#0D1B2A] font-black text-sm py-2.5 rounded-sm hover:bg-amber-400 disabled:opacity-40 flex items-center justify-center gap-2">
               {saving ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />} שלח בקשה
             </button>
           </div>

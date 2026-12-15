@@ -16,7 +16,7 @@ export default function CoachRegionalFilter({ region, onChange }) {
   return (
     <div className="flex items-center gap-3 flex-wrap">
       <div className="flex items-center gap-1.5 text-white/40 text-xs">
-        <MapPin size={13} className="text-[#D4AF37]" /> אזור פעילות
+        <MapPin size={13} className="text-elite-gold" /> אזור פעילות
       </div>
       <div className="flex gap-1.5 flex-wrap">
         {COACH_REGIONS.map(r => (
@@ -25,7 +25,7 @@ export default function CoachRegionalFilter({ region, onChange }) {
             onClick={() => onChange(r.id)}
             className={`text-[11px] font-bold px-3 py-1.5 rounded-full border transition-colors ${
               region === r.id
-                ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]'
+                ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold'
                 : 'text-white/55 border-white/15 hover:text-white hover:border-white/40'
             }`}
           >

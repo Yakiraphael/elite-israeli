@@ -26,7 +26,7 @@ export default function PlayerProfile() {
     if (loadingDirect || !directPlayer) {
       return (
         <div className="min-h-screen bg-[#0D1B2A] flex items-center justify-center" dir="rtl">
-          <div className="w-8 h-8 border-4 border-white/10 border-t-[#D4AF37] rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-white/10 border-t-elite-gold rounded-full animate-spin" />
         </div>
       );
     }
@@ -41,7 +41,7 @@ export default function PlayerProfile() {
     <div className="min-h-screen bg-[#0D1B2A]" dir="rtl">
       <div className="border-b border-white/10 py-4 px-6">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <BackButton label="חזרה לכניסה" fallback="/transfer-portal" className="flex items-center gap-2 text-[#D4AF37] hover:text-amber-300 transition-colors text-sm font-bold touch-44" />
+          <BackButton label="חזרה לכניסה" fallback="/transfer-portal" className="flex items-center gap-2 text-elite-gold hover:text-amber-300 transition-colors text-sm font-bold touch-44" />
           <img src={LOGO_URL} alt="עילית ישראלית" className="h-10" />
         </div>
       </div>

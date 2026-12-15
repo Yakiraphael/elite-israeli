@@ -32,7 +32,7 @@ export default function FieldReportsStudio({ team, teams, players = [], authorRo
         <div className="flex items-center gap-2">
           <span className="text-white/40 text-xs">קבוצה:</span>
           <select value={activeTeam?.id || ''} onChange={e => handlePick(e.target.value)}
-            className="bg-[#1B263B] border border-white/15 rounded-md px-3 py-1.5 text-white text-xs focus:outline-none focus:border-[#D4AF37]/60">
+            className="bg-[#1B263B] border border-white/15 rounded-md px-3 py-1.5 text-white text-xs focus:outline-none focus:border-elite-gold/60">
             {teams.map(t => <option key={t.id} value={t.id}>{t.name}{t.age_group ? ` · ${t.age_group}` : ''}</option>)}
           </select>
         </div>
@@ -42,7 +42,7 @@ export default function FieldReportsStudio({ team, teams, players = [], authorRo
       <div className="flex gap-1 border-b border-white/10 overflow-x-auto">
         {SUBTABS.map(st => (
           <button key={st.id} onClick={() => setSubtab(st.id)}
-            className={`px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors border-b-2 flex items-center gap-1.5 ${subtab === st.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/40 border-transparent hover:text-white/70'}`}>
+            className={`px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors border-b-2 flex items-center gap-1.5 ${subtab === st.id ? 'text-elite-gold border-elite-gold' : 'text-white/40 border-transparent hover:text-white/70'}`}>
             <st.icon size={13} /> {st.label}
           </button>
         ))}
@@ -80,7 +80,7 @@ function SessionsHistory({ team, onDrill, onCreateFromSession }) {
     queryKey: ['fr-sessions-list', team?.id],
     queryFn: () => base44.entities.TeamEvent.list('-date_start', 30),
   });
-  if (isLoading) return <div className="flex justify-center py-8"><Loader2 size={18} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-8"><Loader2 size={18} className="animate-spin text-elite-gold" /></div>;
   if (sessions.length === 0) return <div className="text-center py-10 text-white/30 text-sm border border-dashed border-white/15 rounded-lg">אין אימונים רשומים. צור אימון דרך הדשבורד כדי לדווח נוכחות.</div>;
 
   return (
@@ -94,7 +94,7 @@ function SessionsHistory({ team, onDrill, onCreateFromSession }) {
           </div>
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <button onClick={() => onDrill(s)}
-              className="flex items-center gap-1 text-[#D4AF37] text-[11px] font-bold px-2.5 py-1.5 rounded bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/30">
+              className="flex items-center gap-1 text-elite-gold text-[11px] font-bold px-2.5 py-1.5 rounded bg-elite-gold/10 hover:bg-elite-gold/20 border border-elite-gold/30">
               <Calendar size={11} /> התעמק
             </button>
             <button onClick={() => onCreateFromSession(s)}

@@ -67,7 +67,7 @@ export default function MentalJourneyChart({ playerId, isEliteOrg }) {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="w-6 h-6 border-2 border-[#D4AF37] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-elite-gold border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -95,9 +95,9 @@ export default function MentalJourneyChart({ playerId, isEliteOrg }) {
           <p className="text-white/50 text-xs">The Mental Resilience Journey · {assessments.length} מבדקים</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30">
-            <Brain size={14} className="text-[#D4AF37]" />
-            <span className="text-[#D4AF37] font-black text-sm">{latestAssessment.mental_score_nlp}</span>
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-elite-gold/10 border border-elite-gold/30">
+            <Brain size={14} className="text-elite-gold" />
+            <span className="text-elite-gold font-black text-sm">{latestAssessment.mental_score_nlp}</span>
             <span className="text-white/50 text-xs">/99</span>
           </div>
           <motion.span animate={{ rotate: expanded ? 180 : 0 }}><ChevronDown size={18} className="text-white/50" /></motion.span>
@@ -119,9 +119,9 @@ export default function MentalJourneyChart({ playerId, isEliteOrg }) {
                 </LineChart>
               </ResponsiveContainer>
               {activePoint && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 bg-[#1B263B] border border-[#D4AF37]/20 rounded-lg p-3">
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-3 bg-[#1B263B] border border-elite-gold/20 rounded-lg p-3">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[#D4AF37] font-bold text-xs">{activePoint.date}</span>
+                    <span className="text-elite-gold font-bold text-xs">{activePoint.date}</span>
                     <span className="text-white/50 text-xs">· {activePoint.team}</span>
                     <span className="text-lg">{activePoint.label}</span>
                   </div>
@@ -162,10 +162,10 @@ export default function MentalJourneyChart({ playerId, isEliteOrg }) {
           </div>
 
           {latestAssessment.analyst_comments && (
-            <div className="bg-[#0D1B2A] border border-[#D4AF37]/20 rounded-lg p-4">
+            <div className="bg-[#0D1B2A] border border-elite-gold/20 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
-                <Target size={14} className="text-[#D4AF37]" />
-                <span className="text-[#D4AF37] text-xs font-bold">הערכת אנליסט</span>
+                <Target size={14} className="text-elite-gold" />
+                <span className="text-elite-gold text-xs font-bold">הערכת אנליסט</span>
                 {latestAssessment.assessment_date && <span className="text-white/50 text-xs">· {latestAssessment.assessment_date}</span>}
               </div>
               <p className="text-white/70 text-xs leading-relaxed">{latestAssessment.analyst_comments}</p>

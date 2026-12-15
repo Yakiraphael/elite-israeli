@@ -37,9 +37,9 @@ export default function TeamContextSwitcher({ assignments, activeTeamId, onSelec
     <div className="relative" ref={ref} dir="rtl">
       <button
         onClick={() => setOpen(o => !o)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1B263B] border border-white/10 hover:border-[#D4AF37]/40 text-white text-xs font-bold transition-colors"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1B263B] border border-white/10 hover:border-elite-gold/40 text-white text-xs font-bold transition-colors"
       >
-        <Briefcase size={13} className="text-[#D4AF37]" />
+        <Briefcase size={13} className="text-elite-gold" />
         <span className="truncate max-w-[200px]">{active?.team_label || 'בחר קבוצה'}</span>
         {assignments.length > 1 && (
           <span className="text-white/30 text-[10px]">({assignments.length})</span>
@@ -56,7 +56,7 @@ export default function TeamContextSwitcher({ assignments, activeTeamId, onSelec
             <button
               key={a.team_id}
               onClick={() => { onSelect(a.team_id); setOpen(false); }}
-              className={`w-full text-right px-3 py-2.5 text-xs flex items-center justify-between gap-2 transition-colors hover:bg-white/5 ${a.team_id === activeTeamId ? 'bg-[#D4AF37]/10 text-[#D4AF37]' : 'text-white/70'}`}
+              className={`w-full text-right px-3 py-2.5 text-xs flex items-center justify-between gap-2 transition-colors hover:bg-white/5 ${a.team_id === activeTeamId ? 'bg-elite-gold/10 text-elite-gold' : 'text-white/70'}`}
             >
               <span className="flex items-center gap-2">
                 {a.team_id === activeTeamId && <CheckCircle2 size={12} />}

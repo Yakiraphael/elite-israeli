@@ -7,7 +7,7 @@ export default function AssetContractTab({ player, contracts, transfers }) {
   return (
     <div className="space-y-4">
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><FileText size={13} /> סטטוס חוזי</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><FileText size={13} /> סטטוס חוזי</h4>
         <div className="grid grid-cols-2 gap-2 text-xs">
           <Stat label="סיום חוזה נוכחי" value={player.contract_end_date || '—'} />
           <Stat label="דמי השבחה (חוזה קודם)" value={inSystemSigned[0]?.solidarity_contribution ? `${inSystemSigned[0].solidarity_contribution}` : '—'} />
@@ -20,7 +20,7 @@ export default function AssetContractTab({ player, contracts, transfers }) {
               <div key={c.id} className="flex items-center justify-between bg-[#1B263B] rounded px-3 py-2 text-xs">
                 <span className="text-white">{c.contract_type}</span>
                 <span className="text-white/40">{c.start_date} → {c.end_date}</span>
-                <span className="text-[#D4AF37]">{c.status}</span>
+                <span className="text-elite-gold">{c.status}</span>
               </div>
             ))}
           </div>
@@ -29,7 +29,7 @@ export default function AssetContractTab({ player, contracts, transfers }) {
 
       {tmData.market_value_history?.length > 0 && (
         <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-          <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><TrendingUp size={13} /> היסטוריית שווי שוק</h4>
+          <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><TrendingUp size={13} /> היסטוריית שווי שוק</h4>
           <div className="space-y-1">
             {tmData.market_value_history.map((m, i) => (
               <div key={i} className="flex justify-between text-xs bg-[#1B263B] rounded px-3 py-1.5">
@@ -42,7 +42,7 @@ export default function AssetContractTab({ player, contracts, transfers }) {
       )}
 
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><ArrowLeftRight size={13} /> היסטוריית מעברים — פספורט השחקן</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><ArrowLeftRight size={13} /> היסטוריית מעברים — פספורט השחקן</h4>
         <div className="space-y-1.5">
           {(tmData.transfer_history || []).map((t, i) => (
             <div key={`tm-${i}`} className="text-xs bg-[#1B263B] rounded px-3 py-2 flex justify-between">

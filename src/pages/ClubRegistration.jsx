@@ -49,7 +49,7 @@ export default function ClubRegistration() {
             {t('registration.successDesc', { club: form.club_name })}
           </p>
           <div className="space-y-3">
-            <Link to="/transfer-portal" className="block bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-4 rounded-sm hover:bg-amber-400 transition-colors">
+            <Link to="/transfer-portal" className="block bg-elite-gold text-[#0D1B2A] font-black text-sm py-4 rounded-sm hover:bg-amber-400 transition-colors">
               {t('registration.enterSystem')}
             </Link>
           </div>
@@ -58,8 +58,8 @@ export default function ClubRegistration() {
     );
   }
 
-  const inpClass = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 transition-colors";
-  const labelClass = "text-[#D4AF37] text-xs font-bold tracking-wide mb-2 block";
+  const inpClass = "w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-4 py-3 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60 transition-colors";
+  const labelClass = "text-elite-gold text-xs font-bold tracking-wide mb-2 block";
   const hintClass = "text-white/30 text-[10px] mt-1";
 
   return (
@@ -67,7 +67,7 @@ export default function ClubRegistration() {
       <div className="border-b border-white/10 py-4 px-6">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link to="/transfer-portal" className="flex items-center gap-2 text-[#D4AF37] hover:text-amber-300 transition-colors text-sm font-bold">
+            <Link to="/transfer-portal" className="flex items-center gap-2 text-elite-gold hover:text-amber-300 transition-colors text-sm font-bold">
               <ArrowRight size={16} /> {t('registration.backToLogin')}
             </Link>
           </div>
@@ -77,10 +77,10 @@ export default function ClubRegistration() {
 
       <div className="max-w-2xl mx-auto px-6 py-12">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-8">
-          <div className="w-16 h-16 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center mx-auto mb-6">
-            <ShieldCheck size={26} className="text-[#D4AF37]" />
+          <div className="w-16 h-16 rounded-full bg-elite-gold/10 border border-elite-gold/30 flex items-center justify-center mx-auto mb-6">
+            <ShieldCheck size={26} className="text-elite-gold" />
           </div>
-          <span className="text-[#D4AF37] text-xs tracking-[0.3em] font-bold uppercase">{t('registration.badge')}</span>
+          <span className="text-elite-gold text-xs tracking-[0.3em] font-bold uppercase">{t('registration.badge')}</span>
           <h1 className="text-white text-3xl font-black mt-3 mb-2">{t('registration.title')}</h1>
           <p className="text-white/50 text-sm">{t('registration.subtitle')}</p>
           <div className="flex justify-center mt-4">
@@ -175,7 +175,7 @@ export default function ClubRegistration() {
           <button
             onClick={handleSubmit}
             disabled={!form.club_name || !form.business_id || !form.league_name || !form.contact_name || !form.contact_email || !form.contact_phone || !form.incorporation_certificate_url}
-            className="w-full bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-4 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full bg-elite-gold text-[#0D1B2A] font-black text-sm py-4 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {t('registration.submitBtn')} <CheckCircle2 size={16} />
           </button>

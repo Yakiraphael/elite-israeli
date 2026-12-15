@@ -144,7 +144,7 @@ export default function NegotiationPanel({ proposal }) {
               <div className="text-white/60 text-[11px] mb-1.5">
                 ערך נוכחי: <span className="text-white/40">{r.current_value || '—'}</span>
                 <span className="mx-1.5 text-white/20">←</span>
-                <span className="text-[#D4AF37] font-bold">{r.proposed_value || '—'}</span>
+                <span className="text-elite-gold font-bold">{r.proposed_value || '—'}</span>
               </div>
 
               {r.reasoning && (
@@ -182,7 +182,7 @@ export default function NegotiationPanel({ proposal }) {
                         onChange={e => setRejectNotes(e.target.value)}
                         placeholder="סיבת דחייה / תגובה למנהל"
                         rows={2}
-                        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2 py-2 text-white text-[11px] placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 resize-none"
+                        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-2 py-2 text-white text-[11px] placeholder-white/25 focus:outline-none focus:border-elite-gold/60 resize-none"
                         dir="rtl"
                       />
                       <button

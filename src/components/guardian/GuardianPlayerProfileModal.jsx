@@ -33,21 +33,21 @@ export default function GuardianPlayerProfileModal({ player, onClose }) {
         {/* Header */}
         <div className="p-5 border-b border-white/10 bg-gradient-to-l from-[#0D1B2A] to-[#1B263B]">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border-2 border-[#D4AF37]/50 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <div className="w-12 h-12 rounded-xl bg-elite-gold/15 border-2 border-elite-gold/50 flex items-center justify-center flex-shrink-0 overflow-hidden">
               {player.avatar_url
                 ? <img src={player.avatar_url} alt={player.full_name} className="w-full h-full object-cover" />
-                : <User size={20} className="text-[#D4AF37]" />}
+                : <User size={20} className="text-elite-gold" />}
             </div>
             <div className="flex-1">
               <h3 className="text-white font-black text-base">{player.full_name}</h3>
               <div className="flex items-center gap-1.5 text-white/50 text-[11px] mt-0.5">
-                <Star size={10} className="text-[#D4AF37]" /> {player.position}
+                <Star size={10} className="text-elite-gold" /> {player.position}
                 {player.team_name && <span>· {player.team_name}</span>}
               </div>
             </div>
-            {player.elite_id && <span className="bg-[#D4AF37] text-[#0D1B2A] text-[10px] font-black px-2 py-0.5 rounded-full">{player.elite_id}</span>}
+            {player.elite_id && <span className="bg-elite-gold text-[#0D1B2A] text-[10px] font-black px-2 py-0.5 rounded-full">{player.elite_id}</span>}
           </div>
-          <p className="text-[#D4AF37] text-[10px] font-bold tracking-widest uppercase mt-2">
+          <p className="text-elite-gold text-[10px] font-bold tracking-widest uppercase mt-2">
             {player.is_adult ? 'שחקן בוגר' : 'שחקן נוער'} · תצוגת אפוטרופוס
           </p>
         </div>
@@ -112,7 +112,7 @@ export default function GuardianPlayerProfileModal({ player, onClose }) {
 function Section({ icon: Icon, title, children }) {
   return (
     <div className="bg-[#0D1B2A]/60 border border-white/10 rounded-lg p-3">
-      <div className="flex items-center gap-1.5 text-[#D4AF37] text-[11px] font-bold mb-2">
+      <div className="flex items-center gap-1.5 text-elite-gold text-[11px] font-bold mb-2">
         <Icon size={12} /> {title}
       </div>
       <div className="space-y-1">{children}</div>
@@ -134,7 +134,7 @@ function DocLink({ label, url, recordId, field }) {
     <div className="flex items-center justify-between text-[11px] py-1">
       <span className="text-white/70">{label}</span>
       {url
-        ? <PrivateFileLink entity="PlayerRegistration" recordId={recordId} field={field} className="text-[#D4AF37] hover:text-amber-300 flex items-center gap-1"><Download size={11} /> צפה</PrivateFileLink>
+        ? <PrivateFileLink entity="PlayerRegistration" recordId={recordId} field={field} className="text-elite-gold hover:text-amber-300 flex items-center gap-1"><Download size={11} /> צפה</PrivateFileLink>
         : <span className="text-red-400">לא הועלה</span>}
     </div>
   );

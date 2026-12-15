@@ -108,7 +108,7 @@ export default function PreSignatureAudit({ player }) {
   return (
     <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
       <div className="flex items-center justify-between mb-4 gap-3 flex-wrap">
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase flex items-center gap-2">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase flex items-center gap-2">
           <ShieldCheck size={14} /> שער אישור חתימה · Pre-Signature Audit
         </h3>
         <span className={`px-3 py-1 rounded-full text-xs font-black border ${allGreen ? 'bg-green-500/20 text-green-400 border-green-500/40' : 'bg-amber-500/15 text-amber-400 border-amber-500/40'}`}>
@@ -169,7 +169,7 @@ export default function PreSignatureAudit({ player }) {
             disabled={!allGreen || hasSignOff || signOff.isPending}
             className={`px-4 py-2 rounded-sm text-xs font-black transition-colors flex items-center gap-1.5 ${
               hasSignOff ? 'bg-green-500/10 text-green-400 border border-green-500/30 cursor-default' :
-              allGreen ? 'bg-[#D4AF37] text-[#0D1B2A] hover:bg-amber-400' :
+              allGreen ? 'bg-elite-gold text-[#0D1B2A] hover:bg-amber-400' :
               'bg-white/5 text-white/30 border border-white/10 cursor-not-allowed'
             }`}
           >

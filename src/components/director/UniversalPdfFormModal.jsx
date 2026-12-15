@@ -136,7 +136,7 @@ export default function UniversalPdfFormModal({
           {/* Header */}
           <div className="sticky top-0 bg-[#1B263B] border-b border-white/10 px-6 py-4 flex items-start justify-between gap-3 z-10">
             <div className="flex items-start gap-2.5">
-              <FileText className="text-[#D4AF37] flex-shrink-0 mt-1" size={20} />
+              <FileText className="text-elite-gold flex-shrink-0 mt-1" size={20} />
               <div>
                 <h2 className="text-white font-black text-base">{form.label}</h2>
                 <p className="text-white/40 text-[11px] mt-0.5">
@@ -177,7 +177,7 @@ export default function UniversalPdfFormModal({
                     <CheckCircle2 size={14} /> המסמך מולא ונשמר בהצלחה
                   </div>
                   <button type="button" onClick={() => openUploadedFile(filledDocUrl)}
-                    className="inline-flex items-center gap-1.5 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-[#D4AF37] text-xs font-bold hover:bg-white/5 transition-colors">
+                    className="inline-flex items-center gap-1.5 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-elite-gold text-xs font-bold hover:bg-white/5 transition-colors">
                     <Download size={13} /> הורד / צפה ב-PDF המולא
                   </button>
                 </div>
@@ -204,13 +204,13 @@ export default function UniversalPdfFormModal({
                         value={sigName}
                         onChange={e => setSigName(e.target.value)}
                         placeholder={`שם מלא — ${SIGNER_LABELS[signerRole] || signerRole}`}
-                        className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60"
+                        className="w-full bg-[#1B263B] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60"
                       />
                       <div className="flex items-center gap-2 flex-wrap">
                         <button
                           onClick={handleSign}
                           disabled={signing || !signatureDataUrl || sigName.trim().length < 2}
-                          className="flex items-center gap-2 bg-[#D4AF37] text-[#0D1B2A] font-bold text-sm px-4 py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="flex items-center gap-2 bg-elite-gold text-[#0D1B2A] font-bold text-sm px-4 py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {signing ? <Loader2 size={14} className="animate-spin" /> : <PenTool size={14} />}
                           חתום וצור PDF חתום
@@ -244,7 +244,7 @@ function UploadScreen({ onUpload, uploading }) {
       <p className="text-white/50 text-xs leading-relaxed mb-4">
         מקור ה-PDF הרשמי של טופס זה טרם הועלה למערכת. נא להעלות את קובץ ה-PDF הרשמי של ההתאחדות, ולאחר מכן יפתח העורך האינטראקטיבי למילוי וחתימה על גביו.
       </p>
-      <label className="flex items-center justify-center gap-2 border border-dashed border-[#D4AF37]/40 rounded-lg py-6 text-[#D4AF37] text-sm cursor-pointer hover:bg-[#D4AF37]/5 transition-colors">
+      <label className="flex items-center justify-center gap-2 border border-dashed border-elite-gold/40 rounded-lg py-6 text-elite-gold text-sm cursor-pointer hover:bg-elite-gold/5 transition-colors">
         {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
         {uploading ? 'מעלה...' : 'בחר קובץ PDF להעלאה'}
         <input

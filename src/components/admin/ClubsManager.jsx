@@ -104,7 +104,7 @@ export default function ClubsManager() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-white font-black text-xl">מועדונים</h2>
-        <button onClick={() => setShowForm(true)} className="bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-5 py-2.5 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2">
+        <button onClick={() => setShowForm(true)} className="bg-elite-gold text-[#0D1B2A] font-black text-xs px-5 py-2.5 rounded-sm hover:bg-amber-400 transition-colors flex items-center gap-2">
           <Plus size={14} /> מועדון חדש
         </button>
       </div>
@@ -119,7 +119,7 @@ export default function ClubsManager() {
       <AnimatePresence>
         {showForm && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg p-6 mb-6">
+            className="bg-[#1B263B] border border-elite-gold/30 rounded-lg p-6 mb-6">
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-white font-black">{editing ? 'עריכת מועדון' : 'מועדון חדש'}</h3>
               <button onClick={closeForm}><X size={16} className="text-white/40 hover:text-white" /></button>
@@ -141,16 +141,16 @@ export default function ClubsManager() {
 
             {/* תעודת רישום — חובה לאימות מול ההתאחדות */}
             <div className="mt-5 bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-              <div className="flex items-center gap-1.5 text-[#D4AF37] text-xs font-bold mb-2">
+              <div className="flex items-center gap-1.5 text-elite-gold text-xs font-bold mb-2">
                 <FileText size={12} /> תעודת רישום מרשם החברות / רשם העמותות
               </div>
               <div className="text-white/40 text-[10px] mb-3">
                 נייר הקמה / אישור עמותה פעילה — חובה לאימות המועדון מול ההתאחדות לכדורגל.
               </div>
-              <label className="flex items-center justify-center gap-2 border border-dashed border-white/20 rounded-lg py-5 cursor-pointer hover:border-[#D4AF37]/50 transition-colors">
+              <label className="flex items-center justify-center gap-2 border border-dashed border-white/20 rounded-lg py-5 cursor-pointer hover:border-elite-gold/50 transition-colors">
                 <input type="file" accept="image/*,application/pdf" className="hidden" onChange={handleCertUpload} disabled={uploadingCert} />
                 {uploadingCert
-                  ? <Loader2 size={16} className="animate-spin text-[#D4AF37]" />
+                  ? <Loader2 size={16} className="animate-spin text-elite-gold" />
                   : <>
                     <Upload size={14} className="text-white/40" />
                     <span className="text-white/50 text-xs font-bold">{form.incorporation_certificate_url ? 'החלף קובץ' : 'העלה תעודת רישום'}</span>
@@ -171,16 +171,16 @@ export default function ClubsManager() {
 
             {/* תעודת חברות בהתאחדות לכדורגל */}
             <div className="mt-3 bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-              <div className="flex items-center gap-1.5 text-[#D4AF37] text-xs font-bold mb-2">
+              <div className="flex items-center gap-1.5 text-elite-gold text-xs font-bold mb-2">
                 <ShieldCheck size={12} /> תעודת חברות בהתאחדות לכדורגל בישראל
               </div>
               <div className="text-white/40 text-[10px] mb-3">
                 אישור חברות עדכני — נדרש לאימות השתתפות המועדון בליגות רשמיות.
               </div>
-              <label className="flex items-center justify-center gap-2 border border-dashed border-white/20 rounded-lg py-5 cursor-pointer hover:border-[#D4AF37]/50 transition-colors">
+              <label className="flex items-center justify-center gap-2 border border-dashed border-white/20 rounded-lg py-5 cursor-pointer hover:border-elite-gold/50 transition-colors">
                 <input type="file" accept="image/*,application/pdf" className="hidden" onChange={handleIfaCertUpload} disabled={uploadingIfa} />
                 {uploadingIfa
-                  ? <Loader2 size={16} className="animate-spin text-[#D4AF37]" />
+                  ? <Loader2 size={16} className="animate-spin text-elite-gold" />
                   : <>
                     <Upload size={14} className="text-white/40" />
                     <span className="text-white/50 text-xs font-bold">{form.ifa_membership_certificate_url ? 'החלף קובץ' : 'העלה תעודת חברות'}</span>
@@ -201,7 +201,7 @@ export default function ClubsManager() {
 
             <div className="flex items-center gap-3 mt-5">
               <button onClick={() => save.mutate(form)} disabled={!form.club_name || save.isPending}
-                className="bg-[#D4AF37] text-[#0D1B2A] font-black text-sm px-6 py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center gap-2">
+                className="bg-elite-gold text-[#0D1B2A] font-black text-sm px-6 py-2.5 rounded-sm hover:bg-amber-400 transition-colors disabled:opacity-50 flex items-center gap-2">
                 {save.isPending ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
                 {editing ? 'שמור שינויים' : 'צור מועדון'}
               </button>
@@ -212,7 +212,7 @@ export default function ClubsManager() {
       </AnimatePresence>
 
       {isLoading ? (
-        <div className="text-center py-10"><Loader2 className="animate-spin text-[#D4AF37] mx-auto" /></div>
+        <div className="text-center py-10"><Loader2 className="animate-spin text-elite-gold mx-auto" /></div>
       ) : clubs.length === 0 ? (
         <div className="text-center py-16 text-white/30 text-sm">אין מועדונים עדיין — צור את הראשון!</div>
       ) : (
@@ -222,13 +222,13 @@ export default function ClubsManager() {
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
-                    <Building2 size={14} className="text-[#D4AF37]" />
+                    <Building2 size={14} className="text-elite-gold" />
                     <span className="text-white font-bold text-sm">{club.club_name}</span>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${VERIFICATION_COLORS[club.verification_status] || 'text-white/40 bg-white/5'}`}>
                       {club.verification_status || 'ממתין לאימות'}
                     </span>
                     {club.organization_type === ORG_TYPES[1] && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/20">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-elite-gold/10 text-elite-gold border border-elite-gold/20">
                         עמותה / איגוד
                       </span>
                     )}
@@ -252,7 +252,7 @@ export default function ClubsManager() {
                     )}
                     {club.ifa_membership_certificate_url ? (
                       <PrivateFileLink entity="Club" recordId={club.id} field="ifa_membership_certificate_url"
-                        className="text-[#D4AF37] hover:text-amber-300 flex items-center gap-0.5">
+                        className="text-elite-gold hover:text-amber-300 flex items-center gap-0.5">
                         <ShieldCheck size={9} /> חברות בהתאחדות
                       </PrivateFileLink>
                     ) : (
@@ -300,9 +300,9 @@ function StatKpi({ label, value, icon: Icon, color = '#3B82F6' }) {
 function Field({ label, name, value, onChange, type = 'text' }) {
   return (
     <div>
-      <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
+      <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
       <input type={type} name={name} value={value || ''} onChange={onChange}
-        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#D4AF37]/60 transition-colors" />
+        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-elite-gold/60 transition-colors" />
     </div>
   );
 }
@@ -310,9 +310,9 @@ function Field({ label, name, value, onChange, type = 'text' }) {
 function Select({ label, name, value, onChange, options }) {
   return (
     <div>
-      <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
+      <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">{label}</label>
       <select name={name} value={value || ''} onChange={onChange}
-        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-[#D4AF37]/60 transition-colors">
+        className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2.5 text-white text-sm focus:outline-none focus:border-elite-gold/60 transition-colors">
         {options.map(o => <option key={o} value={o}>{o}</option>)}
       </select>
     </div>

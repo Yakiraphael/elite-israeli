@@ -24,8 +24,8 @@ export default function PlayerRegistrationFullModal({ player, onClose }) {
         {/* Header */}
         <div className="sticky top-0 bg-[#1B263B] border-b border-white/10 px-5 py-4 flex items-start justify-between gap-3 z-10">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center">
-              <User size={18} className="text-[#D4AF37]" />
+            <div className="w-11 h-11 rounded-full bg-elite-gold/10 border border-elite-gold/30 flex items-center justify-center">
+              <User size={18} className="text-elite-gold" />
             </div>
             <div>
               <h2 className="text-white font-black text-base">{player.full_name}</h2>
@@ -141,11 +141,11 @@ const LEGAL_LABELS = {
 };
 
 function Block({ title, icon: Icon, tone, children }) {
-  const border = tone === 'gold' ? 'border-[#D4AF37]/30' : 'border-white/10';
+  const border = tone === 'gold' ? 'border-elite-gold/30' : 'border-white/10';
   return (
     <div className={`bg-[#0D1B2A] border ${border} rounded-lg p-4`}>
       <div className="flex items-center gap-1.5 text-white font-bold text-sm mb-3">
-        <Icon size={14} className="text-[#D4AF37]" /> {title}
+        <Icon size={14} className="text-elite-gold" /> {title}
       </div>
       {children}
     </div>
@@ -171,7 +171,7 @@ function DocRow({ label, url, sub, medical, entity, recordId, field, index }) {
         <span className="text-white/70 text-[11px] truncate">{label}{sub ? ` · ${sub}` : ''}</span>
       </div>
       {url ? (
-        <PrivateFileLink entity={entity} recordId={recordId} field={field} index={index} className="flex items-center gap-1 text-[#D4AF37] text-[10px] font-bold hover:text-amber-300 flex-shrink-0">
+        <PrivateFileLink entity={entity} recordId={recordId} field={field} index={index} className="flex items-center gap-1 text-elite-gold text-[10px] font-bold hover:text-amber-300 flex-shrink-0">
           צפה <ExternalLink size={10} />
         </PrivateFileLink>
       ) : (
@@ -182,5 +182,5 @@ function DocRow({ label, url, sub, medical, entity, recordId, field, index }) {
 }
 
 function Badge({ label, gold }) {
-  return <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border ${gold ? 'text-[#D4AF37] bg-[#D4AF37]/10 border-[#D4AF37]/30' : 'text-white/70 bg-white/5 border-white/15'}`}>{label}</span>;
+  return <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full border ${gold ? 'text-elite-gold bg-elite-gold/10 border-elite-gold/30' : 'text-white/70 bg-white/5 border-white/15'}`}>{label}</span>;
 }

@@ -46,7 +46,7 @@ export default function ContractSignModal({ contract, onClose, onSaved }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80" onClick={onClose}>
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="bg-[#1B263B] border border-[#D4AF37]/30 rounded-lg p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto"
+        className="bg-[#1B263B] border border-elite-gold/30 rounded-lg p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()} dir="rtl"
       >
         <div className="flex items-start justify-between mb-4">
@@ -68,7 +68,7 @@ export default function ContractSignModal({ contract, onClose, onSaved }) {
 
         {/* Signature status */}
         <div className="space-y-2 mb-4">
-          <div className="text-[#D4AF37] text-xs font-bold">סטטוס חתימות</div>
+          <div className="text-elite-gold text-xs font-bold">סטטוס חתימות</div>
           {status.player && (
             <div className={`flex items-center gap-2 text-xs font-bold ${status.player.cls}`}>
               <User size={13} /> {status.player.label}
@@ -91,7 +91,7 @@ export default function ContractSignModal({ contract, onClose, onSaved }) {
         {/* Document preview */}
         {contract.document_content && (
           <details className="mb-4">
-            <summary className="text-[#D4AF37] text-xs font-bold cursor-pointer flex items-center gap-1.5">
+            <summary className="text-elite-gold text-xs font-bold cursor-pointer flex items-center gap-1.5">
               <FileText size={12} /> צפייה בתוכן החוזה
             </summary>
             <pre className="mt-2 bg-[#0D1B2A] border border-white/10 rounded-sm p-3 text-white/70 text-[11px] whitespace-pre-wrap leading-relaxed font-mono max-h-60 overflow-y-auto">{contract.document_content}</pre>
@@ -104,11 +104,11 @@ export default function ContractSignModal({ contract, onClose, onSaved }) {
             <div className="text-white/40 text-xs mb-1.5">אני חותם/ת כ:</div>
             <div className="flex gap-2">
               <button onClick={() => setRole('player')} disabled={!canSignRole('player')}
-                className={`flex-1 text-xs font-bold py-2 rounded-sm border flex items-center justify-center gap-1.5 ${role === 'player' ? 'bg-[#D4AF37]/15 border-[#D4AF37]/50 text-[#D4AF37]' : 'border-white/15 text-white/50'} disabled:opacity-30`}>
+                className={`flex-1 text-xs font-bold py-2 rounded-sm border flex items-center justify-center gap-1.5 ${role === 'player' ? 'bg-elite-gold/15 border-elite-gold/50 text-elite-gold' : 'border-white/15 text-white/50'} disabled:opacity-30`}>
                 <User size={12} /> שחקן
               </button>
               <button onClick={() => setRole('guardian')} disabled={!canSignRole('guardian')}
-                className={`flex-1 text-xs font-bold py-2 rounded-sm border flex items-center justify-center gap-1.5 ${role === 'guardian' ? 'bg-[#D4AF37]/15 border-[#D4AF37]/50 text-[#D4AF37]' : 'border-white/15 text-white/50'} disabled:opacity-30`}>
+                className={`flex-1 text-xs font-bold py-2 rounded-sm border flex items-center justify-center gap-1.5 ${role === 'guardian' ? 'bg-elite-gold/15 border-elite-gold/50 text-elite-gold' : 'border-white/15 text-white/50'} disabled:opacity-30`}>
                 <Baby size={12} /> אפוטרופוס
               </button>
             </div>
@@ -117,9 +117,9 @@ export default function ContractSignModal({ contract, onClose, onSaved }) {
 
         {!status.ready && canSignRole(role) && (
           <>
-            <label className="text-[#D4AF37] text-xs font-bold tracking-wide mb-1.5 block">חתימה דיגיטלית — שם מלא *</label>
+            <label className="text-elite-gold text-xs font-bold tracking-wide mb-1.5 block">חתימה דיגיטלית — שם מלא *</label>
             <input value={signerName} onChange={e => setSignerName(e.target.value)} placeholder="שם מלא"
-              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60" />
             <p className="text-white/30 text-[10px] mt-2">בעת החתימה יתועדו אוטומטית תאריך, שעה וכתובת IP לצורך תוקף משפטי. לאחר השלמת כל החתימות הנדרשות, סטטוס השחקן בפרופיל יעודכן אוטומטית ל"פעיל".</p>
           </>
         )}
@@ -128,7 +128,7 @@ export default function ContractSignModal({ contract, onClose, onSaved }) {
           <button onClick={onClose} className="flex-1 border border-white/20 text-white/60 text-sm py-2 rounded-sm hover:bg-white/5">סגור</button>
           {!status.ready && canSignRole(role) && (
             <button onClick={() => sign.mutate()} disabled={sign.isPending || !signerName.trim()}
-              className="flex-1 bg-[#D4AF37] text-[#0D1B2A] font-black text-sm py-2 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2">
+              className="flex-1 bg-elite-gold text-[#0D1B2A] font-black text-sm py-2 rounded-sm disabled:opacity-40 flex items-center justify-center gap-2">
               {sign.isPending ? <Loader2 size={14} className="animate-spin" /> : <PenLine size={14} />} חתום
             </button>
           )}

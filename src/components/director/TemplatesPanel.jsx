@@ -60,7 +60,7 @@ export default function TemplatesPanel({ onOpenForm }) {
         <div className="flex items-start justify-between gap-3 flex-wrap mb-4">
           <div>
             <h3 className="text-white font-black text-base flex items-center gap-2">
-              <FolderTree size={16} className="text-[#D4AF37]" />
+              <FolderTree size={16} className="text-elite-gold" />
               בנק התבניות — טפסי ההתאחדות 2026/27
             </h3>
             <p className="text-white/40 text-xs mt-0.5">
@@ -68,7 +68,7 @@ export default function TemplatesPanel({ onOpenForm }) {
             </p>
           </div>
           <div className="flex items-center gap-1.5 text-[10px] text-white/40">
-            <Sparkles size={11} className="text-[#D4AF37]" /> מיפוי נתונים חכם זמין
+            <Sparkles size={11} className="text-elite-gold" /> מיפוי נתונים חכם זמין
           </div>
         </div>
 
@@ -77,12 +77,12 @@ export default function TemplatesPanel({ onOpenForm }) {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="חפש טופס..."
-            className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60"
+            className="flex-1 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60"
           />
           <div className="flex gap-1.5">
             {AGE_FILTERS.map(f => (
               <button key={f.id} onClick={() => setAgeFilter(f.id)}
-                className={`text-xs font-bold px-3 py-2 rounded-lg border transition-colors ${ageFilter === f.id ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]' : 'text-white/50 border-white/15 hover:text-white'}`}>
+                className={`text-xs font-bold px-3 py-2 rounded-lg border transition-colors ${ageFilter === f.id ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold' : 'text-white/50 border-white/15 hover:text-white'}`}>
                 {f.label}
               </button>
             ))}
@@ -129,7 +129,7 @@ export default function TemplatesPanel({ onOpenForm }) {
 
       {/* Guide */}
       <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3">איך זה עובד</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3">איך זה עובד</h4>
         <ol className="text-white/60 text-xs space-y-1.5 list-decimal pr-4">
           <li>בחר קטגוריה וטופס רשמי — כל טופס מבוסס על PDF מקורי של ההתאחדות.</li>
           <li>המערכת ממלא אוטומטית פרטי שחקן/מועדון/העברה מתוך מסד הנתונים (מנגנון מיפוי חכם).</li>
@@ -160,7 +160,7 @@ function FormCard({ form, onOpenForm }) {
           {form.label}
         </h4>
         <a href={form.pdf_url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
-          className="text-white/30 hover:text-[#D4AF37] flex items-center gap-0.5 text-[10px] flex-shrink-0 transition-colors">
+          className="text-white/30 hover:text-elite-gold flex items-center gap-0.5 text-[10px] flex-shrink-0 transition-colors">
           <ExternalLink size={10} />
         </a>
       </div>
@@ -204,7 +204,7 @@ function FormCard({ form, onOpenForm }) {
       <button
         onClick={handleCreate}
         disabled={initiating || !onOpenForm}
-        className="w-full mt-3 bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 font-bold text-xs py-2.5 rounded-sm hover:bg-[#D4AF37]/20 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-40"
+        className="w-full mt-3 bg-elite-gold/10 text-elite-gold border border-elite-gold/30 font-bold text-xs py-2.5 rounded-sm hover:bg-elite-gold/20 transition-colors flex items-center justify-center gap-1.5 disabled:opacity-40"
       >
         {initiating ? <Loader2 size={12} className="animate-spin" /> : <ArrowLeft size={11} />}
         {form.requires_pdf_upload ? 'פתח והעלה PDF' : (form.category?.includes('contract') ? 'צור חוזה' : 'פתח ומלא טופס')}

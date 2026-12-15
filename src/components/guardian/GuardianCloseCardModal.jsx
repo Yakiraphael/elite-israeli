@@ -62,7 +62,7 @@ export default function GuardianCloseCardModal({ player, guardianUser, onClose }
               <p className="text-white/50 text-xs leading-relaxed">
                 בקשת סגירת כרטיס השחקן של {player.full_name} הועברה למנהל המקצועי של המועדון לאישור. תקבל/י עדכון במייל עם טיפול בבקשה.
               </p>
-              <button onClick={onClose} className="mt-5 bg-[#D4AF37] text-[#0D1B2A] font-black text-xs px-5 py-2 rounded-sm hover:bg-amber-400">
+              <button onClick={onClose} className="mt-5 bg-elite-gold text-[#0D1B2A] font-black text-xs px-5 py-2 rounded-sm hover:bg-amber-400">
                 סגור
               </button>
             </div>
@@ -84,10 +84,10 @@ export default function GuardianCloseCardModal({ player, guardianUser, onClose }
               </div>
               <label className="text-white/60 text-[11px] font-bold block mb-1">סיבת הסגירה *</label>
               <textarea value={reason} onChange={e => setReason(e.target.value)} rows={3} placeholder="פירוט הסיבה לסגירת הכרטיס…"
-                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 mb-3 resize-none" />
+                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60 mb-3 resize-none" />
               <label className="text-white/60 text-[11px] font-bold block mb-1">חתימה דיגיטלית (שם מלא) *</label>
               <input value={signName} onChange={e => setSignName(e.target.value)} placeholder="הקלד שם מלא"
-                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60 mb-3" />
+                className="w-full bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-white text-xs placeholder-white/25 focus:outline-none focus:border-elite-gold/60 mb-3" />
               {err && <p className="text-red-400 text-[11px] mb-2">{err}</p>}
               <div className="flex gap-2">
                 <button onClick={() => submit.mutate()} disabled={submit.isPending}

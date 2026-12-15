@@ -25,7 +25,7 @@ function Field({ label, children, hint }) {
   );
 }
 
-const inputCls = 'w-full bg-[#0D1B2A] border border-white/15 rounded-md px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-[#D4AF37]/60';
+const inputCls = 'w-full bg-[#0D1B2A] border border-white/15 rounded-md px-3 py-2 text-white text-sm placeholder-white/25 focus:outline-none focus:border-elite-gold/60';
 const areaCls = inputCls + ' min-h-[70px] resize-y leading-relaxed';
 
 export default function TeamReportForm({ team, players = [], authorRole = 'מאמן', presetSession, onSaved, onCancel }) {
@@ -101,9 +101,9 @@ export default function TeamReportForm({ team, players = [], authorRole = 'מא�
       <div className="grid grid-cols-3 gap-2">
         {REPORT_TYPES.map(rt => (
           <button key={rt.id} type="button" onClick={() => set('report_type', rt.id)}
-            className={`p-3 rounded-lg border text-center transition-colors ${t === rt.id ? 'bg-[#D4AF37]/15 border-[#D4AF37]/50' : 'bg-[#0D1B2A] border-white/10 hover:border-white/30'}`}>
+            className={`p-3 rounded-lg border text-center transition-colors ${t === rt.id ? 'bg-elite-gold/15 border-elite-gold/50' : 'bg-[#0D1B2A] border-white/10 hover:border-white/30'}`}>
             <div className="text-lg">{rt.emoji}</div>
-            <div className={`text-xs font-black ${t === rt.id ? 'text-[#D4AF37]' : 'text-white'}`}>{rt.label}</div>
+            <div className={`text-xs font-black ${t === rt.id ? 'text-elite-gold' : 'text-white'}`}>{rt.label}</div>
             <div className="text-white/40 text-[9px] mt-0.5">{rt.desc}</div>
           </button>
         ))}
@@ -140,7 +140,7 @@ export default function TeamReportForm({ team, players = [], authorRole = 'מא�
         {/* גוף הדוח לפי סוג */}
         {t === 'מקצועי' && (
           <div className="space-y-3 border-t border-white/10 pt-3">
-            <div className="text-[#D4AF37] text-xs font-black">הערכה טקטית-טכנית</div>
+            <div className="text-elite-gold text-xs font-black">הערכה טקטית-טכנית</div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <RatingScale label="מאמץ עבודה" value={form.intensity} onChange={v => set('intensity', v)} />
               <RatingScale label="ביצוע תרגילים" value={form.execution} onChange={v => set('execution', v)} />
@@ -158,7 +158,7 @@ export default function TeamReportForm({ team, players = [], authorRole = 'מא�
 
         {t === 'מנטלי' && (
           <div className="space-y-3 border-t border-white/10 pt-3">
-            <div className="text-[#D4AF37] text-xs font-black">הערכה מנטלית-קבוצתית</div>
+            <div className="text-elite-gold text-xs font-black">הערכה מנטלית-קבוצתית</div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <RatingScale label="לכידות קבוצתית" value={form.group_cohesion} onChange={v => set('group_cohesion', v)} />
               <RatingScale label="אנרגיה / מצב" value={form.energy_mood} onChange={v => set('energy_mood', v)} />
@@ -175,7 +175,7 @@ export default function TeamReportForm({ team, players = [], authorRole = 'מא�
 
         {t === 'אישי' && (
           <div className="space-y-3 border-t border-white/10 pt-3">
-            <div className="text-[#D4AF37] text-xs font-black">דוח אישי — {form.player_name || 'בחר שחקן/ית'}</div>
+            <div className="text-elite-gold text-xs font-black">דוח אישי — {form.player_name || 'בחר שחקן/ית'}</div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <RatingScale label="טכני" value={form.technical} onChange={v => set('technical', v)} />
               <RatingScale label="טקטי" value={form.tactical} onChange={v => set('tactical', v)} />
@@ -196,7 +196,7 @@ export default function TeamReportForm({ team, players = [], authorRole = 'מא�
         <div className="flex items-center gap-2">
           {save.isError && <span className="text-red-400 text-xs">{save.error?.message}</span>}
           <button onClick={submit} disabled={!canSave}
-            className="flex items-center gap-1.5 bg-[#D4AF37] text-[#0D1B2A] text-sm font-black px-4 py-2 rounded-md disabled:opacity-40 hover:bg-amber-300 transition-colors">
+            className="flex items-center gap-1.5 bg-elite-gold text-[#0D1B2A] text-sm font-black px-4 py-2 rounded-md disabled:opacity-40 hover:bg-amber-300 transition-colors">
             {save.isPending ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} שמור דוח
           </button>
         </div>

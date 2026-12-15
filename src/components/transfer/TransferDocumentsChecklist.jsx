@@ -41,11 +41,11 @@ export default function TransferDocumentsChecklist({ transferId, category }) {
     refresh();
   };
 
-  if (isLoading) return <div className="flex justify-center py-4"><Loader2 size={16} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-4"><Loader2 size={16} className="animate-spin text-elite-gold" /></div>;
 
   return (
     <div className="space-y-2">
-      <div className="text-[#D4AF37] text-xs font-bold mb-1">רשימת מסמכים נדרשת — {category}</div>
+      <div className="text-elite-gold text-xs font-bold mb-1">רשימת מסמכים נדרשת — {category}</div>
       {docsConfig.map(docConfig => {
         const saved = findDoc(docConfig.doc_type);
         return (
@@ -64,7 +64,7 @@ export default function TransferDocumentsChecklist({ transferId, category }) {
               </div>
               {saved ? (
                 saved.file_url ? (
-                  <PrivateFileLink entity="TransferDocument" recordId={saved.id} field="file_url" className="flex items-center gap-1 text-[10px] text-[#D4AF37] hover:text-amber-300 flex-shrink-0">
+                  <PrivateFileLink entity="TransferDocument" recordId={saved.id} field="file_url" className="flex items-center gap-1 text-[10px] text-elite-gold hover:text-amber-300 flex-shrink-0">
                     <FileCheck2 size={12} /> צפה
                   </PrivateFileLink>
                 ) : (
@@ -77,7 +77,7 @@ export default function TransferDocumentsChecklist({ transferId, category }) {
                     העלה חתום
                     <input type="file" accept="image/*,.pdf" className="hidden" onChange={e => handleUploadFile(docConfig, e.target.files?.[0])} />
                   </label>
-                  <button onClick={() => setSignDoc(docConfig)} className="flex items-center gap-1 text-[10px] font-bold text-[#D4AF37] hover:text-amber-300 border border-[#D4AF37]/30 rounded-full px-2 py-1 transition-colors">
+                  <button onClick={() => setSignDoc(docConfig)} className="flex items-center gap-1 text-[10px] font-bold text-elite-gold hover:text-amber-300 border border-elite-gold/30 rounded-full px-2 py-1 transition-colors">
                     <PenLine size={11} /> מלא וחתום
                   </button>
                 </div>

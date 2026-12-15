@@ -62,6 +62,13 @@ module.exports = {
   			ink: { DEFAULT: 'var(--ink)', muted: 'var(--ink-muted)', faint: 'var(--ink-faint)' },
   			hairline: { DEFAULT: 'var(--hairline)', strong: 'var(--hairline-strong)' },
   			brand: { DEFAULT: 'var(--brand)', ink: 'var(--brand-ink)', soft: 'var(--brand-soft)', line: 'var(--brand-line)' },
+  			// 4 צבעי הבסיס של עילית (מהלוגו והאתר). מוגדרים פעם אחת ב-src/index.css.
+  			elite: {
+  				gold: 'rgb(var(--elite-gold-rgb) / <alpha-value>)',
+  				navy: 'rgb(var(--elite-navy-rgb) / <alpha-value>)',
+  				burgundy: 'rgb(var(--elite-burgundy-rgb) / <alpha-value>)',
+  				green: 'rgb(var(--elite-green-rgb) / <alpha-value>)',
+  			},
   			live: { DEFAULT: 'var(--live)', soft: 'var(--live-soft)', line: 'var(--live-line)' },
   			pending: { DEFAULT: 'var(--pending)', soft: 'var(--pending-soft)', line: 'var(--pending-line)' },
   			disputed: { DEFAULT: 'var(--disputed)', soft: 'var(--disputed-soft)', line: 'var(--disputed-line)' },

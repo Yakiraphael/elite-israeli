@@ -118,9 +118,9 @@ export default function SendToPlayerCard({ documentUrl, documentLabel, formKey }
   });
 
   return (
-    <div className="bg-[#0D1B2A]/60 border border-[#D4AF37]/20 rounded-lg overflow-hidden">
+    <div className="bg-[#0D1B2A]/60 border border-elite-gold/20 rounded-lg overflow-hidden">
       <button onClick={() => setCollapsed(c => !c)} className="w-full flex items-center gap-2 p-3 hover:bg-white/[0.03] transition-colors text-right">
-        <Send size={14} className="text-[#D4AF37]" />
+        <Send size={14} className="text-elite-gold" />
         <div className="flex-1">
           <div className="text-white font-bold text-xs">שלח את המסמך לשחקן לחתימה דרך המערכת</div>
           <div className="text-white/40 text-[10px] mt-0.5">צור חוזה, שלח קישור חתימה ישירות לפורטל השחקן/הורה{canAutoTransfer ? ' + פתח תיק העברה אוטומטי' : ''}</div>
@@ -132,7 +132,7 @@ export default function SendToPlayerCard({ documentUrl, documentLabel, formKey }
           <div>
             <label className="text-white/40 text-xs">חפש שחקן</label>
             <input value={search} onChange={e => setSearch(e.target.value)} placeholder="שם שחקן..."
-              className="w-full bg-[#1B263B] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-[#D4AF37]/60" />
+              className="w-full bg-[#1B263B] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-elite-gold/60" />
             {matches.length > 0 && (
               <div className="mt-1 bg-[#1B263B] border border-white/10 rounded-lg overflow-hidden">
                 {matches.map(p => (
@@ -150,22 +150,22 @@ export default function SendToPlayerCard({ documentUrl, documentLabel, formKey }
               <div>
                 <label className="text-white/40 text-xs">שם המועדון</label>
                 <input value={clubName} onChange={e => setClubName(e.target.value)} placeholder="שם מועדון"
-                  className="w-full bg-[#1B263B] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-[#D4AF37]/60" />
+                  className="w-full bg-[#1B263B] border border-white/15 rounded-lg px-3 py-2.5 text-white text-sm mt-1 focus:outline-none focus:border-elite-gold/60" />
               </div>
               {canAutoTransfer && (
                 <div className="space-y-2">
                   <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input type="checkbox" checked={openTransfer} onChange={e => setOpenTransfer(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#D4AF37]" />
+                    <input type="checkbox" checked={openTransfer} onChange={e => setOpenTransfer(e.target.checked)} className="mt-0.5 w-4 h-4 accent-elite-gold" />
                     <div className="text-white/70 text-[11px] leading-snug">פתח תהליך העברה/השאלה במקביל (חובה לחוזי שחקן ולטפסי העברה)</div>
                   </label>
                   <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input type="checkbox" checked={notifyPlayer} onChange={e => setNotifyPlayer(e.target.checked)} className="mt-0.5 w-4 h-4 accent-[#D4AF37]" />
+                    <input type="checkbox" checked={notifyPlayer} onChange={e => setNotifyPlayer(e.target.checked)} className="mt-0.5 w-4 h-4 accent-elite-gold" />
                     <div className="text-white/70 text-[11px] leading-snug">שלח הודעה לשחקן{!playerData.is_adult ? '/הורה' : ''} עם קישור חתימה</div>
                   </label>
                 </div>
               )}
               <button onClick={() => send.mutate()} disabled={send.isPending}
-                className="w-full min-h-[44px] bg-[#D4AF37] text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 disabled:opacity-40 transition-colors flex items-center justify-center gap-2">
+                className="w-full min-h-[44px] bg-elite-gold text-[#0D1B2A] font-black text-sm rounded-sm hover:bg-amber-400 disabled:opacity-40 transition-colors flex items-center justify-center gap-2">
                 {send.isPending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                 שלח מסמך לחתימה
               </button>

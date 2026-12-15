@@ -14,7 +14,7 @@ export default function PlayerCentralDashboard({ player }) {
     <div className="space-y-4">
       {/* Performance metrics */}
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-3">
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-3">
           <BarChart2 size={12} /> מדדי ביצוע
         </h4>
         <div className="flex items-center justify-between mb-3">
@@ -32,7 +32,7 @@ export default function PlayerCentralDashboard({ player }) {
                   <span className="text-white font-bold">{stats[key]}</span>
                 </div>
                 <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#D4AF37] rounded-full" style={{ width: `${Math.min(100, stats[key])}%` }} />
+                  <div className="h-full bg-elite-gold rounded-full" style={{ width: `${Math.min(100, stats[key])}%` }} />
                 </div>
               </div>
             ))}
@@ -42,7 +42,7 @@ export default function PlayerCentralDashboard({ player }) {
 
       {/* Educational activity summary */}
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-3">
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-3">
           <GraduationCap size={12} /> סיכום פעילות לימודית-חינוכית
         </h4>
         {eduEntries.length === 0 ? (
@@ -50,7 +50,7 @@ export default function PlayerCentralDashboard({ player }) {
         ) : (
           <div className="space-y-2">
             {eduEntries.slice(0, 5).map((e, i) => (
-              <div key={i} className="border-r-2 border-[#D4AF37]/40 pr-2.5">
+              <div key={i} className="border-r-2 border-elite-gold/40 pr-2.5">
                 <div className="text-white text-xs font-bold">{e.title}</div>
                 {e.description && <div className="text-white/50 text-[11px]">{e.description}</div>}
                 {e.date && <div className="text-white/30 text-[10px] mt-0.5">{e.date}</div>}
@@ -62,7 +62,7 @@ export default function PlayerCentralDashboard({ player }) {
 
       {/* Sports statistics */}
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-3">
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest flex items-center gap-1.5 mb-3">
           <Activity size={12} /> סטטיסטיקה ספורטיבית
         </h4>
         <div className="grid grid-cols-2 gap-2 text-[11px] mb-3">
@@ -75,7 +75,7 @@ export default function PlayerCentralDashboard({ player }) {
             <div className="flex items-end gap-2 h-14">
               {minutes.slice(-5).map((m, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center gap-1">
-                  <div className="w-full bg-[#D4AF37]/60 rounded-t-sm" style={{ height: `${Math.max(6, (m / maxMin) * 48)}px` }} />
+                  <div className="w-full bg-elite-gold/60 rounded-t-sm" style={{ height: `${Math.max(6, (m / maxMin) * 48)}px` }} />
                   <span className="text-white/30 text-[9px]">{m}'</span>
                 </div>
               ))}

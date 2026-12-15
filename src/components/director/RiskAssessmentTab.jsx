@@ -16,7 +16,7 @@ export default function RiskAssessmentTab({ player }) {
   return (
     <div className="space-y-4">
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><HeartPulse size={13} /> תיק רפואי מלא</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><HeartPulse size={13} /> תיק רפואי מלא</h4>
         <div className="grid grid-cols-2 gap-2 text-xs mb-3">
           <div className="bg-[#1B263B] rounded p-2 flex justify-between">
             <span className="text-white/40">אישור רפואי</span>
@@ -43,7 +43,7 @@ export default function RiskAssessmentTab({ player }) {
       </div>
 
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><AlertTriangle size={13} /> נכס חברתי — משמעת והתנהגות</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><AlertTriangle size={13} /> נכס חברתי — משמעת והתנהגות</h4>
         <div className="flex items-center justify-between text-xs bg-[#1B263B] rounded px-3 py-2">
           <span className="text-white/40">כרטיסים צהובים (עונה)</span>
           <span className={`font-bold ${player.yellow_cards_count >= 3 ? 'text-red-400' : 'text-white'}`}>{player.yellow_cards_count || 0}</span>
@@ -51,18 +51,18 @@ export default function RiskAssessmentTab({ player }) {
         {player.coach_impact_tags?.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mt-2">
             {player.coach_impact_tags.map((t, i) => (
-              <span key={i} className="text-[10px] font-bold bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/25 px-2 py-1 rounded-full">{t}</span>
+              <span key={i} className="text-[10px] font-bold bg-elite-gold/10 text-elite-gold border border-elite-gold/25 px-2 py-1 rounded-full">{t}</span>
             ))}
           </div>
         )}
       </div>
 
       <div className="bg-[#0D1B2A] border border-white/10 rounded-lg p-4">
-        <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><Tag size={13} /> פוטנציאל שוק — תיוג ניהולי</h4>
+        <h4 className="text-elite-gold text-xs font-bold uppercase tracking-widest mb-3 flex items-center gap-2"><Tag size={13} /> פוטנציאל שוק — תיוג ניהולי</h4>
         <div className="flex flex-wrap gap-2">
           {TAGS.map(tag => (
             <button key={tag} onClick={() => update.mutate({ market_potential_tag: tag })}
-              className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-colors ${player.market_potential_tag === tag ? 'bg-[#D4AF37] text-[#0D1B2A] border-[#D4AF37]' : 'bg-[#1B263B] text-white/60 border-white/15 hover:border-[#D4AF37]/40'}`}>
+              className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-colors ${player.market_potential_tag === tag ? 'bg-elite-gold text-[#0D1B2A] border-elite-gold' : 'bg-[#1B263B] text-white/60 border-white/15 hover:border-elite-gold/40'}`}>
               {tag}
             </button>
           ))}

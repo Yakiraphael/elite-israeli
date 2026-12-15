@@ -14,7 +14,7 @@ export default function RatingScale({ value, onChange, label, max = 5 }) {
             <button key={n} type="button" onClick={() => onChange(v === n ? 0 : n)}
               className="p-0.5 rounded transition-colors hover:bg-white/5">
               <Star size={16}
-                className={filled ? 'text-[#D4AF37] fill-[#D4AF37]' : 'text-white/25'} />
+                className={filled ? 'text-elite-gold fill-elite-gold' : 'text-white/25'} />
             </button>
           );
         })}

@@ -8,7 +8,7 @@ export default function InsightEngine({ players, payments }) {
     queryFn: () => base44.entities.MentalAssessment.list('assessment_date', 1000),
   });
 
-  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-[#D4AF37]" /></div>;
+  if (isLoading) return <div className="flex justify-center py-12"><Loader2 size={24} className="animate-spin text-elite-gold" /></div>;
 
   // Talent detection: players with 2+ assessments and meaningful score improvement
   const talents = players.map(p => {

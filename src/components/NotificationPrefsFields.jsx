@@ -10,7 +10,7 @@ export default function NotificationPrefsFields({ options, value = {}, onChange 
             type="checkbox"
             checked={value[opt.key] !== false}
             onChange={e => onChange(opt.key, e.target.checked)}
-            className="accent-[#D4AF37] w-4 h-4 cursor-pointer flex-shrink-0"
+            className="accent-elite-gold w-4 h-4 cursor-pointer flex-shrink-0"
           />
         </label>
       ))}

@@ -82,14 +82,14 @@ export default function AdminMissionControl() {
     <div className="space-y-6">
       {/* Header */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-xl border border-[#D4AF37]/30 bg-gradient-to-l from-[#1B263B] to-[#0D1B2A] p-6">
+        className="relative overflow-hidden rounded-xl border border-elite-gold/30 bg-gradient-to-l from-[#1B263B] to-[#0D1B2A] p-6">
         <div className="absolute -top-8 -left-8 w-56 h-56 rounded-full blur-3xl opacity-10" style={{ backgroundColor: '#D4AF37' }} />
         <div className="relative flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center">
-            <BarChart3 size={22} className="text-[#D4AF37]" />
+          <div className="w-12 h-12 rounded-xl bg-elite-gold/15 border border-elite-gold/40 flex items-center justify-center">
+            <BarChart3 size={22} className="text-elite-gold" />
           </div>
           <div>
-            <span className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase">חדר הבקרה העליון · מערכת מבט-על</span>
+            <span className="text-elite-gold text-xs tracking-widest font-bold uppercase">חדר הבקרה העליון · מערכת מבט-על</span>
             <h1 className="text-white text-2xl font-black">מבט-על על כלל המערך · עילית ישראלית</h1>
           </div>
         </div>
@@ -97,7 +97,7 @@ export default function AdminMissionControl() {
 
       {/* System Pulse */}
       <div>
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
           <Activity size={14} /> מדד חיות המערך
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -110,7 +110,7 @@ export default function AdminMissionControl() {
 
       {/* Risk & Compliance Radar */}
       <div>
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
           <AlertTriangle size={14} /> רדאר חריגים וסיכונים רגולטוריים
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -125,13 +125,13 @@ export default function AdminMissionControl() {
 
       {/* Regional / Municipal Partnerships */}
       <div>
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
           <MapPin size={14} /> סטטוס שותפויות עירוניות
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {REGIONS.map(r => (
             <div key={r} className="bg-[#1B263B] border border-white/10 rounded-lg p-4">
-              <div className="text-white text-sm font-bold flex items-center gap-1"><MapPin size={11} className="text-[#D4AF37]" /> {r}</div>
+              <div className="text-white text-sm font-bold flex items-center gap-1"><MapPin size={11} className="text-elite-gold" /> {r}</div>
               <div className="text-white/60 text-xs mt-1">{byRegionP[r]} שחקנים · {byRegionE[r]} אירועים</div>
             </div>
           ))}
@@ -140,7 +140,7 @@ export default function AdminMissionControl() {
 
       {/* Audit preview */}
       <div>
-        <h3 className="text-[#D4AF37] text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
+        <h3 className="text-elite-gold text-xs tracking-widest font-bold uppercase mb-3 flex items-center gap-2">
           <ShieldCheck size={14} /> פעילות אחרונה — יומן ביקורת
         </h3>
         {auditLogs.length === 0 ? (

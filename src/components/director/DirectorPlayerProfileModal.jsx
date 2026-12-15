@@ -64,7 +64,7 @@ export default function DirectorPlayerProfileModal({ player, allPlayers, onClose
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
             <Link to={`/player-profile?id=${player.id}`} title="עבור לפרופיל השחקן המלא"
-              className="flex items-center gap-1.5 text-[#D4AF37] hover:text-amber-300 text-xs font-bold transition-colors">
+              className="flex items-center gap-1.5 text-elite-gold hover:text-amber-300 text-xs font-bold transition-colors">
               <ExternalLink size={13} /> לפרופיל המלא
             </Link>
             <button onClick={onClose}><X size={18} className="text-white/40 hover:text-white" /></button>
@@ -77,7 +77,7 @@ export default function DirectorPlayerProfileModal({ player, allPlayers, onClose
           <div className="flex gap-1 overflow-x-auto border-b border-white/10 pb-0.5">
             {TABS.map(t => (
               <button key={t.id} onClick={() => setTab(t.id)}
-                className={`px-3 py-2 text-xs font-bold whitespace-nowrap transition-colors border-b-2 ${tab === t.id ? 'text-[#D4AF37] border-[#D4AF37]' : 'text-white/40 border-transparent hover:text-white/70'}`}>
+                className={`px-3 py-2 text-xs font-bold whitespace-nowrap transition-colors border-b-2 ${tab === t.id ? 'text-elite-gold border-elite-gold' : 'text-white/40 border-transparent hover:text-white/70'}`}>
                 {t.label}
               </button>
             ))}
@@ -86,7 +86,7 @@ export default function DirectorPlayerProfileModal({ player, allPlayers, onClose
 
         <div className="flex-1 overflow-y-auto p-5 pt-4">
           {loadingContracts ? (
-            <div className="flex justify-center py-10"><Loader2 size={20} className="animate-spin text-[#D4AF37]" /></div>
+            <div className="flex justify-center py-10"><Loader2 size={20} className="animate-spin text-elite-gold" /></div>
           ) : (
             <>
               {tab === 'asset' && <AssetContractTab player={player} contracts={contracts} transfers={transfers} />}

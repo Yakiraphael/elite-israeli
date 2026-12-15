@@ -29,7 +29,7 @@ export default function DocumentPackagesPanel() {
     <div className="space-y-6">
       <div className="bg-[#1B263B] border border-white/10 rounded-lg p-5">
         <h3 className="text-white font-black text-base flex items-center gap-2">
-          <ShieldCheck size={16} className="text-[#D4AF37]" />
+          <ShieldCheck size={16} className="text-elite-gold" />
           חבילות מסמכים רשמיות — התאחדות לכדורגל בישראל (IFA)
         </h3>
         <p className="text-white/40 text-xs mt-1 leading-relaxed">
@@ -37,7 +37,7 @@ export default function DocumentPackagesPanel() {
         </p>
       </div>
 
-      {isLoading && <div className="flex justify-center py-12"><Loader2 size={22} className="animate-spin text-[#D4AF37]" /></div>}
+      {isLoading && <div className="flex justify-center py-12"><Loader2 size={22} className="animate-spin text-elite-gold" /></div>}
 
       <SectionBlock
         title="חבילות מוסדיות — רישום עונתי ובקרת העברות"
@@ -66,7 +66,7 @@ function SectionBlock({ title, subtitle, icon: Icon, packages, collapsed, onTogg
   return (
     <div>
       <div className="flex items-center gap-2 mb-3 px-1">
-        <Icon size={14} className="text-[#D4AF37] flex-shrink-0" />
+        <Icon size={14} className="text-elite-gold flex-shrink-0" />
         <h3 className="text-white font-black text-sm whitespace-nowrap">{title}</h3>
         <span className="text-white/30 text-[10px] mr-3 truncate">{subtitle}</span>
       </div>
@@ -105,7 +105,7 @@ function PackageCard({ pkg, collapsed, onToggle, contracts }) {
             </div>
           )}
           {pkg.outcome && (
-            <div className="flex items-center gap-1.5 mt-2 text-[10px] text-[#D4AF37]">
+            <div className="flex items-center gap-1.5 mt-2 text-[10px] text-elite-gold">
               <Info size={11} className="flex-shrink-0" /> <span className="truncate">תוצר סופי: {pkg.outcome}</span>
             </div>
           )}
