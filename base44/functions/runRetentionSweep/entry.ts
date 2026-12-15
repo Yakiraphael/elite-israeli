@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.41';
+import { requireAutomationOrAdmin } from '../../shared/automationGuard.ts';
 
 // ============================================================
 // runRetentionSweep — מדיניות מחיקה אוטומטית של נתוני קטינים
@@ -19,6 +20,9 @@ const DEFAULT_DAYS = 2555;
 
 Deno.serve(async (req) => {
   const base44 = createClientFromRequest(req);
+  // Only the scheduler or an admin may run a sweep that anonymizes or deletes minors' data.
+  const guard = await requireAutomationOrAdmin(req, base44);
+  if (!guard.ok) return Response.json({ error: 'Forbidden' }, { status: 403 });
   console.log('[runRetentionSweep] start');
   try {
     const settingsList = await base44.asServiceRole.entities.ComplianceSettings.list();
