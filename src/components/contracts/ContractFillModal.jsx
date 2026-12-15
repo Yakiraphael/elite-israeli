@@ -8,7 +8,8 @@ import { base44 } from '@/api/base44Client';
 import { X, ExternalLink, CheckCircle2, Loader2, AlertTriangle, FileText, ChevronDown, ChevronUp, Eye, EyeOff, Sparkles, Wand2, PenTool } from 'lucide-react';
 import { getOfficialForm } from '@/lib/ifaOfficialForms';
 import { mapFormData, getMappingSummary } from '@/lib/ifaFormMapper';
-import { pdfWithAnnotations } from '@/lib/signOriginalIfoPdf';
+// ספריית החתימה על PDF נטענת רק בעת השימוש, כדי לא להכביד על טעינת הדף.
+const loadPdfSigner = () => import('@/lib/signOriginalIfoPdf');
 import PdfFieldEditor from './PdfFieldEditor';
 
 const FIELD_LABELS = {
@@ -134,7 +135,7 @@ export default function ContractFillModal({ contract, onClose, onSaved }) {
     setDownloading(true);
     try {
       // ייצוא PDF עם האנוטציות
-      const blob = await pdfWithAnnotations({
+      const blob = await (await loadPdfSigner()).pdfWithAnnotations({
         pdfUrl: form.pdf_url,
         annotations,
       });

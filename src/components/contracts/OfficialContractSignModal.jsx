@@ -7,7 +7,8 @@ import {
   MessageSquarePlus, PenLine, Eye, ChevronDown, ChevronUp, Info
 } from 'lucide-react';
 import { getOfficialForm } from '@/lib/ifaOfficialForms';
-import { signOriginalPdf } from '@/lib/signOriginalIfoPdf';
+// ספריית החתימה על PDF נטענת רק בעת השימוש, כדי לא להכביד על טעינת הדף.
+const loadPdfSigner = () => import('@/lib/signOriginalIfoPdf');
 import SignatureCanvas from './SignatureCanvas';
 import { logSecurityEvent } from '@/lib/securityAudit';
 
@@ -124,7 +125,7 @@ export default function OfficialContractSignModal({
       let documentUrl = contract?.document_url;
       const basePdfUrl = contract?.document_url || form?.pdf_url;
       try {
-        const blob = await signOriginalPdf({
+        const blob = await (await loadPdfSigner()).signOriginalPdf({
           pdfUrl: basePdfUrl,
           signatureDataUrl,
           signerName: signatureName.trim(),

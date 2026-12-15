@@ -18,7 +18,8 @@ import {
   CheckCircle2, AlertCircle, Info,
 } from 'lucide-react';
 import { getOfficialForm } from '@/lib/ifaOfficialForms';
-import { pdfWithAnnotations, signOriginalPdf } from '@/lib/signOriginalIfoPdf';
+// ספריית החתימה על PDF נטענת רק בעת השימוש, כדי לא להכביד על טעינת הדף.
+const loadPdfSigner = () => import('@/lib/signOriginalIfoPdf');
 import PdfFieldEditor from '@/components/contracts/PdfFieldEditor';
 import SignatureCanvas from '@/components/contracts/SignatureCanvas';
 import SendToPlayerCard from './SendToPlayerCard';
@@ -84,7 +85,7 @@ export default function UniversalPdfFormModal({
     setSaving(true);
     setError(null);
     try {
-      const blob = await pdfWithAnnotations({ pdfUrl: effectivePdfUrl, annotations });
+      const blob = await (await loadPdfSigner()).pdfWithAnnotations({ pdfUrl: effectivePdfUrl, annotations });
       const file = new File([blob], `${formKey}-filled.pdf`, { type: 'application/pdf' });
       const { file_uri } = await base44.integrations.Core.UploadPrivateFile({ file });
       setFilledDocUrl(file_uri);
@@ -100,7 +101,7 @@ export default function UniversalPdfFormModal({
     setSigning(true);
     setError(null);
     try {
-      const blob = await signOriginalPdf({
+      const blob = await (await loadPdfSigner()).signOriginalPdf({
         pdfUrl: filledDocUrl || effectivePdfUrl,
         signatureDataUrl,
         signerName: sigName.trim(),
