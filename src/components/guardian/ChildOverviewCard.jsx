@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { User, MapPin, FileText, Download, ShieldCheck, PenLine, Loader2, Settings, FileSignature, Eye, ShieldX } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import GuardianNotificationSettingsModal from './GuardianNotificationSettingsModal';
 import GuardianComplianceGate from './GuardianComplianceGate';
 import GuardianConsentPanel from './GuardianConsentPanel';
@@ -148,14 +149,14 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
       {(player.id_document_url || player.medical_certificate_url) && (
         <div className="flex gap-2 mb-4 flex-wrap">
           {player.id_document_url && (
-            <a href={player.id_document_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
+            <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="id_document_url" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
               <Download size={12} /> תעודת זהות
-            </a>
+            </PrivateFileLink>
           )}
           {player.medical_certificate_url && (
-            <a href={player.medical_certificate_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
+            <PrivateFileLink entity="PlayerRegistration" recordId={player.id} field="medical_certificate_url" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 bg-white/5 px-3 py-1.5 rounded-sm">
               <Download size={12} /> אישור רפואי
-            </a>
+            </PrivateFileLink>
           )}
         </div>
       )}
@@ -170,9 +171,9 @@ export default function ChildOverviewCard({ player, pendingOffers, guardianUser 
               <div className="text-white font-bold text-sm mb-1">{offer.club_name}</div>
               <p className="text-white/60 text-xs leading-relaxed mb-2">{offer.proposal_details}</p>
               {offer.document_url && (
-                <a href={offer.document_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 mb-3">
+                <PrivateFileLink entity="TransferProposal" recordId={offer.id} field="document_url" className="flex items-center gap-1.5 text-[#D4AF37] text-xs hover:text-amber-300 mb-3">
                   <FileText size={12} /> צפה במסמך ההצעה
-                </a>
+                </PrivateFileLink>
               )}
 
               {isLoanOffer(offer) && offer.loan_start_date && (
