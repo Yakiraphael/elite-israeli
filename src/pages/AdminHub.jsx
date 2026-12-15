@@ -22,7 +22,7 @@ export default function AdminHub() {
 
   return (
     <div className="min-h-screen bg-surface" dir="rtl">
-      <nav className="sticky top-0 z-40 bg-panel border-b border-hairline">
+      <nav className="sticky top-0 z-40 bg-elite-navy border-b border-hairline">
         <div className="max-w-7xl mx-auto px-4 flex gap-1 overflow-x-auto">
           {ADMIN_TABS.map((tab) => (
             <button

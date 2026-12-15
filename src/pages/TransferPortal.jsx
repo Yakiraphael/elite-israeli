@@ -116,7 +116,7 @@ export default function TransferPortal() {
       <div className="relative z-10 border-b border-hairline py-4 px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <BackButton label="חזרה" fallback="/" className="flex items-center gap-2 text-sm font-bold text-brand hover:text-amber-300 transition-colors" />
-          <img src={LOGO_URL} alt="עילית ישראלית" className="h-10" />
+          <img src={LOGO_URL} alt="עילית ישראלית" className="w-28 h-12 object-cover" />
           {user && (
             <button onClick={handleLogout} className="flex items-center gap-1 text-xs text-ink-faint hover:text-red-400 transition-colors">
               <LogOut size={14} /> יציאה
@@ -147,9 +147,8 @@ export default function TransferPortal() {
 function WelcomeScreen({ onLogin, onSignup }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
-      <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-8 bg-brand-soft border border-brand-line">
-        <img src={LOGO_URL} alt="עילית ישראלית" className="h-12" />
-      </div>
+      {/* קובץ הלוגו מרובע ועם שוליים שקופים רחבים, לכן חותכים אותו למלבן כדי שיוצג בגודל ברור */}
+      <img src={LOGO_URL} alt="עילית ישראלית" className="w-64 h-28 object-cover mx-auto mb-8" />
 
       <span className="text-[11px] tracking-[0.34em] font-bold uppercase text-brand">IEFA · פלטפורמה מקצועית</span>
       <h1 className="text-4xl md:text-5xl font-black mt-3 mb-4 text-ink">ברוכים הבאים</h1>
@@ -161,7 +160,7 @@ function WelcomeScreen({ onLogin, onSignup }) {
 
       <div className="max-w-sm mx-auto space-y-3 mb-12">
         <button onClick={onSignup}
-          className="w-full min-h-[48px] font-black text-base py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg transition-all bg-action text-white hover:brightness-110">
+          className="w-full min-h-[48px] font-black text-base py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg transition-all bg-elite-gold text-elite-navy hover:brightness-110">
           <UserPlus size={18} /> הרשמה למערכת
         </button>
         <button onClick={onLogin}
@@ -205,7 +204,7 @@ function ConfirmAccountScreen({ user, onContinue, onLogout }) {
 
       <div className="max-w-sm mx-auto space-y-3 mt-8">
         <button onClick={onContinue}
-          className="w-full min-h-[48px] font-black text-base py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg transition-all bg-action text-white hover:brightness-110">
+          className="w-full min-h-[48px] font-black text-base py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg transition-all bg-elite-gold text-elite-navy hover:brightness-110">
           <ArrowRight size={18} /> כן, זה אני — המשך
         </button>
         <button onClick={onLogout}
@@ -381,7 +380,7 @@ function RoleChangeRequestModal({ user, currentRole, onClose }) {
                 className="w-full rounded-lg px-3 py-2.5 text-sm border bg-surface border-hairline-strong text-ink placeholder-ink-faint focus:outline-none focus:border-brand-line resize-none" />
             </div>
             <button onClick={handleSubmit} disabled={!requestedRole || !reason.trim() || submitting}
-              className="w-full font-black text-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-40 bg-action text-white hover:brightness-110">
+              className="w-full font-black text-sm py-3 rounded-lg flex items-center justify-center gap-2 transition-all disabled:opacity-40 bg-elite-gold text-elite-navy hover:brightness-110">
               {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} שלח בקשה
             </button>
           </div>
