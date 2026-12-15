@@ -61,6 +61,8 @@ const AuthenticatedApp = () => {
       <Routes location={location}>
       <Route path="/" element={<RoleHome />} />
       <Route path="/player-profile" element={<RoleGuard roles={['admin', 'player']}><PlayerProfile /></RoleGuard>} />
+      {/* רישום שחקן חדש: פתוח לכל משתמש מחובר, גם לי שעוד לא קיבל תפקיד. אורח עובר קודם למסך הכניסה. */}
+      <Route path="/register-player" element={<RoleGuard roles={['user', 'player', 'parent', 'admin', 'director', 'coach', 'club_scout']}><PlayerProfile registerOnly /></RoleGuard>} />
       <Route path="/admin" element={<RoleGuard roles={['admin']}><AdminHub /></RoleGuard>} />
       <Route path="/transfer-portal" element={<TransferPortal />} />
       <Route path="/pricing" element={<ExternalRedirect to={`${SITE_URL}/pricing`} />} />
