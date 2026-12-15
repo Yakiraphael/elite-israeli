@@ -4,6 +4,7 @@ import { homeForRole } from '@/lib/roleHome';
 import { ShieldX, Lock } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { logSecurityEvent } from '@/lib/securityAudit';
+import { base44 } from '@/api/base44Client';
 
 /**
  * RoleGuard — Zero-Trust route protection component.
@@ -34,6 +35,12 @@ export default function RoleGuard({ roles: allowedRoles, children }) {
     }
   }, [authChecked, isAuthenticated, user, allowedRoles, location.pathname]);
 
+  // אורח שנכנס לכתובת מוגנת עובר למסך הכניסה, וחוזר לאותה כתובת אחרי ההתחברות.
+  const needsLogin = authChecked && !isLoadingAuth && (!isAuthenticated || !user);
+  useEffect(() => {
+    if (needsLogin) base44.auth.redirectToLogin(window.location.href);
+  }, [needsLogin]);
+
   // Still loading auth state — show spinner
   if (!authChecked || isLoadingAuth) {
     return (
@@ -43,9 +50,13 @@ export default function RoleGuard({ roles: allowedRoles, children }) {
     );
   }
 
-  // Not authenticated — redirect to home (the AuthProvider will trigger login flow)
+  // Not authenticated — the effect above sends the visitor to the login screen
   if (!isAuthenticated || !user) {
-    return <Navigate to="/" replace />;
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-[#0B0F1A]">
+        <div className="w-8 h-8 border-4 border-white/10 border-t-elite-gold rounded-full animate-spin" />
+      </div>
+    );
   }
 
   // Authenticated but wrong role — show Access Denied (opaque, no data leak)
