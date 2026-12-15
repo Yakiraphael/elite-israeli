@@ -7,7 +7,6 @@ import { useTranslation } from '@/lib/i18n/LanguagesContext';
 import { useHomeStrings } from '@/lib/i18n/homeStrings';
 import DocumentUpload from '../components/registration/DocumentUpload';
 import SecurityBadge from '../components/SecurityBadge';
-import LanguageSwitcher from '../components/LanguageSwitcher';
 
 const LOGO_URL = 'https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png';
 
@@ -71,7 +70,6 @@ export default function ClubRegistration() {
             <Link to="/transfer-portal" className="flex items-center gap-2 text-[#D4AF37] hover:text-amber-300 transition-colors text-sm font-bold">
               <ArrowRight size={16} /> {t('registration.backToLogin')}
             </Link>
-            <LanguageSwitcher />
           </div>
           <img src={LOGO_URL} alt={s.nav.home} className="h-10" />
         </div>

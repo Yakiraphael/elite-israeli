@@ -7,12 +7,15 @@ import en from './dictionaries/en';
 const DICTIONARIES = { he, ar, en };
 const RTL_LANGS = ['he', 'ar'];
 const STORAGE_KEY = 'elite-lang';
+// Language choice is switched off for now: the app always shows in Hebrew.
+// Set to true to bring back the language switcher and saved choices.
+export const LANGUAGE_SWITCH_ENABLED = false;
 
 const LanguagesContext = createContext(null);
 
 export function LanguageProvider({ children }) {
   const [lang, setLangState] = useState(() =>
-    typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) || 'he'
+    LANGUAGE_SWITCH_ENABLED && typeof localStorage !== 'undefined' && localStorage.getItem(STORAGE_KEY) || 'he'
   );
 
   // Apply language + direction to the DOM
@@ -26,6 +29,7 @@ export function LanguageProvider({ children }) {
 
   // On mount: try to sync from user profile if logged in
   useEffect(() => {
+    if (!LANGUAGE_SWITCH_ENABLED) return;
     (async () => {
       try {
         const user = await base44.auth.me();
@@ -39,7 +43,7 @@ export function LanguageProvider({ children }) {
   }, []);
 
   const setLang = useCallback(async (newLang) => {
-    if (!DICTIONARIES[newLang]) return;
+    if (!LANGUAGE_SWITCH_ENABLED || !DICTIONARIES[newLang]) return;
     setLangState(newLang);
     try { localStorage.setItem(STORAGE_KEY, newLang); } catch { /* */ }
     // Persist to user profile for cross-device sync
