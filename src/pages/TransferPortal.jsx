@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight, ShieldCheck, Users, Star, Lock, Loader2, LogOut,
-  Building2, UserPlus, UserCog, Sparkles, Trophy, Dumbbell, X, Send, CheckCircle2,
+  Building2, UserPlus, UserCog, Sparkles, Trophy, Dumbbell, X, Send, CheckCircle2, Clock, RefreshCw, AlertCircle,
 } from 'lucide-react';
 import SecurityBadge from '../components/SecurityBadge';
 import MasterAccessPanel from '../components/MasterAccessPanel';
@@ -27,6 +27,8 @@ export default function TransferPortal() {
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState('welcome');
   const [savingRole, setSavingRole] = useState(false);
+  const [roleError, setRoleError] = useState('');
+  const [pendingRequest, setPendingRequest] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -44,7 +46,16 @@ export default function TransferPortal() {
               // לא מנתבים אוטומטית — קודם מציגים מסך אישור זהות, כדי למנוע בלבול בין חשבונות/מכשירים
               setView('confirm');
             } else {
-              setView('onboarding');
+              // משתמש בלי תפקיד: אם כבר שלח בקשת תפקיד, מציגים לו שהיא ממתינה לאישור.
+              const pending = await base44.entities.RoleChangeRequest
+                .filter({ user_id: u.id, status: 'ממתין' }, '-created_date', 1)
+                .catch(() => []);
+              if (pending[0]) {
+                setPendingRequest(pending[0]);
+                setView('pending');
+              } else {
+                setView('onboarding');
+              }
             }
           }
         }
@@ -73,21 +84,25 @@ export default function TransferPortal() {
     setView('welcome');
   };
 
+  // משתמש לא קובע לעצמו תפקיד: הבחירה נשלחת כבקשה, ומנהל מערכת מאשר אותה במסך הניהול.
   const handleSetRole = async (roleValue) => {
     setSavingRole(true);
+    setRoleError('');
     try {
-      await base44.auth.updateMe({ role: roleValue });
-      const u = await base44.auth.me();
-      setUser(u);
-      const roleInfo = ROLES.find(r => r.value === roleValue);
-      // שחקן/מועדון חייבים להשלים קודם את טופס הרישום המלא — לפני גישה לדשבורד. הורה עובר ישר לפורטל האפוטרופוס.
-      if (roleValue === 'player' || roleValue === 'parent' || roleValue === 'club_scout') {
-        navigate(roleInfo.redirect);
-      } else {
-        setView('dashboard');
-      }
+      const request = await base44.entities.RoleChangeRequest.create({
+        user_id: user.id,
+        user_name: user.full_name || '',
+        user_email: user.email,
+        current_role: user.role || 'user',
+        requested_role: roleValue,
+        reason: 'בחירת תפקיד בהרשמה',
+        status: 'ממתין',
+      });
+      setPendingRequest(request);
+      setView('pending');
     } catch (e) {
       console.error(e);
+      setRoleError('הבקשה לא נשלחה. נסה שוב בעוד רגע. אם זה חוזר, פנה לצוות עילית.');
     }
     setSavingRole(false);
   };
@@ -128,7 +143,8 @@ export default function TransferPortal() {
       <div className="relative z-10 max-w-3xl mx-auto px-6 py-12">
         {view === 'welcome' && <WelcomeScreen onLogin={handleLogin} onSignup={handleSignup} />}
         {view === 'confirm' && user && <ConfirmAccountScreen user={user} onContinue={handleConfirmContinue} onLogout={handleLogout} />}
-        {view === 'onboarding' && user && <OnboardingWizard user={user} onSelect={handleSetRole} saving={savingRole} navigate={navigate} />}
+        {view === 'onboarding' && user && <OnboardingWizard user={user} onSelect={handleSetRole} saving={savingRole} error={roleError} navigate={navigate} />}
+        {view === 'pending' && user && <PendingRoleScreen request={pendingRequest} navigate={navigate} onLogout={handleLogout} />}
         {view === 'dashboard' && user && <RoleDashboard user={user} onLogout={handleLogout} navigate={navigate} />}
         {view === 'master' && user && (
           <MasterAccessPanel user={user} navigate={navigate} onLogout={handleLogout}
@@ -217,7 +233,7 @@ function ConfirmAccountScreen({ user, onContinue, onLogout }) {
 }
 
 // ---- Onboarding: pick role ----
-function OnboardingWizard({ user, onSelect, saving }) {
+function OnboardingWizard({ user, onSelect, saving, error }) {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
       <div className="text-center mb-10">
@@ -226,10 +242,15 @@ function OnboardingWizard({ user, onSelect, saving }) {
         </div>
         <span className="text-[11px] tracking-[0.34em] font-bold uppercase text-brand">שלב אחד קטן</span>
         <h1 className="text-2xl font-black mt-3 text-ink">שלום{user?.full_name ? `, ${user.full_name}` : ''}!</h1>
-        <p className="text-sm mt-2 max-w-md mx-auto text-ink-muted">בחר את תפקידך במערכת — ניתן לשנות בהמשך</p>
+        <p className="text-sm mt-2 max-w-md mx-auto text-ink-muted">בחר את התפקיד שלך במערכת</p>
         <p className="text-xs mt-3 max-w-md mx-auto text-ink-faint">
-          לאחר בחירת התפקיד תועבר להשלמת טופס רישום מלא. הגישה לממשק הייעודי תיפתח רק לאחר אישור צוות המערכת.
+          הבחירה נשלחת לאישור צוות עילית. הגישה לממשק הייעודי נפתחת אחרי האישור, ועד אז אפשר כבר למלא את טופס הרישום.
         </p>
+        {error && (
+          <div role="alert" className="mt-4 max-w-md mx-auto flex items-start gap-2 text-right text-red-300 text-sm bg-red-500/10 border border-red-500/30 rounded-lg p-3">
+            <AlertCircle size={16} className="flex-shrink-0 mt-0.5" /><span>{error}</span>
+          </div>
+        )}
       </div>
 
       <div className="space-y-3 max-w-xl mx-auto">
@@ -249,6 +270,43 @@ function OnboardingWizard({ user, onSelect, saving }) {
             <ArrowRight size={16} className="text-ink-faint group-hover:text-brand transition-colors flex-shrink-0" />
           </button>
         ))}
+      </div>
+    </motion.div>
+  );
+}
+
+// ---- Role request waiting for approval ----
+function PendingRoleScreen({ request, navigate, onLogout }) {
+  const roleInfo = ROLES.find(r => r.value === request?.requested_role);
+  const next = request?.requested_role === 'player' || request?.requested_role === 'parent'
+    ? { label: request.requested_role === 'parent' ? 'רישום הילד שלי' : 'מילוי טופס רישום שחקן', to: '/register-player' }
+    : request?.requested_role === 'club_scout'
+      ? { label: 'רישום המועדון', to: '/club-registration' }
+      : null;
+  return (
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center">
+      <div className="w-16 h-16 rounded-2xl mx-auto mb-6 flex items-center justify-center bg-brand-soft border border-brand-line">
+        <Clock size={26} className="text-brand" />
+      </div>
+      <span className="text-[11px] tracking-[0.34em] font-bold uppercase text-brand">ממתין לאישור</span>
+      <h1 className="text-2xl font-black mt-3 text-ink">הבקשה שלך התקבלה</h1>
+      <p className="text-sm mt-2 max-w-md mx-auto text-ink-muted">
+        ביקשת את התפקיד <span className="font-bold text-brand">{roleInfo?.label || 'שבחרת'}</span>. צוות עילית יאשר את הבקשה, ואז ייפתח לך הממשק שלך.
+      </p>
+      <div className="max-w-sm mx-auto space-y-3 mt-8">
+        {next && (
+          <button onClick={() => navigate(next.to)}
+            className="w-full min-h-[48px] font-black text-base py-4 rounded-xl flex items-center justify-center gap-3 shadow-lg transition-all bg-elite-gold text-elite-navy hover:brightness-110">
+            <UserPlus size={18} /> {next.label}
+          </button>
+        )}
+        <button onClick={() => window.location.reload()}
+          className="w-full min-h-[44px] font-bold text-sm py-3 rounded-xl flex items-center justify-center gap-2 border transition-all text-ink border-hairline-strong hover:bg-panel">
+          <RefreshCw size={16} /> בדיקה אם אושר
+        </button>
+        <button onClick={onLogout} className="text-xs text-ink-faint hover:text-red-400 transition-colors inline-flex items-center gap-1">
+          <LogOut size={12} /> התנתקות
+        </button>
       </div>
     </motion.div>
   );
