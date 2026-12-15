@@ -278,3 +278,8 @@ button, nav, [role="navigation"], [role="button"], a {
     padding: 4px !important;
   }
 }
+/* Room for the platform's fixed badge on small screens */
+@media (max-width: 767px) {
+  html.has-b44-badge body { padding-bottom: 72px; }
+  html.has-b44-badge .mobile-bottom-nav { padding-bottom: calc(env(safe-area-inset-bottom) + 64px) !important; }
+}

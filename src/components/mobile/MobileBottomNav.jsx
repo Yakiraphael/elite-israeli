@@ -9,7 +9,7 @@ export default function MobileBottomNav({ tabs, activeTab, onTabChange }) {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 bg-panel border-t border-hairline md:hidden"
+      className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 bg-panel border-t border-hairline md:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <div className="flex overflow-x-auto" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>

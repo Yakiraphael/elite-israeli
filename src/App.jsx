@@ -9,6 +9,7 @@ import { LanguageProvider } from '@/lib/i18n/LanguagesContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import RoleGuard from '@/components/security/RoleGuard';
 import { ROLE_HOME } from '@/lib/roleHome';
+import useBadgeSpacing from '@/lib/useBadgeSpacing';
 
 // The public brand site (home, pricing, FAQ) lives separately at elite-cic.com.
 const SITE_URL = 'https://elite-cic.com';
@@ -105,6 +106,7 @@ function RoleHome() {
 }
 
 function App() {
+  useBadgeSpacing();
 
   return (
     <AuthProvider>
