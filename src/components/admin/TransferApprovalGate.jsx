@@ -34,8 +34,7 @@ export default function TransferApprovalGate({ proposal, onReadyChange }) {
 
   const finalizeApprove = useMutation({
     mutationFn: async () => {
-      // הפקת חבילת PDF מאוחדת והעלאתה לאחסון לזיהוי בפרופיל
-      let bundleUrl = proposal.submission_bundle_url || '';
+      // הפקת חבילת PDF מאוחדת והורדתה מקומית בלבד (ללא העלאה לאחסון ציבורי)
       try {
         await generateBundlePdf({
           action: proposal.transfer_category?.startsWith('השאל') ? 'loan' : 'transfer',
