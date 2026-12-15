@@ -8,7 +8,39 @@
     },
     "id_number": {
       "type": "string",
-      "title": "\u05de\u05e1\u05e4\u05e8 \u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea"
+      "title": "\u05de\u05e1\u05e4\u05e8 \u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "birth_date": {
       "type": "string",
@@ -17,11 +49,87 @@
     },
     "phone": {
       "type": "string",
-      "title": "\u05d8\u05dc\u05e4\u05d5\u05df"
+      "title": "\u05d8\u05dc\u05e4\u05d5\u05df",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "street_address": {
       "type": "string",
-      "title": "\u05db\u05ea\u05d5\u05d1\u05ea \u05de\u05d2\u05d5\u05e8\u05d9\u05dd \u05de\u05dc\u05d0\u05d4"
+      "title": "\u05db\u05ea\u05d5\u05d1\u05ea \u05de\u05d2\u05d5\u05e8\u05d9\u05dd \u05de\u05dc\u05d0\u05d4",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "city": {
       "type": "string",
@@ -359,41 +467,333 @@
     "parent_phone": {
       "type": "string",
       "title": "\u05d8\u05dc\u05e4\u05d5\u05df \u05d4\u05d5\u05e8\u05d4",
-      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05d4\u05d2\u05e0\u05d4 \u05de\u05e9\u05e4\u05d8\u05d9\u05ea \u05de\u05dc\u05d0\u05d4 \u05e2\u05dc \u05e7\u05d8\u05d9\u05e0\u05d9\u05dd"
+      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05d4\u05d2\u05e0\u05d4 \u05de\u05e9\u05e4\u05d8\u05d9\u05ea \u05de\u05dc\u05d0\u05d4 \u05e2\u05dc \u05e7\u05d8\u05d9\u05e0\u05d9\u05dd",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "parent_email": {
       "type": "string",
       "title": "\u05de\u05d9\u05d9\u05dc \u05d4\u05d5\u05e8\u05d4",
-      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05dc\u05e9\u05dc\u05d9\u05d7\u05ea \u05e2\u05d5\u05ea\u05e7\u05d9 \u05d7\u05d5\u05d6\u05d9\u05dd"
+      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05dc\u05e9\u05dc\u05d9\u05d7\u05ea \u05e2\u05d5\u05ea\u05e7\u05d9 \u05d7\u05d5\u05d6\u05d9\u05dd",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "guardian_name": {
       "type": "string",
       "title": "\u05e9\u05dd \u05de\u05dc\u05d0 \u05e9\u05dc \u05d4\u05d4\u05d5\u05e8\u05d4/\u05d0\u05e4\u05d5\u05d8\u05e8\u05d5\u05e4\u05d5\u05e1",
-      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd"
+      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "guardian_id": {
       "type": "string",
       "title": "\u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea \u05e9\u05dc \u05d4\u05d4\u05d5\u05e8\u05d4",
-      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05e8\u05d2\u05d5\u05dc\u05e6\u05d9\u05d9\u05ea \u05d4\u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea"
+      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05e8\u05d2\u05d5\u05dc\u05e6\u05d9\u05d9\u05ea \u05d4\u05d4\u05ea\u05d0\u05d7\u05d3\u05d5\u05ea",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "id_document_url": {
       "type": "string",
-      "title": "\u05e6\u05d9\u05dc\u05d5\u05dd \u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea"
+      "title": "\u05e6\u05d9\u05dc\u05d5\u05dd \u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "id_suffix_url": {
       "type": "string",
       "title": "\u05e1\u05e4\u05d7 \u05ea\u05e2\u05d5\u05d3\u05ea \u05d6\u05d4\u05d5\u05ea \u05e4\u05ea\u05d5\u05d7",
-      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05d4\u05d5\u05db\u05d7\u05ea \u05e9\u05d9\u05d5\u05da \u05d4\u05d5\u05e8\u05d4-\u05e7\u05d8\u05d9\u05df"
+      "description": "\u05d7\u05d5\u05d1\u05d4 \u05dc\u05e7\u05d8\u05d9\u05e0\u05d9\u05dd \u2014 \u05d4\u05d5\u05db\u05d7\u05ea \u05e9\u05d9\u05d5\u05da \u05d4\u05d5\u05e8\u05d4-\u05e7\u05d8\u05d9\u05df",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "medical_certificate_url": {
       "type": "string",
-      "title": "\u05d0\u05d9\u05e9\u05d5\u05e8 \u05d1\u05d3\u05d9\u05e7\u05d4 \u05e8\u05e4\u05d5\u05d0\u05d9\u05ea \u05d1\u05ea\u05d5\u05e7\u05e3"
+      "title": "\u05d0\u05d9\u05e9\u05d5\u05e8 \u05d1\u05d3\u05d9\u05e7\u05d4 \u05e8\u05e4\u05d5\u05d0\u05d9\u05ea \u05d1\u05ea\u05d5\u05e7\u05e3",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "medical_expiry_date": {
       "type": "string",
       "format": "date",
       "title": "\u05ea\u05d0\u05e8\u05d9\u05da \u05e4\u05e7\u05d9\u05e2\u05ea \u05ea\u05d5\u05e7\u05e3 \u05e8\u05e4\u05d5\u05d0\u05d9",
-      "description": "\u05d4\u05de\u05e2\u05e8\u05db\u05ea \u05ea\u05ea\u05e8\u05d9\u05e2 30 \u05d9\u05d5\u05dd \u05dc\u05e4\u05e0\u05d9 \u05e4\u05e7\u05d9\u05e2\u05d4"
+      "description": "\u05d4\u05de\u05e2\u05e8\u05db\u05ea \u05ea\u05ea\u05e8\u05d9\u05e2 30 \u05d9\u05d5\u05dd \u05dc\u05e4\u05e0\u05d9 \u05e4\u05e7\u05d9\u05e2\u05d4",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "bank_token": {
       "type": "string",
@@ -907,16 +1307,148 @@
     "active_injury": {
       "type": "boolean",
       "title": "\u05e4\u05e6\u05d9\u05e2\u05d4 \u05e4\u05e2\u05d9\u05dc\u05d4 \u05de\u05d3\u05d5\u05d5\u05d7\u05ea",
-      "default": false
+      "default": false,
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "active_injury_note": {
       "type": "string",
-      "title": "\u05ea\u05d9\u05d0\u05d5\u05e8 \u05d4\u05e4\u05e6\u05d9\u05e2\u05d4"
+      "title": "\u05ea\u05d9\u05d0\u05d5\u05e8 \u05d4\u05e4\u05e6\u05d9\u05e2\u05d4",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "active_injury_date": {
       "type": "string",
       "format": "date",
-      "title": "\u05ea\u05d0\u05e8\u05d9\u05da \u05d3\u05d9\u05d5\u05d5\u05d7 \u05d4\u05e4\u05e6\u05d9\u05e2\u05d4"
+      "title": "\u05ea\u05d0\u05e8\u05d9\u05da \u05d3\u05d9\u05d5\u05d5\u05d7 \u05d4\u05e4\u05e6\u05d9\u05e2\u05d4",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "coach"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "consecutive_absences": {
       "type": "number",
@@ -1144,17 +1676,113 @@
           "type": "string",
           "title": "\u05e4\u05e6\u05d9\u05e2\u05d5\u05ea \u05e2\u05d1\u05e8"
         }
+      },
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     "health_declaration_completed": {
       "type": "boolean",
       "title": "\u05d4\u05e6\u05d4\u05e8\u05ea \u05d1\u05e8\u05d9\u05d0\u05d5\u05ea \u05d4\u05d5\u05e9\u05dc\u05de\u05d4",
-      "default": false
+      "default": false,
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "insurance_ack": {
       "type": "boolean",
       "title": "\u05d0\u05d9\u05e9\u05d5\u05e8 \u05e7\u05e8\u05d9\u05d0\u05ea \u05e4\u05d5\u05dc\u05d9\u05e1\u05ea \u05d1\u05d9\u05d8\u05d5\u05d7 \u05d4\u05de\u05d5\u05e2\u05d3\u05d5\u05df",
-      "default": false
+      "default": false,
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "equipment_size": {
       "type": "object",
@@ -1255,6 +1883,38 @@
           "type": "boolean",
           "title": "\u05e2\u05d3\u05db\u05d5\u05df \u05e1\u05d8\u05d8\u05d5\u05e1 \u05d7\u05d5\u05d6\u05d4",
           "default": true
+        }
+      },
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.parent_email": "{{user.email}}"
+            },
+            {
+              "data.manager_email": "{{user.email}}"
+            },
+            {
+              "$and": [
+                {
+                  "user_condition": {
+                    "role": "director"
+                  }
+                },
+                {
+                  "data.club_id": "{{user.data.club_id}}"
+                }
+              ]
+            }
+          ]
         }
       }
     }
