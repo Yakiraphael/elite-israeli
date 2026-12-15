@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Loader2, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Loader2, Users, UserPlus } from 'lucide-react';
 import ChildOverviewCard from '../components/guardian/ChildOverviewCard';
 import BackButton from '../components/BackButton';
 
@@ -82,12 +83,20 @@ export default function GuardianPortal() {
             <Users size={26} className="text-white/20 mx-auto mb-3" />
             <p className="text-white/40 text-sm">לא נמצאו שחקנים המשויכים לכתובת המייל שלך.</p>
             <p className="text-white/25 text-xs mt-1">ודא שכתובת המייל שלך תואמת לפרטי ההורה שהוזנו בטופס הרישום של השחקן.</p>
+            <Link to="/register-player" className="mt-5 inline-flex items-center gap-2 bg-elite-gold text-[#0D1B2A] font-black text-sm px-5 py-2.5 rounded-lg hover:brightness-110">
+              <UserPlus size={16} /> רישום הילד שלי
+            </Link>
           </div>
         ) : (
           <div className="space-y-4">
             {children.map((child, i) => (
               <ChildOverviewCard key={child.id} player={child} pendingOffers={allOffers[i] || []} guardianUser={user} />
             ))}
+            <div className="text-center pt-2">
+              <Link to="/register-player" className="inline-flex items-center gap-2 text-elite-gold text-xs font-bold hover:text-amber-300">
+                <UserPlus size={14} /> רישום ילד נוסף
+              </Link>
+            </div>
           </div>
         )}
       </div>
