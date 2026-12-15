@@ -33,7 +33,12 @@ export default function ScoutPlayerProfileModal({ player, onClose, onOffer }) {
   });
 
   const update = useMutation({
-    mutationFn: (data) => base44.entities.PlayerRegistration.update(player.id, data),
+    // שמירה דרך השרת: סקאוט רשאי לעדכן רק את שדות הסקאוטינג, ורק לשחקני המועדון שלו
+    mutationFn: async (data) => {
+      const res = await base44.functions.invoke('save-scout-notes', { player_id: player.id, ...data });
+      if (res?.data?.error) throw new Error(res.data.error);
+      return res?.data;
+    },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ['scouting-players'] }),
   });
 
