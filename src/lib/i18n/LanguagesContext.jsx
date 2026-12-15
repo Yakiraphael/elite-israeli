@@ -1,10 +1,9 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { base44 } from '@/api/base44Client';
 import he from './dictionaries/he';
-import ar from './dictionaries/ar';
-import en from './dictionaries/en';
 
-const DICTIONARIES = { he, ar, en };
+// The system is Hebrew only. The Arabic and English dictionaries were removed (they remain in the code history).
+const DICTIONARIES = { he };
 const RTL_LANGS = ['he', 'ar'];
 const STORAGE_KEY = 'elite-lang';
 // Language choice is switched off for now: the app always shows in Hebrew.

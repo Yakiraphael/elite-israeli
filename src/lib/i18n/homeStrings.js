@@ -1,9 +1,7 @@
 import { useTranslation } from './LanguagesContext';
 import he from './dictionaries/home_he';
-import ar from './dictionaries/home_ar';
-import en from './dictionaries/home_en';
 
-const DICTS = { he, ar, en };
+const DICTS = { he };
 
 // וו ייעודי למחרוזות דף הבית — מחזיר אובייקט מובנה לפי סקציות רכיבים.
 // שימוש: const { hero, mission } = useHomeStrings();
