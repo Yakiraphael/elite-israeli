@@ -86,9 +86,9 @@ export default function ClubReviewModal({ club, user, onClose }) {
   });
 
   const docs = [
-    { label: 'תעודת רישום (רשם חברות/עמותות)', url: club.incorporation_certificate_url },
-    { label: 'תעודת חברות בהתאחדות לכדורגל', url: club.ifa_membership_certificate_url },
-    { label: 'פוליסת ביטוח חבות מעביד / צד ג', url: club.insurance_certificate_url },
+    { label: 'תעודת רישום (רשם חברות/עמותות)', url: club.incorporation_certificate_url, field: 'incorporation_certificate_url' },
+    { label: 'תעודת חברות בהתאחדות לכדורגל', url: club.ifa_membership_certificate_url, field: 'ifa_membership_certificate_url' },
+    { label: 'פוליסת ביטוח חבות מעביד / צד ג', url: club.insurance_certificate_url, field: 'insurance_certificate_url' },
   ];
   const protocols = Array.isArray(club.protocol_documents) ? club.protocol_documents : [];
 
@@ -112,9 +112,9 @@ export default function ClubReviewModal({ club, user, onClose }) {
                 <div key={d.label} className="flex items-center justify-between bg-panel border border-hairline rounded-md px-3 py-2">
                   <span className="text-ink-muted text-xs">{d.label}</span>
                   {d.url ? (
-                    <a href={d.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-brand text-[11px] font-bold hover:text-amber-300">
+                    <PrivateFileLink entity="Club" recordId={club.id} field={d.field} className="flex items-center gap-1 text-brand text-[11px] font-bold hover:text-amber-300">
                       צפה <ExternalLink size={11} />
-                    </a>
+                    </PrivateFileLink>
                   ) : (
                     <span className="text-red-400 text-[10px] font-bold">חסר</span>
                   )}
