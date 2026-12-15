@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { X, ExternalLink, User, Phone, Mail, FileText, Shield, HeartPulse, Calendar, Ruler, Weight, Award, CreditCard } from 'lucide-react';
 import PrivateFileLink from '@/components/shared/PrivateFileLink';
 

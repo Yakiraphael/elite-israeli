@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
 import {
   ChevronDown, ChevronLeft, Clock, CheckCircle2, XCircle, Pencil, Plus,
-  History, UserCircle, Lock, MessageSquare, CheckCheck, Save,
+  History, UserCircle, Lock,
 } from 'lucide-react';
 import ClauseProposeInline from './ClauseProposeInline';
 import { formatClauseValue } from '@/lib/contractClauses';

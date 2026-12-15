@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
 import {
-  ExternalLink, FileText, Baby, User, ShieldCheck, ArrowLeft, Scale, Briefcase,
+  ExternalLink, FileText, Baby, ShieldCheck, ArrowLeft, Scale, Briefcase,
   Repeat, FileSignature, Building2, Activity, Stethoscope, Users, Gavel,
-  FolderTree, ChevronDown, ChevronUp, Loader2, CheckCircle2, AlertTriangle, Sparkles
+  FolderTree, ChevronDown, ChevronUp, Loader2, Sparkles
 } from 'lucide-react';
 import { getAllForms } from '@/lib/ifaOfficialForms';
 

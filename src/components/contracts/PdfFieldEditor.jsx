@@ -7,7 +7,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import * as pdfjsLib from 'pdfjs-dist';
-import { Loader2, X, Plus, Trash2, Save, Eraser, Type, Move } from 'lucide-react';
+import { Loader2, X, Plus, Save, Eraser, Type } from 'lucide-react';
 
 // ה-worker חייב להיות מאותה גרסה בדיוק כמו ה-API המותקן, אחרת עלולים להיווצר
 // פגמי רינדור (תווים מרוחקים, גליפים שגויים, עברית מרווחת). לכן נורה על גרסה דינמית.

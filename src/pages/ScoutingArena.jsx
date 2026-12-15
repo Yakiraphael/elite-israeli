@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import RoleToolbar from '../components/RoleToolbar';
 import Footer from '../components/Footer';
 import SocialFloat from '../components/SocialFloat';
@@ -10,8 +10,7 @@ import SquadManagementPanel from '../components/squad/SquadManagementPanel';
 import DetailedOfferModal from '../components/scouting/DetailedOfferModal';
 import ScoutPlayerProfileModal from '../components/scouting/ScoutPlayerProfileModal';
 import {
-  Search, Filter, Star, MapPin, Baby, Building2, ChevronRight, Lock,
-  Heart, X, Send, BarChart3, Globe, Loader2, CheckCircle2, Zap, Shield, Users, ExternalLink
+  Search, Star, Baby, X, Send, BarChart3, Loader2, Zap, Users, ExternalLink
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 

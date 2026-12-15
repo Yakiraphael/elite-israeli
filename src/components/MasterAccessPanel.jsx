@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
-import { Crown, Briefcase, Search, Shield, Settings, User, LogOut, ArrowRight, Loader2, KeyRound, Users, GitMerge, CalendarDays, Flag, Building2, LayoutDashboard, Trophy } from 'lucide-react';
+import { Crown, Search, Shield, Settings, User, LogOut, ArrowRight, Loader2, KeyRound, Users, GitMerge, CalendarDays, Flag, Building2, LayoutDashboard, Trophy } from 'lucide-react';
 
 const NAVY = '#0D1B2A';
 const NAVY_LIGHT = '#1B263B';

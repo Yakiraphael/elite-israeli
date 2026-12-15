@@ -4,8 +4,8 @@ import { base44 } from '@/api/base44Client';
 import { Loader2, FileText, Download, PenLine, ShieldCheck, CheckCircle2, Circle, FileSignature } from 'lucide-react';
 import { generateFormPdf, generateBundleZip } from '@/lib/generateIfoFormPdf';
 import {
-  buildSubmissionBundle, IFA_FORM_CATALOG,
-  deriveActionFromCategory, deriveTransferSubType, loanCategoryToAgeGroup,
+  buildSubmissionBundle,
+  deriveActionFromCategory, deriveTransferSubType,
 } from '@/lib/ifaFormRegistry';
 import IFAFormSignModal from './IFAFormSignModal';
 

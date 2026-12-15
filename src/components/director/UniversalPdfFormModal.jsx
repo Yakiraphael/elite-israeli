@@ -14,7 +14,7 @@ import { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  X, Loader2, Upload, FileCheck2, Download, PenTool, FileText,
+  X, Loader2, Upload, Download, PenTool, FileText,
   CheckCircle2, AlertCircle, Info,
 } from 'lucide-react';
 import { getOfficialForm } from '@/lib/ifaOfficialForms';

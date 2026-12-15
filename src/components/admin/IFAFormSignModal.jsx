@@ -6,9 +6,7 @@ import {
   X, FileSignature, ShieldCheck, Loader2, CheckCircle2, AlertCircle,
   PenLine, Lock, UserCheck, Sparkles, FileText
 } from 'lucide-react';
-import {
-  IFA_FORM_CATALOG, getFormFieldSchema, resolveFieldValue,
-  deriveActionFromCategory, deriveTransferSubType, loanCategoryToAgeGroup,
+import { resolveFieldValue,
 } from '@/lib/ifaFormRegistry';
 import { generateFormPdf } from '@/lib/generateIfoFormPdf';
 import { resolveFormOrDeclaration } from '@/lib/formFallbackResolver';

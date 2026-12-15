@@ -3,8 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import RoleToolbar from '../components/RoleToolbar';
 import {
-  Trophy, Plus, X, Loader2, CalendarDays, GitMerge, Shield, ListChecks,
-  CheckCircle2, AlertTriangle, RotateCcw, Save, ChevronLeft, Settings2, Flag,
+  Trophy, Plus, X, Loader2, CalendarDays, GitMerge, ListChecks,
+  CheckCircle2, Save, Settings2, Flag,
 } from 'lucide-react';
 import MobileSelect from '@/components/mobile/MobileSelect';
 

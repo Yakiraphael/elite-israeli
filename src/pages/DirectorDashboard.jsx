@@ -2,9 +2,9 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import {
-  Shield, Users, AlertTriangle, CheckCircle2, TrendingUp, Search,
+  Shield, Users, CheckCircle2, Search,
   FileText, ClipboardList, BarChart3, X, ChevronRight, Loader2,
-  Lock, Star, Activity, Calendar, ArrowRight, Filter, Wallet, Crown, Send, UserPlus, Package, CalendarDays, Trophy
+  Lock, Activity, ArrowRight, Wallet, Crown, Send, UserPlus, Package, CalendarDays, Trophy
 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import RoleToolbar from '../components/RoleToolbar';

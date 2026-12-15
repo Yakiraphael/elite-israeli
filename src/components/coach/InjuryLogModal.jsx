@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { X, HeartPulse, Loader2 } from 'lucide-react';
+import { HeartPulse, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 export default function InjuryLogModal({ player, onClose, onSaved }) {

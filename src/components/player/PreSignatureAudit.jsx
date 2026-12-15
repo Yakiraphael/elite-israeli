@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import {
-  ShieldCheck, AlertTriangle, Lock, Unlock, Loader2, CheckCircle2, UserCheck,
+  ShieldCheck, AlertTriangle, Lock, Unlock, Loader2, CheckCircle2,
 } from 'lucide-react';
 
 // שער אישור חתימה (Pre-Signature Gatekeeper) — מערכת בקרת תאימות אוטומטית

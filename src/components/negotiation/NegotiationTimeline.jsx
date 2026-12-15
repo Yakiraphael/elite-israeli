@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Loader2, History, UserCircle, ArrowDownCircle, ArrowUpCircle, CheckCircle2, XCircle, FileText } from 'lucide-react';
+import { Loader2, History, UserCircle, ArrowUpCircle, CheckCircle2, XCircle, FileText } from 'lucide-react';
 import { buildNegotiationTimeline } from '@/lib/negotiationAudit';
 
 // ציר זמן (Audit Trail) שקוף לחלוטין — מתעד כל פעולה במשא ומתן עם חיווי "Logged By".

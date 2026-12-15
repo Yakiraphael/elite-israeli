@@ -4,7 +4,7 @@ import { base44 } from '@/api/base44Client';
 import RoleToolbar from '@/components/RoleToolbar';
 import { useTranslation } from '@/lib/i18n/LanguagesContext';
 import { getEvaluationStrings } from '@/lib/i18n/evaluationStrings';
-import { computeAggregatedEvaluation, EVALUATION_CATEGORIES } from '@/lib/evaluationEngine';
+import { computeAggregatedEvaluation } from '@/lib/evaluationEngine';
 import UnifiedReportForm from './UnifiedReportForm';
 import FootballBalls from '@/components/player/FootballBalls';
 import TierBadge from '@/components/player/TierBadge';

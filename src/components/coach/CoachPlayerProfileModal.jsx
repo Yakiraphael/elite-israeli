@@ -3,7 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { X, MessageCircle, AlertTriangle, Pencil, Check, Loader2, HeartPulse, ShieldCheck, Gavel, ClipboardList, ExternalLink } from 'lucide-react';
+import { X, MessageCircle, AlertTriangle, Pencil, Check, HeartPulse, ShieldCheck, Gavel, ClipboardList, ExternalLink } from 'lucide-react';
 import CaseNotesPanel from '../player/CaseNotesPanel';
 import GuardianContactCard from '../player/GuardianContactCard';
 import InjuryLogModal from './InjuryLogModal';

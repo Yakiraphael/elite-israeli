@@ -1,15 +1,10 @@
 import { useState, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  User, MapPin, Trophy, Calendar, ChevronRight, CheckCircle2, ArrowRight, Star,
-  Target, TrendingUp, Shield, Zap, Activity, Baby, Globe, FileText, Download,
-  Video, Link as LinkIcon, AlertTriangle, Vault, Briefcase, RefreshCw, BarChart3 } from
+  User, MapPin, Trophy, CheckCircle2, Star, Shield, Globe, Download, AlertTriangle, Briefcase } from
 'lucide-react';
-import { Link } from 'react-router-dom';
 import PrivateFileLink from '@/components/shared/PrivateFileLink';
-import EliteIdCard from '../EliteIdCard';
 import MentalJourneyChart from './MentalJourneyChart';
 import TransferTrackerPanel from './TransferTrackerPanel';
 import RequestHub from './RequestHub';
@@ -20,7 +15,6 @@ import ExternalSourcesPanel from './ExternalSourcesPanel';
 import PlayerOffersPanel from './PlayerOffersPanel';
 import CertificatesPanel from './CertificatesPanel';
 import VideoHighlightsGallery from './VideoHighlightsGallery';
-import DynamicPlayerCard from './DynamicPlayerCard';
 import UltimatePlayerCard from './UltimatePlayerCard';
 import PersonalInfoPanel from './PersonalInfoPanel';
 import CVComparisonPanel from './CVComparisonPanel';
@@ -32,7 +26,6 @@ import PlayerNotificationSettingsModal from './PlayerNotificationSettingsModal';
 import { Lock, Settings } from 'lucide-react';
 import PlayerEvaluationSummary from './PlayerEvaluationSummary';
 import FootballBalls from './FootballBalls';
-import TierBadge from './TierBadge';
 
 const LOGO_URL = 'https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png';
 

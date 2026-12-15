@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Loader2, ClipboardList, Plus, Calendar, ChevronLeft } from 'lucide-react';
+import { Loader2, ClipboardList, Plus, Calendar } from 'lucide-react';
 import FieldReportsSummaries from './FieldReportsSummaries';
 import TeamReportForm from './TeamReportForm';
 import SessionDrillModal from './SessionDrillModal';

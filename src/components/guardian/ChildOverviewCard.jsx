@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { User, MapPin, FileText, Download, ShieldCheck, PenLine, CheckCircle2, Loader2, Settings, FileSignature, Eye, ShieldX } from 'lucide-react';
+import { User, MapPin, FileText, Download, ShieldCheck, PenLine, Loader2, Settings, FileSignature, Eye, ShieldX } from 'lucide-react';
 import GuardianNotificationSettingsModal from './GuardianNotificationSettingsModal';
 import GuardianComplianceGate from './GuardianComplianceGate';
 import GuardianConsentPanel from './GuardianConsentPanel';
@@ -9,7 +9,6 @@ import GuardianCloseCardModal from './GuardianCloseCardModal';
 import GuardianPlayerProfileModal from './GuardianPlayerProfileModal';
 import { generateFormPdf } from '@/lib/generateIfoFormPdf';
 import IFAFormSignModal from '@/components/admin/IFAFormSignModal';
-import NegotiationHub from '@/components/negotiation/NegotiationHub';
 import ContractClausesView from '@/components/negotiation/ContractClausesView';
 import { consentSnapshot } from '@/lib/regulationVersion';
 import { logSecurityEvent } from '@/lib/securityAudit';

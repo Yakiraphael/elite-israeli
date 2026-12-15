@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Wallet, TrendingUp, AlertTriangle, Plus, Send, ExternalLink, Loader2 } from 'lucide-react';
+import { Wallet, TrendingUp, AlertTriangle, Loader2 } from 'lucide-react';
 import PaymentPlansPanel from './PaymentPlansPanel';
 import DebtTable from './DebtTable';
 import ExpensesPanel from './ExpensesPanel';

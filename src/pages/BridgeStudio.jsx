@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import {
-  GitMerge, Loader2, Shield, Activity, CheckCircle2, XCircle,
+  GitMerge, Loader2, Shield, CheckCircle2, XCircle,
   Search, FileCheck2, TrendingUp, ArrowRight,
 } from 'lucide-react';
 import RoleToolbar from '../components/RoleToolbar';

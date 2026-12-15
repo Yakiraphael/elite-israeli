@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Plus, ChevronRight, X, CheckCircle2, Clock, Eye, AlertCircle,
-  Upload, Loader2, FileText, Calendar
+  Plus, ChevronRight, X, CheckCircle2, Clock, Eye, Loader2, FileText
 } from 'lucide-react';
 
 const CATEGORIES = [

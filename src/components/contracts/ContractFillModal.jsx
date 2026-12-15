@@ -5,7 +5,7 @@
 import { useState, useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { X, ExternalLink, CheckCircle2, Loader2, AlertTriangle, FileText, ChevronDown, ChevronUp, Eye, EyeOff, Sparkles, Wand2, Download, PenTool } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Loader2, AlertTriangle, FileText, ChevronDown, ChevronUp, Eye, EyeOff, Sparkles, Wand2, PenTool } from 'lucide-react';
 import { getOfficialForm } from '@/lib/ifaOfficialForms';
 import { mapFormData, getMappingSummary } from '@/lib/ifaFormMapper';
 import { pdfWithAnnotations } from '@/lib/signOriginalIfoPdf';

@@ -3,8 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  CheckCircle2, Clock, Truck, FileText, AlertCircle, ArrowRight,
-  Building2, Calendar, DollarSign, Globe, ShieldCheck, Loader2, PlusCircle
+  CheckCircle2, Clock, Truck, FileText, AlertCircle, Calendar, DollarSign, Globe, ShieldCheck, Loader2, PlusCircle
 } from 'lucide-react';
 import { TRANSFER_CATEGORIES, WORKFLOW_STAGES } from '@/lib/transferDocumentRequirements';
 import TransferDocumentsChecklist from '../transfer/TransferDocumentsChecklist';

@@ -5,7 +5,7 @@ import { resolveOrgContext } from '@/lib/orgProfileContext';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  X, Loader2, Save, Eye, Activity, MapPin, User, ExternalLink,
+  X, Loader2, Save, Eye, MapPin, User, ExternalLink,
 } from 'lucide-react';
 
 // כרטיס שחקן מנקודת מבט הסקאוט/מנהל מקצועי — חיפוש פוטנציאל, ערך, יכולות על המגרש וכימיה מנטלית.

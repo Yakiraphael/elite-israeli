@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import {
-  ShieldCheck, Lock, Database, HardDrive, Loader2, CheckCircle2, AlertTriangle,
-  Clock, Trash2, FileX, Save, Calendar,
+  ShieldCheck, Lock, Loader2, CheckCircle2, AlertTriangle,
+  Clock, Trash2, Save,
 } from 'lucide-react';
 
 // פאנל ניהול אבטחת מידע: תצוגת מצב הצפנה במנוחה + הגדרות מדיניות מחיקה אוטומטית

@@ -4,9 +4,7 @@ import { base44 } from '@/api/base44Client';
 import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Building2, Plus, Trash2, Edit2, CheckCircle2, X, Loader2, ShieldCheck,
-  Mail, Phone, MapPin, Award, FileText, Upload, ExternalLink, AlertTriangle,
-  FileSignature, FolderOpen, XCircle
+  Building2, CheckCircle2, Loader2, ShieldCheck, FileText, Upload, ExternalLink, AlertTriangle, FolderOpen, XCircle
 } from 'lucide-react';
 
 const TIERS = [

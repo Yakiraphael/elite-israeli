@@ -2,8 +2,7 @@ import { useState, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import {
-  CalendarDays, Plus, Upload, Download, Loader2, Shield, Eye, MapPin,
-  Clock, Users, Search, Gavel, CheckCircle2, XCircle,
+  CalendarDays, Plus, Upload, Download, Loader2, Shield, Eye, MapPin, Users, Search, Gavel,
 } from 'lucide-react';
 import RoleToolbar from '../components/RoleToolbar';
 import FixtureFormModal from '../components/schedule/FixtureFormModal';

@@ -6,8 +6,6 @@ import { useNavigate, useParams } from 'react-router-dom';
 import RoleToolbar from '../components/RoleToolbar';
 import { useTranslation } from '@/lib/i18n/LanguagesContext';
 import NotificationBell from '../components/NotificationBell';
-import CaseNotesPanel from '../components/player/CaseNotesPanel';
-import CoachTransferApprovals from '../components/coach/CoachTransferApprovals';
 import CoachPlayerProfileModal from '../components/coach/CoachPlayerProfileModal';
 import InvitePlayerPanel from '../components/InvitePlayerPanel';
 import SubmissionProgressBar from '../components/registration/SubmissionProgressBar';
@@ -15,7 +13,6 @@ import SquadCallupPanel from '../components/coach/SquadCallupPanel';
 import CoachTeamSchedule from '../components/coach/CoachTeamSchedule';
 import LeagueStandingsCard from '../components/coach/LeagueStandingsCard';
 import InjuryLogModal from '../components/coach/InjuryLogModal';
-import CoachRosterContractsView from '../components/coach/CoachRosterContractsView';
 import CoachContractsApprovalsTab from '../components/coach/CoachContractsApprovalsTab';
 import CoachAlertsStream from '../components/coach/CoachAlertsStream';
 import CoachTrainingReportPanel from '../components/coach/CoachTrainingReportPanel';
@@ -28,10 +25,10 @@ import PullToRefresh from '@/components/mobile/PullToRefresh';
 import MobileBottomNav from '@/components/mobile/MobileBottomNav';
 import { useTabScrollMemory } from '@/hooks/useTabScrollMemory';
 import {
-  Users, ClipboardList, AlertTriangle, CheckCircle2, Clock, X,
-  Search, Calendar, Activity, Shield, FileText, Loader2,
-  ChevronRight, ChevronDown, AlertCircle, TrendingUp, Lock, Briefcase, UserPlus, ListChecks,
-  MessageCircle, HeartPulse, Stethoscope, CalendarDays, Trophy
+  Users, ClipboardList, AlertTriangle, CheckCircle2,
+  Search, Calendar, Shield, FileText, Loader2,
+  ChevronRight, ChevronDown, Briefcase, UserPlus, ListChecks,
+  MessageCircle, HeartPulse, CalendarDays, Trophy
 } from 'lucide-react';
 
 const LOGO_URL = 'https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png';

@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Loader2, FileText, Baby, User, ShieldCheck, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { Loader2, FileText, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
 import RoleToolbar from '@/components/RoleToolbar';
 import CoachRosterContractsView from '@/components/coach/CoachRosterContractsView';
 import CoachPlayerProfileModal from '@/components/coach/CoachPlayerProfileModal';

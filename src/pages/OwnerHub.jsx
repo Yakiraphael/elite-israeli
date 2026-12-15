@@ -4,8 +4,7 @@ import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import {
   Crown, GitMerge, CalendarDays, Shield, Settings, Search, Users,
-  ArrowRight, Loader2, KeyRound, Flag, LayoutDashboard, MapPin,
-  TrendingUp, AlertTriangle, CheckCircle2, Building2, Trophy,
+  ArrowRight, Loader2, KeyRound, Flag, LayoutDashboard, MapPin, AlertTriangle, CheckCircle2, Building2, Trophy,
 } from 'lucide-react';
 import RoleToolbar from '../components/RoleToolbar';
 import { useTranslation } from '@/lib/i18n/LanguagesContext';
