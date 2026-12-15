@@ -1,5 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
+// One way to read a staff member's club: top level or under data.
+const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null;
+
+
 // Server-side RBAC gateway: never trust the client to filter data by role.
 // admin -> full club data. coach -> only teams they're assigned to (+ those players).
 // player -> only their own Player record. parent -> only linked players' records.
@@ -8,9 +12,9 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
-    if (!user.club_id) return Response.json({ error: 'No club assigned to this user' }, { status: 403 });
+    if (!clubOf(user)) return Response.json({ error: 'No club assigned to this user' }, { status: 403 });
 
-    const clubId = user.club_id;
+    const clubId = clubOf(user);
     const club = await base44.asServiceRole.entities.Club.get(clubId);
     if (!club) return Response.json({ error: 'Club not found' }, { status: 404 });
 

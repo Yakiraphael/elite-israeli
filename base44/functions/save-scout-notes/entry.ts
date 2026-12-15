@@ -1,5 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
+// One way to read a staff member's club: top level or under data.
+const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null;
+
+
 // ============================================================
 // save-scout-notes — lets a club scout (and staff) save the three scouting
 // fields on a player registration, and nothing else.
@@ -30,7 +34,7 @@ export default async function (req: Request): Promise<Response> {
     // Caller-scoped read: fails or returns nothing if RLS hides the record.
     const record = await base44.entities.PlayerRegistration.get(playerId).catch(() => null);
     if (!record) return Response.json({ error: 'השחקן לא נמצא או שאין הרשאה' }, { status: 404 });
-    if (user.role !== 'admin' && (!user.club_id || record.club_id !== user.club_id)) {
+    if (user.role !== 'admin' && (!clubOf(user) || record.club_id !== clubOf(user))) {
       return Response.json({ error: 'Forbidden' }, { status: 403 });
     }
 

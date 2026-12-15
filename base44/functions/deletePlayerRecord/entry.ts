@@ -1,5 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
+// One way to read a staff member's club: top level or under data.
+const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null;
+
+
 // Right to be Forgotten: hard delete of a player's record (admin-only).
 // Logs the deletion and alerts the club + IEFA admin.
 Deno.serve(async (req) => {
@@ -22,7 +26,7 @@ Deno.serve(async (req) => {
     }
     if (!player) return Response.json({ error: 'Player not found' }, { status: 404 });
 
-    if (user.role !== 'admin' || user.club_id !== player.club_id) {
+    if (user.role !== 'admin' || clubOf(user) !== player.club_id) {
       await base44.asServiceRole.entities.AuditLog.create({
         actor_id: user.id, actor_name: user.full_name, actor_role: user.role,
         action: 'unauthorized_attempt', player_id, club_id: player.club_id,

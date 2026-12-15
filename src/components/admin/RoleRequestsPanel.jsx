@@ -29,7 +29,7 @@ export default function RoleRequestsPanel() {
 
   const { data: clubs = [] } = useQuery({
     queryKey: ['role-requests-clubs'],
-    queryFn: () => base44.entities.Club.list('name', 200),
+    queryFn: () => base44.entities.Club.list('club_name', 200),
   });
 
   const pending = requests.filter((r) => r.status === 'ממתין');
@@ -96,7 +96,7 @@ export default function RoleRequestsPanel() {
                     className="mt-2 w-full md:w-64 min-h-[40px] rounded-lg bg-surface border border-hairline text-ink text-sm px-2"
                   >
                     <option value="">בחר מועדון…</option>
-                    {clubs.map((c) => <option key={c.id} value={c.id}>{c.name || c.id}</option>)}
+                    {clubs.map((c) => <option key={c.id} value={c.id}>{c.club_name || c.id}</option>)}
                   </select>
                 )}
               </div>

@@ -1,5 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
+// One way to read a staff member's club: top level or under data.
+const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null;
+
+
 // ============================================================
 // assign-club-scope — stamps club_id on club-scoped records on the server.
 //
@@ -29,7 +33,7 @@ export default async function (req: Request): Promise<Response> {
 
     const action = body.action === 'stamp' ? 'stamp' : 'create';
     const isAdmin = user.role === 'admin';
-    const myClub = user.data?.club_id || null;
+    const myClub = clubOf(user);
 
     // ---- resolve the owning club from the team, then the player ----
     let clubId: string | null = null;

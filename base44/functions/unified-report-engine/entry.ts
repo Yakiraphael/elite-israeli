@@ -1,5 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import {
+
+// One way to read a staff member's club: top level or under data.
+const clubOf = (u: any): string | null => u?.club_id || u?.data?.club_id || null;
+
   computeAggregatedEvaluation,
   scoreToTier,
   scoreToBalls,
@@ -61,7 +65,7 @@ export default async function(req: Request): Promise<Response> {
       const report = await base44.entities.UnifiedReport.create({
         player_id: r.player_id,
         player_name: r.player_name || '',
-        club_id: r.club_id || user.data?.club_id || '',
+        club_id: r.club_id || clubOf(user) || '',
         club_name: r.club_name || '',
         age_group: r.age_group || 'U18',
         team_id: r.team_id || '',
@@ -123,7 +127,7 @@ export default async function(req: Request): Promise<Response> {
           actor_role: user.role,
           action: 'status_change',
           player_id: r.player_id,
-          club_id: r.club_id || user.data?.club_id || '',
+          club_id: r.club_id || clubOf(user) || '',
           details: `דוח מאוחד נשמר — רמה ${aggregated.tier}, ${aggregated.effectiveCount} דוחות פעילים`,
         });
       } catch { /* תיעוד בלבד */ }
