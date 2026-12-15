@@ -1,6 +1,5 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 import { Download } from 'lucide-react';
-import jsPDF from 'jspdf';
 
 const POSITIONS = ['שוער', 'בלם', 'מגן צד', 'קשר מגן', 'קשר', 'קשר התקפי', 'חלוץ צד', 'חלוץ'];
 const PIE_COLORS = ['#10b981', '#f59e0b', '#ef4444'];
@@ -29,7 +28,8 @@ export default function ReportCenter({ players }) {
     return { team, rate: teamPlayers.length ? Math.round((complete / teamPlayers.length) * 100) : 0 };
   });
 
-  const exportPdf = () => {
+  const exportPdf = async () => {
+    const { default: jsPDF } = await import('jspdf');
     const doc = new jsPDF();
     doc.setFontSize(16);
     doc.text('IEFA - Report Center', 14, 15);
