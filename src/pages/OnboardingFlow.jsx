@@ -21,7 +21,7 @@ const USER_TYPES = [
     subtitle: 'כרטיס Elite ID, פרופיל, מעקב קריירה',
     color: 'from-blue-500/20 to-blue-600/10',
     border: 'border-blue-500/30',
-    redirect: '/player-profile',
+    redirect: '/register-player',
   },
   {
     id: 'club',
@@ -39,7 +39,7 @@ const USER_TYPES = [
     subtitle: 'אישור OTP, מסמכים, מעקב',
     color: 'from-green-500/20 to-green-600/10',
     border: 'border-green-500/30',
-    redirect: '/player-profile',
+    redirect: '/guardian-portal',
   },
   {
     id: 'admin',
