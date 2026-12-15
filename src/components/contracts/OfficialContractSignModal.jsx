@@ -109,6 +109,7 @@ export default function OfficialContractSignModal({
         body: `המנהל האישי של ${player?.full_name || contract?.player_name} מציע שינוי: ${proposedValue}`,
         player_id: player?.id,
         player_name: player?.full_name,
+        club_id: contract?.club_id || player?.club_id || '',
         request_id: contract.id,
       });
     },

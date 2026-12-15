@@ -46,7 +46,7 @@ const STATUS_MESSAGES = {
   },
 };
 
-async function notifyAudience(base44, { audience, type, title, body, player_id, player_name, transfer_id, transfer_category, target_email, send_email }) {
+async function notifyAudience(base44, { audience, type, title, body, player_id, player_name, transfer_id, transfer_category, target_email, send_email, club_id }) {
   // בכל מקרה — רשומת Notification במערכת (זמינה גם ללא מייל)
   const rec = {
     audience,
@@ -60,6 +60,7 @@ async function notifyAudience(base44, { audience, type, title, body, player_id, 
     link_tab: audience === 'director' || audience === 'coach' ? 'transfers' : 'portal',
   };
   if (target_email) rec.target_user_email = target_email;
+  if (club_id) rec.club_id = club_id;
   try {
     await base44.asServiceRole.entities.Notification.create(rec);
   } catch (err) {
@@ -100,6 +101,7 @@ async function handleTransferProposal(base44, { event, data, old_data }) {
   // יצירה חדשה: נרשמת רק למנהל מקצועי כדי לא לחשוף לשחקן/הורה לפני אישור פנימי
   if (event?.type === 'create') {
     await notifyAudience(base44, {
+      club_id: data?.club_id,
       audience: 'director',
       type: 'transfer_new',
       title: `${actionWord} חדשה מאושרת: ${playerName}`,
@@ -124,6 +126,7 @@ async function handleTransferProposal(base44, { event, data, old_data }) {
       const targetEmail = msg.audience === 'parent' ? (player?.parent_email) : (msg.audience === 'player' ? (player?.email || player?.manager_email) : null);
 
       await notifyAudience(base44, {
+        club_id: data?.club_id,
         audience: msg.audience,
         type: msg.type,
         title: msg.title,
@@ -138,6 +141,7 @@ async function handleTransferProposal(base44, { event, data, old_data }) {
 
       if (msg.alsoParent && player?.parent_email) {
         await notifyAudience(base44, {
+          club_id: data?.club_id,
           audience: 'parent',
           type: msg.type,
           title: msg.title,
@@ -155,6 +159,7 @@ async function handleTransferProposal(base44, { event, data, old_data }) {
     // אימות OTP אפוטרופוס הושלם → נרשמת למנהל מקצועי
     if (old_data?.guardian_otp_verified === false && data.guardian_otp_verified === true) {
       await notifyAudience(base44, {
+        club_id: data?.club_id,
         audience: 'director',
         type: 'transfer_doc_signed',
         title: `אפוטרופוס חתם דיגיטלית: ${playerName}`,
@@ -170,6 +175,7 @@ async function handleTransferProposal(base44, { event, data, old_data }) {
     // הסכמת שחקן בוגר נרשמה → נרשמת למנהל מקצועי
     if (old_data?.player_consent === false && data.player_consent === true) {
       await notifyAudience(base44, {
+        club_id: data?.club_id,
         audience: 'director',
         type: 'transfer_doc_signed',
         title: `שחקן אישר הסכמה: ${playerName}`,
@@ -186,6 +192,7 @@ async function handleTransferProposal(base44, { event, data, old_data }) {
     if (old_data?.coach_approval_status !== data.coach_approval_status &&
         (data.coach_approval_status === 'אושר על ידי מאמן' || data.coach_approval_status === 'נדחה על ידי מאמן')) {
       await notifyAudience(base44, {
+        club_id: data?.club_id,
         audience: 'director',
         type: 'transfer_status',
         title: `${data.coach_approval_status === 'אושר על ידי מאמן' ? 'אושר' : 'נדחה'} על-ידי מאמן: ${playerName}`,
@@ -214,6 +221,7 @@ async function handleTransferDocument(base44, { event, data, old_data }) {
     const actionWord = isLoan ? 'השאלה' : 'העברה';
 
     await notifyAudience(base44, {
+      club_id: proposal?.club_id,
       audience: 'director',
       type: 'transfer_doc_signed',
       title: `מסמך ${data.doc_label || 'IFA'} נחתם: ${playerName}`,
@@ -228,6 +236,7 @@ async function handleTransferDocument(base44, { event, data, old_data }) {
     // עדכון השחקן / האפוטרופוס על השלמת חתימה
     if (player && !player.is_adult && player.parent_email) {
       await notifyAudience(base44, {
+        club_id: proposal?.club_id,
         audience: 'parent',
         type: 'transfer_doc_signed',
         title: 'החתימה הדיגיטלית שלך נקלטה ✓',
@@ -250,6 +259,7 @@ async function handleTransferDocument(base44, { event, data, old_data }) {
     const player = proposal ? await fetchPlayer(base44, proposal.player_elite_id) : null;
     const playerName = proposal?.player_name || '—';
     await notifyAudience(base44, {
+      club_id: proposal?.club_id,
       audience: 'director',
       type: 'transfer_doc_signed',
       title: `מסמך ${data.doc_label || 'IFA'} נחתם: ${playerName}`,

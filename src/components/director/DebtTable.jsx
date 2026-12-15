@@ -20,6 +20,7 @@ export default function DebtTable({ payments, loading }) {
       body: `סכום ₪${payment.amount} עבור ${payment.plan_name || 'תשלום'} ממתין לתשלום.`,
       player_id: payment.player_id,
       player_name: payment.player_name,
+      club_id: payment.club_id || '',
     }),
   });
 

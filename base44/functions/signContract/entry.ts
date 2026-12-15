@@ -143,6 +143,7 @@ Deno.serve(async (req) => {
         type: allSigned ? 'contract_signed' : 'contract_pending',
         title, body: notifBody,
         player_id: contract.player_id, player_name: contract.player_name,
+        club_id: contract.club_id || '',
         link_tab: 'contracts',
       });
     } catch { /* best-effort */ }

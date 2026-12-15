@@ -25,6 +25,7 @@ Deno.serve(async (req) => {
         body: `תוקף: ${p.medical_expiry_date}`,
         player_id: p.id,
         player_name: p.full_name,
+        club_id: p.club_id || '',
         link_tab: 'compliance'
       });
     }

@@ -46,6 +46,7 @@ export default function ClauseProposeInline({ def, proposal, player, role, curre
         body: `${currentUser?.full_name || role} הציע שינוי לסעיף "${def.label}" עבור ${player?.full_name || proposal.player_name}.`,
         player_id: player?.id || proposal.player_elite_id,
         player_name: player?.full_name || proposal.player_name,
+        club_id: proposal.club_id || player?.club_id || '',
         transfer_id: proposal.id,
         transfer_category: proposal.transfer_category,
         link_tab: 'transfers',

@@ -77,6 +77,7 @@ export default function TransfersManager() {
       await base44.entities.TransferProposal.update(p.id, { coach_approval_status: 'ממתין לאישור מאמן' });
       await base44.entities.Notification.create({
         audience: 'coach',
+        club_id: p.from_club_id || p.club_id || '',
         type: 'request_new',
         title: 'נדרש אישור מאמן להעברת שחקן',
         body: `מבוקש אישורך להעברת השחקן ${p.player_name || p.player_elite_id} — הבדיקה מתבססת על פרופיל השחקן בלבד`,

@@ -18,6 +18,7 @@ Deno.serve(async (req) => {
         body: `${data.contract_type} · תוקף עד ${data.end_date}`,
         player_id: data.player_id,
         player_name: data.player_name,
+        club_id: data.club_id || '',
         link_tab: 'contracts'
       });
 

@@ -22,6 +22,7 @@ Deno.serve(async (req) => {
           body: `${c.contract_type} · תוקף עד ${c.end_date}`,
           player_id: c.player_id,
           player_name: c.player_name,
+          club_id: c.club_id || '',
           link_tab: 'contracts'
         });
         flagged++;
