@@ -7,9 +7,9 @@ import PlayerProfileView from '../components/player/PlayerProfileView';
 
 const LOGO_URL = 'https://media.base44.com/images/public/user_699769932baa8921e5e16ee9/d4c51af10_OfficialLogo-noBG.png';
 
-export default function PlayerProfile() {
+export default function PlayerProfile({ registerOnly = false }) {
   const [savedPlayer, setSavedPlayer] = useState(null);
-  const playerId = new URLSearchParams(window.location.search).get('id');
+  const playerId = registerOnly ? null : new URLSearchParams(window.location.search).get('id');
 
   const { data: events = [] } = useQuery({
     queryKey: ['team-events'],
