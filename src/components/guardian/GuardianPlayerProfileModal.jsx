@@ -1,4 +1,5 @@
 import { X, User, MapPin, Star, ShieldCheck, HeartPulse, FileText, Download, Calendar, Lock } from 'lucide-react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 
 // תצוגת פרופיל אפוטרופוס — קריאה בלבד, מוגבלת למידע שאפוטרופוס מורשה לראות.
 // עיקרון: פרטים אישיים וסטטוס רפואי רמזור בלבד (לא תיק רפואי מלא), סטטוס רישום, מסמכים בכספת,
@@ -82,9 +83,9 @@ export default function GuardianPlayerProfileModal({ player, onClose }) {
 
           {/* Documents accessible to guardian */}
           <Section icon={FileText} title="מסמכים בכספת">
-            <DocLink label="תעודת זהות" url={player.id_document_url} />
-            {!player.is_adult && <DocLink label="ספח תעודת זהות (הוכחת שייכות)" url={player.id_suffix_url} />}
-            <DocLink label="אישור רפואי" url={player.medical_certificate_url} />
+            <DocLink label="תעודת זהות" url={player.id_document_url} recordId={player.id} field="id_document_url" />
+            {!player.is_adult && <DocLink label="ספח תעודת זהות (הוכחת שייכות)" url={player.id_suffix_url} recordId={player.id} field="id_suffix_url" />}
+            <DocLink label="אישור רפואי" url={player.medical_certificate_url} recordId={player.id} field="medical_certificate_url" />
           </Section>
 
           {/* Consents summary */}
@@ -128,12 +129,12 @@ function Row({ label, value, icon: Icon }) {
   );
 }
 
-function DocLink({ label, url }) {
+function DocLink({ label, url, recordId, field }) {
   return (
     <div className="flex items-center justify-between text-[11px] py-1">
       <span className="text-white/70">{label}</span>
       {url
-        ? <a href={url} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] hover:text-amber-300 flex items-center gap-1"><Download size={11} /> צפה</a>
+        ? <PrivateFileLink entity="PlayerRegistration" recordId={recordId} field={field} className="text-[#D4AF37] hover:text-amber-300 flex items-center gap-1"><Download size={11} /> צפה</PrivateFileLink>
         : <span className="text-red-400">לא הועלה</span>}
     </div>
   );
