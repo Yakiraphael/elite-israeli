@@ -310,6 +310,16 @@ export default {
     title: 'Transfer System',
     newProposal: 'New Transfer Proposal',
     statuses: {
+      // ערכי הסטטוס נשמרים בעברית במסד הנתונים, ולכן המפתחות כאן בעברית
+      'ממתין לאישור הנהלה': 'Awaiting Management Approval',
+      'מאושר — ממתין לאפוטרופוס': 'Approved — Awaiting Guardian',
+      'מאושר — ממתין לשחקן (בוגר)': 'Approved — Awaiting Player (Adult)',
+      'ממתין לאימות תשלום (בוגר)': 'Awaiting Payment Verification (Adult)',
+      'ממתין לאישור מועדון מעביר': 'Awaiting Releasing Club Approval',
+      'ממתין לאימות התאחדות (IFA)': 'Awaiting IFA Verification',
+      'אושרה סופית': 'Final Approval',
+      'נדחתה': 'Rejected',
+      'נסגרה': 'Closed',
       'Awaiting Management Approval': 'Awaiting Management Approval',
       'Approved — Awaiting Guardian': 'Approved — Awaiting Guardian',
       'Approved — Awaiting Player (Adult)': 'Approved — Awaiting Player (Adult)',

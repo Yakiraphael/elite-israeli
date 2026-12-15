@@ -227,7 +227,6 @@ export default {
       SYNTHETIC_TURF: 'דשא סינטטי',
       NATURAL_GRASS: 'דשא טבעי',
       MULTICOURT_ASPHALT: 'אספלט משולב',
-      INOOR_HALL: 'אולם סגור',
       INDOOR_HALL: 'אולם סגור',
     },
     players: {
