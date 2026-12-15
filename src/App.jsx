@@ -9,6 +9,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { LanguageProvider } from '@/lib/i18n/LanguagesContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import RoleGuard from '@/components/security/RoleGuard';
+import { ROLE_HOME } from '@/lib/roleHome';
 
 // The public brand site (home, pricing, FAQ) lives separately at elite-cic.com.
 const SITE_URL = 'https://elite-cic.com';
@@ -67,20 +68,20 @@ const AuthenticatedApp = () => {
       >
       <Suspense fallback={<div className="fixed inset-0 flex items-center justify-center"><div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div></div>}>
       <Routes location={location}>
-      <Route path="/" element={<Navigate to="/transfer-portal" replace />} />
-      <Route path="/player-profile" element={<PlayerProfile />} />
+      <Route path="/" element={<RoleHome />} />
+      <Route path="/player-profile" element={<RoleGuard roles={['admin', 'player']}><PlayerProfile /></RoleGuard>} />
       <Route path="/admin" element={<RoleGuard roles={['admin']}><AdminHub /></RoleGuard>} />
       <Route path="/transfer-portal" element={<TransferPortal />} />
       <Route path="/pricing" element={<ExternalRedirect to={`${SITE_URL}/pricing`} />} />
       <Route path="/faq" element={<ExternalRedirect to={`${SITE_URL}/faq`} />} />
       <Route path="/club-registration" element={<ClubRegistration />} />
-      <Route path="/scouting" element={<ScoutingArena />} />
+      <Route path="/scouting" element={<RoleGuard roles={['admin', 'director', 'club_scout']}><ScoutingArena /></RoleGuard>} />
       <Route path="/onboarding" element={<OnboardingFlow />} />
       <Route path="/coach/*" element={<RoleGuard roles={['admin', 'coach', 'director']}><CoachWorkspace /></RoleGuard>} />
       <Route path="/coach-roster" element={<RoleGuard roles={['admin', 'coach', 'director']}><CoachRoster /></RoleGuard>} />
       <Route path="/director/*" element={<RoleGuard roles={['admin', 'director']}><DirectorDashboard /></RoleGuard>} />
       <Route path="/sign-contract" element={<SignContract />} />
-      <Route path="/guardian-portal" element={<GuardianPortal />} />
+      <Route path="/guardian-portal" element={<RoleGuard roles={['admin', 'parent', 'user']}><GuardianPortal /></RoleGuard>} />
       <Route path="/qa-engine" element={<Navigate to="/admin?tab=qa" replace />} />
       <Route path="/super-admin" element={<Navigate to="/admin?tab=onboarding" replace />} />
       <Route path="/schedule" element={<RoleGuard roles={['admin', 'director', 'coach']}><ScheduleStudio /></RoleGuard>} />
@@ -96,6 +97,20 @@ const AuthenticatedApp = () => {
   );
 };
 
+
+// כניסה לכתובת הראשית: משתמש מחובר עובר ישר למסך של התפקיד שלו, ושאר המשתמשים לפורטל הכניסה.
+function RoleHome() {
+  const { user, isAuthenticated, isLoadingAuth, authChecked } = useAuth();
+  if (!authChecked || isLoadingAuth) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center bg-surface">
+        <div className="w-8 h-8 border-4 border-white/10 border-t-elite-gold rounded-full animate-spin" />
+      </div>
+    );
+  }
+  const target = isAuthenticated && user && ROLE_HOME[user.role] ? ROLE_HOME[user.role] : '/transfer-portal';
+  return <Navigate to={target} replace />;
+}
 
 function App() {
 

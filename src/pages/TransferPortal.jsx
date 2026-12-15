@@ -55,7 +55,7 @@ export default function TransferPortal() {
     })();
   }, []);
 
-  const handleLogin = () => base44.auth.redirectToLogin('/transfer-portal');
+  const handleLogin = () => base44.auth.redirectToLogin('/');
   const handleSignup = () => navigate('/onboarding');
 
   const handleConfirmContinue = () => {

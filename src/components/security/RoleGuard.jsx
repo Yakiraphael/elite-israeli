@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation, Link } from 'react-router-dom';
+import { homeForRole } from '@/lib/roleHome';
 import { ShieldX, Lock } from 'lucide-react';
 import { useAuth } from '@/lib/AuthContext';
 import { logSecurityEvent } from '@/lib/securityAudit';
@@ -56,9 +57,13 @@ export default function RoleGuard({ roles: allowedRoles, children }) {
             <ShieldX size={28} className="text-red-400" />
           </div>
           <h1 className="text-white font-black text-xl mb-2">גישה נדחתה</h1>
-          <p className="text-white/40 text-sm leading-relaxed">
-            אין לך הרשאה לצפות בדף זה. ניסיון הגישה תועד במערכת הביקורת.
+          <p className="text-white/60 text-sm leading-relaxed">
+            המסך הזה מיועד לתפקיד אחר, ולכן אין לך גישה אליו. ניסיון הגישה תועד במערכת הביקורת.
           </p>
+          <Link to={homeForRole(user.role)}
+            className="mt-5 inline-block bg-elite-gold text-elite-navy font-black text-sm px-5 py-2.5 rounded-lg hover:brightness-110">
+            למסך שלי
+          </Link>
           <div className="mt-5 inline-flex items-center gap-1.5 text-[10px] font-bold text-white/30 bg-white/5 px-3 py-1.5 rounded-full">
             <Lock size={10} /> Zero-Trust · Role: {user.role}
           </div>
