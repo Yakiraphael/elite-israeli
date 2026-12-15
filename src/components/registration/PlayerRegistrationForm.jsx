@@ -53,34 +53,54 @@ export default function PlayerRegistrationForm({ onSuccess }) {
   });
 
   const register = useMutation({
-    mutationFn: async (data) => {
+    mutationFn: async ({ docsComplete, ...data }) => {
       let me = null;
-      try { me = await base44.auth.me(); } catch { /* public sign-up */ }
-      const isStaff = ['admin', 'director', 'coach'].includes(me?.role);
-      // Public sign-up never picks its own club — assignment is staff-only.
-      return base44.entities.PlayerRegistration.create({
-        ...data,
-        club_id: isStaff ? (me?.data?.club_id || '') : '',
-        // Self sign-up always starts as a pending, unassigned record (enforced by RLS).
-        ...(isStaff ? {} : { status: 'ממתין', account_status: 'ממתין לאישור' }),
-      });
-    },
-    onSuccess: async (player) => {
-      queryClient.invalidateQueries({ queryKey: ['player-registrations'] });
-      // Scouting context: auto-generate a transfer request if the player is coming from another club
-      if (form.previous_clubs?.trim()) {
-        await base44.entities.TransferTracker.create({
-          player_id: player.id,
-          player_name: player.full_name,
-          club_from: form.previous_clubs.trim(),
-          club_to: form.team_name || '',
-          status: 'ITC Required',
-          notes: 'נוצר אוטומטית ממידע קודמות שהוזן בטופס הרישום',
-        });
+      try { me = await base44.auth.me(); } catch { /* not signed in */ }
+      if (!me) {
+        const err = new Error('not-signed-in');
+        err.code = 'not-signed-in';
+        throw err;
       }
+      const isStaff = ['admin', 'director', 'coach'].includes(me.role);
+      const isAdminOrDirector = ['admin', 'director'].includes(me.role);
+      // שדות ריקים לא נשלחים: שדה רשימה או תאריך ריק נדחה בשמירה.
+      const clean = Object.fromEntries(
+        Object.entries(data).filter(([, v]) => v !== '' && v !== undefined && v !== null)
+      );
+      const myClub = me.club_id || me.data?.club_id || '';
+      const record = await base44.entities.PlayerRegistration.create({
+        ...clean,
+        // רישום עצמי מתחיל תמיד כממתין לאישור ובלי מועדון (נאכף גם בהרשאות). רק צוות מסמן מוכנות להתאחדות.
+        ...(isStaff
+          ? { club_id: myClub, ifa_ready: !!docsComplete, status: docsComplete ? 'IFA Ready' : 'ממתין', account_status: 'ממתין לאישור' }
+          : { club_id: '', ifa_ready: false, status: 'ממתין', account_status: 'ממתין לאישור' }),
+      });
+      // בקשת העברה אוטומטית נפתחת רק כשצוות מורשה רושם. תקלה בה לא מבטלת את הרישום.
+      if (isAdminOrDirector && clean.previous_clubs?.trim()) {
+        try {
+          await base44.entities.TransferTracker.create({
+            player_id: record.id,
+            player_name: record.full_name,
+            club_from: clean.previous_clubs.trim(),
+            club_to: clean.team_name || '',
+            status: 'ITC Required',
+            notes: 'נוצר אוטומטית ממידע קודמות שהוזן בטופס הרישום',
+          });
+        } catch (e) { console.error(e); }
+      }
+      return record;
+    },
+    onSuccess: (player) => {
+      queryClient.invalidateQueries({ queryKey: ['player-registrations'] });
       onSuccess(player);
     },
   });
+
+  const errorMessage = register.isError
+    ? (register.error?.code === 'not-signed-in'
+        ? 'כדי לשמור את הרישום צריך להתחבר קודם. התחבר ונסה שוב.'
+        : 'הרישום לא נשמר. בדוק שכל שדות החובה מלאים ונסה שוב. אם זה חוזר, פנה לצוות עילית.')
+    : null;
 
   const handleChange = (e) => setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
   const handleDocChange = (field, url) => setForm(prev => ({ ...prev, [field]: url }));
@@ -101,11 +121,10 @@ export default function PlayerRegistrationForm({ onSuccess }) {
       weight_kg: Number(form.weight_kg) || undefined,
       experience_years: Number(form.experience_years) || undefined,
       health_declaration_completed: healthDeclarationFilled,
-      ifa_ready: isAdult
+      // רק סימון פנימי: האם כל המסמכים קיימים. סטטוס סופי נקבע בשמירה לפי התפקיד.
+      docsComplete: isAdult
         ? !!(form.id_document_url && form.medical_certificate_url && allLegalAccepted && form.digital_signature.trim())
         : !!(form.id_document_url && form.id_suffix_url && form.medical_certificate_url && form.guardian_name && form.guardian_id && form.parent_phone && form.parent_email && allLegalAccepted && form.digital_signature.trim()),
-      status: 'IFA Ready',
-      account_status: 'ממתין לאישור',
     };
     register.mutate(data);
   };
@@ -303,6 +322,13 @@ export default function PlayerRegistrationForm({ onSuccess }) {
                 <h3 className="text-white font-black text-sm mb-3">מידות ציוד — לניהול לוגיסטי</h3>
                 <EquipmentSizeForm value={form.equipment_size} onChange={(v) => setForm(prev => ({ ...prev, equipment_size: v }))} />
               </div>
+            </div>
+          )}
+
+          {errorMessage && (
+            <div role="alert" className="mt-6 flex items-start gap-2 text-red-300 text-sm bg-red-500/10 border border-red-500/30 rounded p-3">
+              <AlertCircle size={16} className="flex-shrink-0 mt-0.5" />
+              <span>{errorMessage}</span>
             </div>
           )}
 
