@@ -12,6 +12,7 @@
  */
 import { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
+import { openUploadedFile } from '@/lib/privateFiles';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X, Loader2, Upload, Download, PenTool, FileText,
@@ -175,10 +176,10 @@ export default function UniversalPdfFormModal({
                   <div className="flex items-center gap-2 text-green-400 text-xs font-bold mb-2">
                     <CheckCircle2 size={14} /> המסמך מולא ונשמר בהצלחה
                   </div>
-                  <a href={filledDocUrl} target="_blank" rel="noopener noreferrer"
+                  <button type="button" onClick={() => openUploadedFile(filledDocUrl)}
                     className="inline-flex items-center gap-1.5 bg-[#0D1B2A] border border-white/15 rounded-sm px-3 py-2 text-[#D4AF37] text-xs font-bold hover:bg-white/5 transition-colors">
                     <Download size={13} /> הורד / צפה ב-PDF המולא
-                  </a>
+                  </button>
                 </div>
 
                 <SendToPlayerCard documentUrl={filledDocUrl} documentLabel={form.label} formKey={formKey} />
