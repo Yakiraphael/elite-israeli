@@ -16,7 +16,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 const ALLOWED = new Set([
   'PlayerRegistration', 'Player', 'Contract', 'TransferProposal', 'TransferDocument',
   'TransferTracker', 'Club', 'ClubUser', 'PhysioAssessment', 'MentalAssessment',
-  'PlayerComplianceDoc', 'PlayerEvaluation',
+  'PlayerComplianceDoc', 'PlayerEvaluation', 'PlayerRequest',
 ]);
 const EXPIRES_IN = 300; // 5 minutes
 
