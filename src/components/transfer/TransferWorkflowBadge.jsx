@@ -13,7 +13,11 @@ export default function TransferWorkflowBadge({ transfer, canAdvance }) {
   const advance = useMutation({
     mutationFn: async () => {
       await base44.entities.TransferTracker.update(transfer.id, { approval_stage: nextStage });
+      const reg = transfer.player_id
+        ? await base44.entities.PlayerRegistration.get(transfer.player_id).catch(() => null)
+        : null;
       await base44.entities.Notification.create({
+        club_id: reg?.club_id || '',
         audience: 'director',
         type: 'request_status',
         title: 'התקדמות בתהליך העברה',

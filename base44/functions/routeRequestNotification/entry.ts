@@ -11,6 +11,10 @@ Deno.serve(async (req) => {
     const guard = await requireAutomationOrAdmin(req, base44);
     if (!guard.ok) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const { event, data, old_data } = await req.json();
+    const reg = data?.player_id
+      ? await base44.asServiceRole.entities.PlayerRegistration.get(String(data.player_id)).catch(() => null)
+      : null;
+    const clubId = reg?.club_id || '';
 
     if (event?.type === 'create') {
       const audience = COACH_CATEGORIES.includes(data.category) ? 'coach' : 'director';
@@ -21,6 +25,7 @@ Deno.serve(async (req) => {
         body: `${data.player_name} · ${data.category}`,
         player_id: data.player_id,
         player_name: data.player_name,
+        club_id: clubId,
         request_id: event.entity_id,
         link_tab: 'requests'
       });
@@ -34,6 +39,7 @@ Deno.serve(async (req) => {
         body: `${data.player_name} · ${data.category}`,
         player_id: data.player_id,
         player_name: data.player_name,
+        club_id: clubId,
         request_id: event.entity_id,
         link_tab: 'requests'
       });
