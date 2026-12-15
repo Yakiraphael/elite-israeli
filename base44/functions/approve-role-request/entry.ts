@@ -7,10 +7,13 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 // admin can turn it into a real role through this function. The admin role itself
 // is never granted here.
 //
-// body: { request_id, decision: 'approve' | 'reject', admin_notes? }
+// body: { request_id, decision: 'approve' | 'reject', admin_notes?, club_id? }
+// club_id is required when approving a coach or a director, so club staff are
+// always linked to their club (stored as the user's club_id).
 // ============================================================
 
 const GRANTABLE = new Set(['player', 'parent', 'coach', 'club_scout', 'director']);
+const NEEDS_CLUB = new Set(['coach', 'director']);
 
 export default async function (req: Request): Promise<Response> {
   try {
@@ -35,7 +38,15 @@ export default async function (req: Request): Promise<Response> {
       const target = await base44.asServiceRole.entities.User.get(String(request.user_id)).catch(() => null);
       if (!target) return Response.json({ error: 'User not found' }, { status: 404 });
       if (target.role === 'admin') return Response.json({ error: 'Admin accounts are not changed here' }, { status: 400 });
-      await base44.asServiceRole.entities.User.update(target.id, { role });
+      const update: Record<string, string> = { role };
+      if (NEEDS_CLUB.has(role)) {
+        const clubId = body.club_id ? String(body.club_id) : '';
+        if (!clubId) return Response.json({ error: 'club_id is required for this role' }, { status: 400 });
+        const club = await base44.asServiceRole.entities.Club.get(clubId).catch(() => null);
+        if (!club) return Response.json({ error: 'Club not found' }, { status: 404 });
+        update.club_id = clubId;
+      }
+      await base44.asServiceRole.entities.User.update(target.id, update);
     }
 
     await base44.asServiceRole.entities.RoleChangeRequest.update(requestId, {
