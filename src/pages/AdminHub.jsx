@@ -7,10 +7,12 @@ const OwnerHub = lazy(() => import('./OwnerHub'));
 const AdminPanel = lazy(() => import('./AdminPanel'));
 const SuperAdminPanel = lazy(() => import('./SuperAdminPanel'));
 const QaEnginePanel = lazy(() => import('../components/admin/QaEnginePanel'));
+const RoleRequestsPanel = lazy(() => import('../components/admin/RoleRequestsPanel'));
 
 export const ADMIN_TABS = [
   { id: 'overview', label: 'סקירה', Component: OwnerHub },
   { id: 'manage', label: 'ניהול', Component: AdminPanel },
+  { id: 'roles', label: 'בקשות תפקיד', Component: RoleRequestsPanel },
   { id: 'onboarding', label: 'קליטת מועדונים ואזור מסוכן', Component: SuperAdminPanel },
   { id: 'qa', label: 'בדיקות איכות', Component: QaEnginePanel },
 ];
