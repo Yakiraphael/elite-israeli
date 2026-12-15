@@ -180,6 +180,10 @@ export default function ClubRegistration() {
             <p className="text-white/50 text-xs leading-relaxed">{t('registration.verificationNote')}</p>
           </div>
 
+          {submitError && (
+            <div role="alert" className="text-red-300 text-sm bg-red-500/10 border border-red-500/30 rounded-lg p-3">{submitError}</div>
+          )}
+
           <button
             onClick={handleSubmit}
             disabled={!form.club_name || !form.business_id || !form.league_name || !form.contact_name || !form.contact_email || !form.contact_phone || !form.incorporation_certificate_url}
