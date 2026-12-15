@@ -6,12 +6,21 @@
  * אנוטציות נשמרות ברמת יחס (0..1) כדי לשמור על יציבות בין רזולוציות.
  */
 import { useEffect, useRef, useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
 import { Loader2, X, Plus, Save, Eraser, Type } from 'lucide-react';
 
 // ה-worker חייב להיות מאותה גרסה בדיוק כמו ה-API המותקן, אחרת עלולים להיווצר
 // פגמי רינדור (תווים מרוחקים, גליפים שגויים, עברית מרווחת). לכן נורה על גרסה דינמית.
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+// pdf.js כבד, ולכן נטען רק כשהעורך נפתח ולא עם לוח המנהל המקצועי.
+let pdfjsPromise = null;
+function loadPdfjs() {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('pdfjs-dist').then((pdfjsLib) => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+      return pdfjsLib;
+    });
+  }
+  return pdfjsPromise;
+}
 
 /**
  * @param {string} pdfUrl
@@ -41,6 +50,7 @@ export default function PdfFieldEditor({ pdfUrl, initialAnnotations = [], onSave
       try {
         setLoading(true);
         setError(null);
+        const pdfjsLib = await loadPdfjs();
         const pdf = await pdfjsLib.getDocument({ url: pdfUrl, useSystemFonts: true }).promise;
         if (cancelled) { pdf.destroy(); return; }
         const n = pdf.numPages;
