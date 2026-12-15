@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PrivateFileLink from '@/components/shared/PrivateFileLink';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -148,9 +149,9 @@ function TransferCard({ transfer, isClubView }) {
               </div>
             )}
             {transfer.contract_url && (
-              <a href={transfer.contract_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-xs text-[#D4AF37] hover:text-amber-300 transition-colors">
+              <PrivateFileLink entity="TransferTracker" recordId={transfer.id} field="contract_url" className="flex items-center gap-2 text-xs text-[#D4AF37] hover:text-amber-300 transition-colors">
                 <FileText size={12} /> צפה בטיוטת חוזה (PDF)
-              </a>
+              </PrivateFileLink>
             )}
             {transfer.notes && <p className="text-white/40 text-xs">{transfer.notes}</p>}
 
